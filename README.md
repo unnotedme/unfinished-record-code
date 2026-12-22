@@ -27,12 +27,12 @@ It documents progress and regression alike: protections that were won, bills tha
 | Source register | [research/source-register/sources.csv](research/source-register/sources.csv) | P0–P2 sources |
 | Research backlog (first 20 subjects) | [research/backlog/seed_backlog.csv](research/backlog/seed_backlog.csv) | All `discovered`, none verified |
 | PostgreSQL schema incl. bitemporal legal versions | [database/migrations/](database/migrations/) | Applied and tested against Postgres 17 + pgvector |
-| Local infrastructure | [docker-compose.yml](docker-compose.yml) | Postgres + pgvector (pilot loaded) and SeaweedFS S3 storage with a versioned `ssfa-data` bucket holding all 330 originals, both running locally |
-| Upload of originals to S3 | [upload.py](data-engineering/ssfa_ingest/upload.py), [s3.py](data-engineering/ssfa_ingest/s3.py) | Tested; 660 files (originals and sidecars) uploaded and verified |
+| Local infrastructure | [docker-compose.yml](docker-compose.yml) | Postgres + pgvector (pilot loaded) and SeaweedFS S3 storage with a versioned `ssfa-data` bucket holding every original (3,385 files), both running locally |
+| Upload of originals to S3 | [upload.py](data-engineering/ssfa_ingest/upload.py), [s3.py](data-engineering/ssfa_ingest/s3.py) | Tested; 6,770 files (originals and sidecars) uploaded and verified |
 | Common connector interface + immutable bronze store | [data-engineering/ssfa_ingest/](data-engineering/ssfa_ingest/) | Tested, stdlib only |
-| Justice Laws connector (consolidated federal Acts, EN/FR) | [justice_laws.py](data-engineering/ssfa_ingest/connectors/federal/justice_laws.py) | Tested; 12 pilot Acts × 2 languages: current files and repository history since 2021-02-26 (104 files) |
-| Point-in-time connector (every version since 2003, FTP) | [justice_laws_pit.py](data-engineering/ssfa_ingest/connectors/federal/justice_laws_pit.py) | Tested; 226 versions of the 12 pilot Acts fetched |
-| LEGISinfo connector (federal bills since 1994, EN/FR) | [legisinfo.py](data-engineering/ssfa_ingest/connectors/federal/legisinfo.py), [0005](database/migrations/0005_bills.sql) | Tested and loaded: 7,168 bills (1994–2026) × EN/FR, 14,009 dated stages per language, 208 bill-to-Act links (5 enactments, 99 amending bills × EN/FR); list and bill-file dates agree for all 1,263 bills that have both |
+| Justice Laws connector (consolidated federal Acts, EN/FR) | [justice_laws.py](data-engineering/ssfa_ingest/connectors/federal/justice_laws.py) | Tested; all 898 consolidated Acts × 2 languages (current files), plus repository history since 2021-02-26 for the 12 pilot Acts (104 files) |
+| Point-in-time connector (every version since 2003, FTP) | [justice_laws_pit.py](data-engineering/ssfa_ingest/connectors/federal/justice_laws_pit.py) | Tested; 226 versions of the 12 pilot Acts fetched. Full history for every Act (about 24,000 files, 3.9 GB, 4 hours) not fetched yet |
+| LEGISinfo connector (federal bills since 1994, EN/FR) | [legisinfo.py](data-engineering/ssfa_ingest/connectors/federal/legisinfo.py), [0005](database/migrations/0005_bills.sql) | Tested and loaded: 7,168 bills (1994–2026) × EN/FR, 14,009 dated stages per language, 10,321 bill-to-Act links (340 enactments and 4,820 amendments per language, across 869 of the 1,092 bills with a public statute chapter; most of the rest are supply Acts, which are not consolidated); list and bill-file dates agree for all 1,263 bills that have both |
 | Loader: silver records → Postgres, with version history | [load.py](data-engineering/ssfa_ingest/load.py), [0002](database/migrations/0002_silver_loader.sql), [0003](database/migrations/0003_version_history.sql), [0004](database/migrations/0004_point_in_time.sql) | Tested on throwaway Postgres 17: 212 versions back to 2003, no clashes, reload is a no-op, upgrade path and fresh load give identical timelines |
 | Architecture decision records | [docs/decisions/](docs/decisions/) | ADR-001 to ADR-013 |
 | AI governance | [AI_GOVERNANCE.md](AI_GOVERNANCE.md) | Draft |
@@ -47,7 +47,7 @@ make up          # start Postgres (pgvector) and SeaweedFS (S3 storage, versione
 make db-migrate  # apply new migrations (tracked in public.schema_migrations) and the seeds
 make test        # run the Python test suite
 make db-check    # apply the schema to a throwaway container and run SQL assertions
-make ingest      # fetch the 12 pilot Acts (EN + FR) from Justice Canada's XML repository
+make ingest      # fetch the 12 pilot Acts (EN + FR) from Justice Canada's XML repository; add --all via the CLI for every Act
 make ingest-history  # also fetch every earlier copy since 2021-02-26 (one GitHub API request per file)
 make ingest-pit  # every version since 2003 from Justice Canada's point-in-time XML (FTP, about 5 minutes)
 make ingest-legisinfo  # every federal bill since 1994 from LEGISinfo (about 25 minutes)
