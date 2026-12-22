@@ -88,6 +88,8 @@ def check(site: Path, base: str = "/", public: bool = True) -> list[str]:
                 target = target / "index.html"
             if not target.exists():
                 problems.append(f"{p.relative_to(site)}: broken link {href}")
+            elif u.fragment and target in parsed and u.fragment not in parsed[target].ids:
+                problems.append(f"{p.relative_to(site)}: missing anchor {href}")
     return problems
 
 

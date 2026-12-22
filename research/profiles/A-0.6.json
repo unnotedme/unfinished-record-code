@@ -1,0 +1,144 @@
+{
+ "canonical": "CA/act/A-0.6",
+ "written": "2026-12-22",
+ "based_on_version": 3,
+ "method": "Written with AI from the Act's current consolidated text (ADR-019). Every point cites the sections it summarizes; the site build fails if a cited section is no longer in the current text.",
+ "sections": [
+  {
+   "heading": {"en": "Purpose and principles", "fr": "Objet et principes"},
+   "items": [
+    {"en": "The Act aims for a Canada without barriers by January 1, 2040, within federal jurisdiction, by identifying, removing and preventing barriers.",
+     "fr": "La loi vise un Canada sans obstacles d'ici le 1er janvier 2040, dans les domaines de compétence fédérale, par la détection, l'élimination et la prévention des obstacles.",
+     "cite": ["5"]},
+    {"en": "The 2040 date does not allow any delay: barriers are to be removed as soon as is reasonably possible.",
+     "fr": "L'échéance de 2040 n'autorise aucun retard : les obstacles doivent être éliminés dès que cela est raisonnablement possible.",
+     "cite": ["5.2"]},
+    {"en": "It is to be carried out according to principles that include dignity, equal opportunity, barrier-free participation, meaningful choice, and attention to the multiple and intersecting forms of marginalization people face.",
+     "fr": "Elle doit être appliquée selon des principes qui comprennent la dignité, l'égalité des chances, la participation sans obstacles, le libre choix et la prise en compte des formes multiples et croisées de marginalisation.",
+     "cite": ["6"]},
+    {"en": "It recognizes American Sign Language, Quebec Sign Language and Indigenous sign languages as the primary languages for communication by deaf persons in Canada.",
+     "fr": "Elle reconnaît la langue des signes américaine, la langue des signes québécoise et les langues des signes autochtones comme langues premières de communication des personnes sourdes au Canada.",
+     "cite": ["5.1"]}
+   ]
+  },
+  {
+   "heading": {"en": "Key definitions and areas", "fr": "Définitions et domaines clés"},
+   "items": [
+    {"en": "Disability is defined broadly: any impairment or functional limitation, permanent, temporary or episodic, evident or not, that hinders full and equal participation when it meets a barrier.",
+     "fr": "Le handicap est défini largement : toute déficience ou limitation fonctionnelle, permanente, temporaire ou épisodique, apparente ou non, qui nuit à la participation pleine et égale lorsqu'elle se heurte à un obstacle.",
+     "cite": ["2"]},
+    {"en": "A barrier can be physical, architectural, technological or attitudinal, based on information or communications, or the result of a policy or practice.",
+     "fr": "Un obstacle peut être physique, architectural, technologique ou comportemental, lié à l'information ou aux communications, ou découler d'une politique ou d'une pratique.",
+     "cite": ["2"]},
+    {"en": "It covers seven areas: employment; the built environment; information and communication technologies; other communication; procurement; the design and delivery of programs and services; and transportation. Regulations can add others.",
+     "fr": "Elle vise sept domaines : l'emploi; l'environnement bâti; les technologies de l'information et des communications; les autres communications; l'acquisition de biens et de services; la conception et la prestation de programmes et de services; et les transports. Des règlements peuvent en ajouter.",
+     "cite": ["5"]}
+   ]
+  },
+  {
+   "heading": {"en": "Who is covered and who is excluded", "fr": "Qui est visé et qui est exclu"},
+   "items": [
+    {"en": "It applies to federal departments and agencies, Crown corporations, the Canadian Forces, and businesses and organizations under federal jurisdiction.",
+     "fr": "Elle s'applique aux ministères et organismes fédéraux, aux sociétés d'État, aux Forces canadiennes et aux entreprises et organisations de compétence fédérale.",
+     "cite": ["7"]},
+    {"en": "Parliamentary entities, such as the Senate, the House of Commons and the Library of Parliament, are covered with adaptations.",
+     "fr": "Les entités parlementaires, comme le Sénat, la Chambre des communes et la Bibliothèque du Parlement, sont visées avec des adaptations.",
+     "cite": ["134"]},
+    {"en": "It does not apply to the governments of Yukon, the Northwest Territories or Nunavut.",
+     "fr": "Elle ne s'applique pas aux gouvernements du Yukon, des Territoires du Nord-Ouest ou du Nunavut.",
+     "cite": ["8"]},
+    {"en": "It does not affect the Canadian Forces' principle of universality of service or the RCMP's physical and other qualifications for appointment.",
+     "fr": "Elle ne touche pas au principe d'universalité du service des Forces canadiennes ni aux exigences physiques et autres de nomination à la GRC.",
+     "cite": ["9", "10"]},
+    {"en": "The Minister can exempt an entity, or a class of entities, from regulations if it achieves an equivalent or greater level of accessibility.",
+     "fr": "Le ministre peut exempter une entité, ou une catégorie d'entités, de dispositions réglementaires si elle atteint un niveau d'accessibilité équivalent ou supérieur.",
+     "cite": ["121"]}
+   ]
+  },
+  {
+   "heading": {"en": "Obligations it creates", "fr": "Obligations créées"},
+   "items": [
+    {"en": "Regulated entities must prepare and publish an accessibility plan and update it at least every three years.",
+     "fr": "Les entités réglementées doivent préparer et publier un plan sur l'accessibilité et le mettre à jour au moins tous les trois ans.",
+     "cite": ["47"]},
+    {"en": "They must consult persons with disabilities when preparing their plans and progress reports, and say how they did so.",
+     "fr": "Elles doivent consulter les personnes handicapées pour préparer leurs plans et leurs rapports d'étape, et indiquer comment elles l'ont fait.",
+     "cite": ["47", "49"]},
+    {"en": "They must set up and publish a process for receiving feedback about their plan and the barriers people encounter.",
+     "fr": "Elles doivent établir et publier un processus de rétroaction sur leur plan et sur les obstacles rencontrés.",
+     "cite": ["48"]},
+    {"en": "They must publish progress reports on implementing their plans, including the feedback they received.",
+     "fr": "Elles doivent publier des rapports d'étape sur la mise en œuvre de leur plan, y compris la rétroaction reçue.",
+     "cite": ["49"]},
+    {"en": "Broadcasters and telecommunications providers, and the transportation network, have parallel duties under the Broadcasting Act, the Telecommunications Act and the Canada Transportation Act.",
+     "fr": "Les radiodiffuseurs, les fournisseurs de télécommunications et le réseau de transport ont des obligations parallèles sous le régime de la Loi sur la radiodiffusion, de la Loi sur les télécommunications et de la Loi sur les transports au Canada.",
+     "cite": ["42", "51", "60"]}
+   ]
+  },
+  {
+   "heading": {"en": "Responsible institutions", "fr": "Institutions responsables"},
+   "items": [
+    {"en": "A Minister designated by the Governor in Council is responsible for the Act, with a mandate to realize a Canada without barriers by 2040.",
+     "fr": "Un ministre désigné par le gouverneur en conseil est responsable de la loi; son mandat est de réaliser un Canada sans obstacles d'ici 2040.",
+     "cite": ["4", "11"]},
+    {"en": "The Canadian Accessibility Standards Development Organization develops and recommends accessibility standards and supports research.",
+     "fr": "L'Organisation canadienne d'élaboration de normes d'accessibilité élabore et recommande des normes d'accessibilité et soutient la recherche.",
+     "cite": ["17", "18"]},
+    {"en": "The Accessibility Commissioner, a member of the Canadian Human Rights Commission, enforces the Act.",
+     "fr": "Le commissaire à l'accessibilité, membre de la Commission canadienne des droits de la personne, veille à l'application de la loi.",
+     "cite": ["2", "73"]},
+    {"en": "A Chief Accessibility Officer advises the Minister on systemic or emerging accessibility issues.",
+     "fr": "Un dirigeant principal de l'accessibilité conseille le ministre sur les questions d'accessibilité systémiques ou nouvelles.",
+     "cite": ["111", "113"]}
+   ]
+  },
+  {
+   "heading": {"en": "Enforcement and remedies", "fr": "Application et recours"},
+   "items": [
+    {"en": "The Accessibility Commissioner can inspect, order documents to be produced, and order an entity to stop a contravention.",
+     "fr": "Le commissaire à l'accessibilité peut inspecter, ordonner la production de documents et ordonner à une entité de mettre fin à une contravention.",
+     "cite": ["73", "74", "75"]},
+    {"en": "Contraventions can lead to warnings or administrative monetary penalties, whose purpose is to promote compliance, not to punish.",
+     "fr": "Les contraventions peuvent entraîner des avertissements ou des sanctions administratives pécuniaires, qui visent à favoriser le respect de la loi et non à punir.",
+     "cite": ["77", "78"]},
+    {"en": "An individual harmed by a contravention of the regulations can complain to the Accessibility Commissioner, who can order corrective measures and compensation.",
+     "fr": "Une personne lésée par une contravention aux règlements peut porter plainte auprès du commissaire à l'accessibilité, qui peut ordonner des mesures correctives et une indemnisation.",
+     "cite": ["94", "102"]},
+    {"en": "Decisions on complaints can be appealed to the Canadian Human Rights Tribunal.",
+     "fr": "Les décisions sur les plaintes peuvent être portées en appel devant le Tribunal canadien des droits de la personne.",
+     "cite": ["104"]}
+   ]
+  },
+  {
+   "heading": {"en": "Reporting and review", "fr": "Rapports et examen"},
+   "items": [
+    {"en": "The Accessibility Commissioner reports every year, with the number of inspections, orders, notices of violation and complaints, and any systemic issues they show.",
+     "fr": "Le commissaire à l'accessibilité fait rapport chaque année, avec le nombre d'inspections, d'ordonnances, de procès-verbaux et de plaintes, et les problèmes systémiques qu'ils révèlent.",
+     "cite": ["39"]},
+    {"en": "Parliament must review the Act five years after the first regulation is made under it, followed by independent reviews, which must consult persons with disabilities.",
+     "fr": "Le Parlement doit examiner la loi cinq ans après la prise du premier règlement, puis des examens indépendants, qui doivent consulter les personnes handicapées, doivent suivre.",
+     "cite": ["131", "132"]}
+   ]
+  },
+  {
+   "heading": {"en": "Limits set by the text itself", "fr": "Limites fixées par le texte lui-même"},
+   "items": [
+    {"en": "Individual complaints are about contraventions of the regulations made under the Act, not directly about its other duties.",
+     "fr": "Les plaintes individuelles portent sur les contraventions aux règlements pris en vertu de la loi, et non directement sur ses autres obligations.",
+     "cite": ["94"]},
+    {"en": "The territorial governments are excluded, and the Canadian Forces and RCMP keep their service and qualification requirements.",
+     "fr": "Les gouvernements territoriaux sont exclus, et les Forces canadiennes et la GRC conservent leurs exigences de service et de qualification.",
+     "cite": ["8", "9", "10"]},
+    {"en": "Entities can be exempted from regulations by ministerial order.",
+     "fr": "Des entités peuvent être exemptées de dispositions réglementaires par arrêté ministériel.",
+     "cite": ["121"]}
+   ]
+  },
+  {
+   "heading": {"en": "Implementation evidence, court decisions and criticism", "fr": "Preuves de mise en œuvre, décisions judiciaires et critiques"},
+   "items": [],
+   "empty": {"en": "No reports, audits, court decisions or published criticism about this Act are in the collection yet, so none is summarized here. Their absence says nothing about how the Act has worked.",
+             "fr": "Aucun rapport, aucune vérification, aucune décision judiciaire ni aucune critique publiée sur cette loi ne figure encore dans la collection; rien n'est donc résumé ici. Leur absence ne dit rien sur l'efficacité de la loi."}
+  }
+ ]
+}

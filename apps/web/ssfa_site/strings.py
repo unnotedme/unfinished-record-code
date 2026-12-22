@@ -69,7 +69,17 @@ T = {
         "bills_heading": "Bills (LEGISinfo, private preview)",
         "bill": "Bill", "session": "Session", "link": "Link", "assent": "Royal Assent",
         "link_words": {"enacts": "enacted it", "amends": "amended it"},
-        "sources_heading": "Where this record comes from",
+        "sources_heading": "Evidence and provenance",
+        "glance": "At a glance", "jurisdiction": "Jurisdiction", "jurisdictions": {"CA": "Federal", "NS": "Nova Scotia", "INTL": "International"},
+        "current_version": "Current version", "current_version_val": "Version {n} of {total}, from {date}",
+        "length": "Length", "regs_count": "Regulations made under it",
+        "purpose_heading": "Purpose", "purpose_intro": "In the law's own words:",
+        "parts_heading": "Main parts",
+        "profile_heading": "Research profile",
+        "profile_intro": "What the law sets out, summarized from its text. Each point links to the sections it comes from; the official text has the exact wording. Reports, court decisions and other evidence about how the law has worked are not in the collection yet.",
+        "cite_word": "s.",
+        "prov_file": "Stored copy of the current text:", "prov_versions": "{n} dated versions held",
+        "prov_profile": "Research profile written {date}, from version {n}",
         "retrieved": "retrieved {date}",
         "fallback": "Available in English only.",
         "acts_title": "Federal Acts", "acts_intro": "Every consolidated federal Act Justice Canada publishes, in its current form.",
@@ -186,7 +196,17 @@ T = {
         "bills_heading": "Projets de loi (LEGISinfo, aperçu privé)",
         "bill": "Projet de loi", "session": "Session", "link": "Lien", "assent": "Sanction royale",
         "link_words": {"enacts": "l'a édictée", "amends": "l'a modifiée"},
-        "sources_heading": "Provenance de ce document",
+        "sources_heading": "Preuves et provenance",
+        "glance": "En bref", "jurisdiction": "Compétence", "jurisdictions": {"CA": "Fédérale", "NS": "Nouvelle-Écosse", "INTL": "Internationale"},
+        "current_version": "Version actuelle", "current_version_val": "Version {n} sur {total}, depuis le {date}",
+        "length": "Longueur", "regs_count": "Règlements pris en vertu de la loi",
+        "purpose_heading": "Objet", "purpose_intro": "Selon le texte même de la loi :",
+        "parts_heading": "Principales parties",
+        "profile_heading": "Profil de recherche",
+        "profile_intro": "Ce que prévoit la loi, résumé à partir de son texte. Chaque point renvoie aux articles dont il provient; le texte officiel en donne le libellé exact. Les rapports, décisions judiciaires et autres preuves sur l'application de la loi ne sont pas encore dans la collection.",
+        "cite_word": "art.",
+        "prov_file": "Copie conservée du texte actuel :", "prov_versions": "{n} versions datées conservées",
+        "prov_profile": "Profil de recherche rédigé le {date}, à partir de la version {n}",
         "retrieved": "consulté le {date}",
         "fallback": "Disponible en anglais seulement.",
         "acts_title": "Lois fédérales", "acts_intro": "Toutes les lois fédérales codifiées publiées par Justice Canada, dans leur forme actuelle.",
@@ -352,14 +372,15 @@ METHODS = {
 <p>The 14 categories come from the project's taxonomy. Categories were suggested for each Act, with the help of AI, from the Act's title and stated purpose; {in_scope} of the {acts} Acts were found to be in scope. The project lead approved the suggestions on 22 December 2026. An Act can belong to more than one category.</p>
 <p>Regulations take the categories of the Act they are made under, and their pages say so. The exception is eight broad Acts whose regulations mostly concern other subjects: the Broadcasting Act, the Canada Transportation Act, the Criminal Code, the Canada Elections Act, the Department of Employment and Social Development Act, the Canada Labour Code, the Public Service Employment Act and the Royal Canadian Mounted Police Act. Even so, a regulation may sit in a category that fits its Act better than it fits the regulation itself.</p>
 <h2>Images</h2>
-<p>The images on the history page and on some law pages come from Wikimedia Commons. Each one is in the public domain or under an open licence, and its author, licence and source are shown with it and listed on the <a href="{sources}#images">Sources</a> page. They were chosen to illustrate a law's subject; a picture is not evidence of what the law says.</p>
+<p>The images on the history page and on some law pages come from Wikimedia Commons. Each one is in the public domain or under an open licence, and its author, licence and source are shown with it and listed on the <a href="{sources_images}">Sources</a> page. They were chosen to illustrate a law's subject; a picture is not evidence of what the law says.</p>
 <h2>What AI did</h2>
 <ul>
 <li>It suggested the categories, which a person then approved.</li>
 <li>It chose the images and wrote their descriptions.</li>
 <li>It helped write the software that collects, checks and publishes the laws, and the wording of this site.</li>
+<li>It wrote the research profile of the Accessible Canada Act, a summary of what the Act sets out. Every point links to the sections it comes from, and the site will not build if a cited section disappears from the current text.</li>
 </ul>
-<p>The text of the laws, their dates and their versions come from the sources, not from AI. The project's rules allow AI-written research on this site provided every statement links to its source in the collection; none has been published yet.</p>
+<p>The text of the laws, their dates and their versions come from the sources, not from AI. The project's rules allow AI-written research on this site provided every statement links to its source in the collection. The "At a glance" boxes, quoted purpose sections and lists of parts on law pages are taken directly from the laws' files, not written by AI.</p>
 <h2>The text of the laws</h2>
 <p>The text shown is converted from Justice Canada's XML files and is not the official version. Editorial material, such as lists of recent amendments, is left out. For legal purposes, use the official text linked from each page.</p>
 {errors}""",
@@ -387,14 +408,15 @@ METHODS = {
 <p>Les 14 catégories proviennent de la taxonomie du projet. Des catégories ont été proposées pour chaque loi, avec l'aide de l'IA, à partir de son titre et de son objet; {in_scope} des {acts} lois ont été jugées pertinentes. La personne responsable du projet a approuvé les propositions le 22 décembre 2026. Une loi peut appartenir à plusieurs catégories.</p>
 <p>Les règlements prennent les catégories de la loi en vertu de laquelle ils sont pris, et leurs pages l'indiquent. Font exception huit lois de portée générale dont les règlements portent surtout sur d'autres sujets : la Loi sur la radiodiffusion, la Loi sur les transports au Canada, le Code criminel, la Loi électorale du Canada, la Loi sur le ministère de l'Emploi et du Développement social, le Code canadien du travail, la Loi sur l'emploi dans la fonction publique et la Loi sur la Gendarmerie royale du Canada. Même ainsi, un règlement peut se trouver dans une catégorie qui convient mieux à sa loi qu'à lui-même.</p>
 <h2>Images</h2>
-<p>Les images de la page d'histoire et de certaines pages de lois proviennent de Wikimedia Commons. Chacune est du domaine public ou sous une licence ouverte; son auteur, sa licence et sa source sont indiqués avec elle et sur la page <a href="{sources}#images">Sources</a>. Elles ont été choisies pour illustrer le sujet d'une loi; une image ne prouve pas ce que dit la loi.</p>
+<p>Les images de la page d'histoire et de certaines pages de lois proviennent de Wikimedia Commons. Chacune est du domaine public ou sous une licence ouverte; son auteur, sa licence et sa source sont indiqués avec elle et sur la page <a href="{sources_images}">Sources</a>. Elles ont été choisies pour illustrer le sujet d'une loi; une image ne prouve pas ce que dit la loi.</p>
 <h2>Ce que l'IA a fait</h2>
 <ul>
 <li>Elle a proposé les catégories, qu'une personne a ensuite approuvées.</li>
 <li>Elle a choisi les images et rédigé leurs descriptions.</li>
 <li>Elle a aidé à écrire le logiciel qui recueille, vérifie et publie les lois, ainsi que les textes de ce site.</li>
+<li>Elle a rédigé le profil de recherche de la Loi canadienne sur l'accessibilité, un résumé de ce que prévoit la loi. Chaque point renvoie aux articles dont il provient, et le site ne peut être produit si un article cité disparaît du texte actuel.</li>
 </ul>
-<p>Le texte des lois, leurs dates et leurs versions proviennent des sources, pas de l'IA. Les règles du projet permettent de publier sur ce site des recherches rédigées par l'IA, à condition que chaque affirmation renvoie à sa source dans la collection; aucune n'a encore été publiée.</p>
+<p>Le texte des lois, leurs dates et leurs versions proviennent des sources, pas de l'IA. Les règles du projet permettent de publier sur ce site des recherches rédigées par l'IA, à condition que chaque affirmation renvoie à sa source dans la collection. Les encadrés « En bref », les articles d'objet cités et les listes de parties des pages de lois sont tirés directement des fichiers des lois, et non rédigés par l'IA.</p>
 <h2>Le texte des lois</h2>
 <p>Le texte affiché est converti à partir des fichiers XML de Justice Canada et n'est pas la version officielle. Les éléments éditoriaux, comme les listes de modifications récentes, sont omis. À des fins juridiques, consultez le texte officiel indiqué sur chaque page.</p>
 {errors}""",

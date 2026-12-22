@@ -5,7 +5,7 @@ from pathlib import Path
 
 from ssfa_site.build import Site
 from ssfa_site.check import check
-from ssfa_site.compare import compare, sections, word_diff
+from ssfa_site.compare import compare, purpose, sections, word_diff
 from ssfa_site.text import ClmlRenderer, JusticeRenderer
 
 ACT_XML = """<Statute xmlns:lims="http://justice.gc.ca/lims" xml:lang="{lang}">
@@ -226,6 +226,34 @@ class SiteTests(unittest.TestCase):
         page = out / "en/acts/T-1/index.html"
         page.write_text(page.read_text().replace('alt="A test picture"', 'alt=""'))
         self.assertIn("en/acts/T-1/index.html: image without a description", check(out))
+
+    def profile(self, cite):
+        return {"CA/act/T-1": {"canonical": "CA/act/T-1", "written": "2026-12-22", "based_on_version": 2, "sections": [
+            {"heading": {"en": "Obligations", "fr": "Obligations"},
+             "items": [{"en": "Defines a barrier.", "fr": "Définit un obstacle.", "cite": cite}]},
+            {"heading": {"en": "Court decisions", "fr": "Décisions"}, "items": [],
+             "empty": {"en": "None in the collection yet.", "fr": "Aucune pour l'instant."}}]}}
+
+    def test_at_a_glance_and_research_profile_with_section_links(self):
+        out = self.build(profiles=self.profile(["2"]))
+        self.assertEqual(check(out), [])
+        page = self.read(out, "en/acts/T-1")
+        self.assertIn("At a glance", page)
+        self.assertIn("<dt>Jurisdiction</dt><dd>Federal</dd>", page)
+        self.assertIn('Defines a barrier. <span class="cites">(<a href="/en/acts/T-1/text/#s-2">s.\u00a02</a>)</span>', page)
+        self.assertIn("None in the collection yet.", page)
+        self.assertIn("Research profile written December 22, 2026, from version 2", page)
+        self.assertIn('art.\u00a02</a>', self.read(out, "fr/lois/T-1"))
+
+    def test_profile_citing_a_missing_section_is_a_build_problem(self):
+        out = self.root / "site"
+        manifest = Site(self.data, data_root=self.root, out=out, today=date(2026, 12, 22), profiles=self.profile(["99"])).build()
+        self.assertTrue(any("profile cites missing section(s) 99" in p for p in manifest["problems"]))
+
+    def test_purpose_section_is_found(self):
+        xml = ACT_XML.format(lang="en").replace("<Section><Label>2</Label>", "<Section><MarginalNote>Purpose</MarginalNote><Label>2</Label>").encode()
+        self.assertEqual(purpose(xml)[0], "2")
+        self.assertIsNone(purpose(ACT_XML.format(lang="en").encode()))
 
     def test_english_only_record_falls_back_with_a_note(self):
         out = self.build()

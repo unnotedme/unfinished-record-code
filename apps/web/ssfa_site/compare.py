@@ -139,3 +139,15 @@ _ANCHOR = re.compile(r"[^0-9A-Za-z]+")
 
 def anchor(key: str) -> str:
     return "c-" + _ANCHOR.sub("-", key).strip("-").lower()
+
+
+PURPOSE_NOTES = {"purpose", "purposes", "purpose of act", "purpose of this act", "object", "objects", "object of act",
+                 "objet", "objets", "objet de la loi", "objet de la présente loi", "mission"}
+
+
+def purpose(content: bytes) -> tuple[str, str] | None:
+    """(label, text) of the section whose marginal note says it states the law's purpose, if there is one."""
+    for key, title, text in sections(content):
+        if not key.startswith("S:") and title.strip().lower().rstrip(".") in PURPOSE_NOTES and text:
+            return key, text
+    return None

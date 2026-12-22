@@ -22,7 +22,7 @@ from urllib.parse import quote
 from . import compare as cmp
 from .history import DIR as HISTORY_DIR
 from .strings import ABOUT, METHODS, REPORT, SECTIONS, T
-from .text import ClmlRenderer, JusticeRenderer
+from .text import ClmlRenderer, JusticeRenderer, anchor
 
 LANGS = ("en", "fr")
 RULER_START = 1867
@@ -77,7 +77,10 @@ class Site:
                  indexable: bool = False, text: bool = True, today: date | None = None,
                  site_url: str | None = None, issues_repo: str | None = None,
                  categories: dict[str, list[str]] | None = None, taxonomy: dict[str, dict[str, str]] | None = None,
-                 no_inherit: set[str] | None = None, images: list[dict] | None = None, images_dir: Path | None = None):
+                 no_inherit: set[str] | None = None, images: list[dict] | None = None, images_dir: Path | None = None,
+                 profiles: dict[str, dict] | None = None):
+        self.profiles = profiles or {}
+        self._facts: dict[tuple[str, str], dict] = {}
         self.images = images or []
         self.images_dir = images_dir or HISTORY_DIR / "images"
         self.data_root = data_root
@@ -304,7 +307,7 @@ class Site:
 <figcaption><span>{start}</span><span class="cap-mid">{esc(label)}</span><span class="cap-end">{end}, {esc(T[lang]["ruler_today"])}</span></figcaption>
 </figure>"""
 
-    def sources_list(self, d: dict, lang: str) -> str:
+    def sources_list(self, d: dict, lang: str, extra: list[str] | None = None) -> str:
         t = T[lang]
         items = []
         official = (d.get("meta") or {}).get("official_page")
@@ -320,6 +323,7 @@ class Site:
             label = f'<a href="{esc(web)}">{esc(name)}</a>' if web else esc(name)
             count = f'{t["files_n"].format(n=len(files))}, ' if len(files) > 1 else ""
             items.append(f'<li>{label} <span class="quiet">({esc(count)}{esc(t["retrieved"].format(date=fmt_date(newest["retrieved"], lang)))})</span></li>')
+        items += extra or []
         return f'<h2>{esc(t["sources_heading"])}</h2><ul class="plain">{"".join(items)}</ul>'
 
     def dl(self, rows: list[tuple[str, str]]) -> str:
@@ -360,7 +364,18 @@ class Site:
         cats = self.category_links(canonical, lang)
         if cats:
             facts.insert(0, (t["category_fact"], cats))
-        body.append(self.dl(facts))
+        facts.append((t["jurisdiction"], esc(t["jurisdictions"].get(d.get("jurisdiction"), d.get("jurisdiction") or ""))))
+        vs = d.get("versions") or []
+        if len(vs) > 1 and vs[-1].get("from"):
+            facts.append((t["current_version"], esc(t["current_version_val"].format(n=vs[-1]["n"], total=len(vs), date=fmt_date(vs[-1]["from"], lang)))))
+        if m.get("section_count"):
+            facts.append((t["length"], esc(t["sections_n"].format(n=num(m["section_count"], lang)))))
+        if d["type"] == "act":
+            regs_n = sum(1 for r in d.get("regulations") or [] if r["canonical"] in self.groups)
+            if regs_n:
+                facts.append((t["regs_count"], f'<a href="#regulations">{esc(num(regs_n, lang))}</a>'))
+        body.append(f'<h2 class="glance-h">{esc(t["glance"])}</h2>')
+        body.append(self.dl([(k, v) for k, v in facts if v]))
         if img := self.image_for(canonical, lang):
             body.append(self.figure(img, lang))
 
@@ -373,6 +388,8 @@ class Site:
         cited = m.get("cited_source")
         if cited:
             body.append(f'<p>{esc(t["cited_source"])} <a href="{esc(cited["url"])}">{esc(cited["url"])}</a></p>')
+        if has_text:
+            body.append(self.profile_html(canonical, d, lang, text_url))
 
         versions = d.get("versions") or []
         if versions:
@@ -403,7 +420,7 @@ class Site:
 
         if d["type"] == "act":
             regs = [r for r in d.get("regulations") or [] if r["canonical"] in self.groups]
-            body.append(f'<h2>{esc(t["regs_heading"])}</h2>')
+            body.append(f'<h2 id="regulations">{esc(t["regs_heading"])}</h2>')
             if regs:
                 body.append('<ul class="plain">' + "".join(
                     f'<li><a href="{self.doc_url(r["canonical"], lang)}">{esc(self.pick(r["canonical"], lang)[0]["title"])}</a></li>'
@@ -428,7 +445,7 @@ class Site:
                             f'<th scope="col">{esc(t["assent"])}</th></tr></thead><tbody>{rows}</tbody></table></div>')
         if m.get("notes") and d["type"] not in ("act", "regulation"):
             body.append(f'<h2>{esc(t["notes"])}</h2><p lang="en">{esc(m["notes"])}</p>')
-        body.append(self.sources_list(d, lang))
+        body.append(self.sources_list(d, lang, self.provenance(canonical, d, lang)))
         body.append(self.report_line(lang, self.doc_url(canonical, lang), f"{canonical} ({d['lang']})", d["title"]))
 
         crumbs = [(t["nav"][section], self.url(lang, section))]
@@ -486,6 +503,73 @@ class Site:
                else self.doc_url(canonical, other))
         self.write(self.doc_url(canonical, lang, CHANGES[lang] + "/" + str(new_n)),
                    self.page(lang, title, body, alt=alt, section=self.section_of(d["type"]), crumbs=crumbs))
+
+    def law_facts(self, canonical: str, d: dict) -> dict:
+        """From the current Justice Canada file: table of contents, purpose section and section labels (cached)."""
+        key = (canonical, d["lang"])
+        if key in self._facts:
+            return self._facts[key]
+        facts = {"toc": [], "purpose": None, "labels": set(), "anchors": {}}
+        current = next((v for v in reversed(d.get("versions") or []) if v.get("file")), None)
+        if current and current["file"].endswith(".xml") and not current["file"].startswith("bronze/legislation-gov-uk/"):
+            try:
+                content = (self.data_root / current["file"]).read_bytes()
+                r = JusticeRenderer()
+                r.render(content)
+                facts["toc"] = r.toc
+                facts["purpose"] = cmp.purpose(content)
+                facts["labels"] = {k for k, _, _ in cmp.sections(content)}
+            except (OSError, ValueError, SyntaxError):
+                pass
+        self._facts[key] = facts
+        return facts
+
+    def cite(self, labels: list[str], text_url: str, lang: str) -> str:
+        word = T[lang]["cite_word"]
+        return ", ".join(f'<a href="{text_url}#{anchor(l)}">{esc(word)}\u00a0{esc(l)}</a>' for l in labels)
+
+    def profile_html(self, canonical: str, d: dict, lang: str, text_url: str) -> str:
+        t = T[lang]
+        facts = self.law_facts(canonical, d)
+        out = []
+        if facts["purpose"]:
+            label, text = facts["purpose"]
+            out.append(f'<h2>{esc(t["purpose_heading"])}</h2><p class="quiet">{esc(t["purpose_intro"])} {self.cite([label], text_url, lang)}</p>'
+                       f'<blockquote class="purpose" lang="{d["lang"]}"><p>{esc(text)}</p></blockquote>')
+        parts = [(hid, text) for lvl, hid, text in facts["toc"] if lvl == 1 and text.upper().startswith(("PART ", "PARTIE "))]
+        if len(parts) > 1:
+            out.append(f'<h2>{esc(t["parts_heading"])}</h2><ol class="parts" lang="{d["lang"]}">'
+                       + "".join(f'<li><a href="{text_url}#{hid}">{esc(text)}</a></li>' for hid, text in parts) + "</ol>")
+        prof = self.profiles.get(canonical)
+        if prof:
+            secs = []
+            for sec in prof["sections"]:
+                items = []
+                for item in sec.get("items", []):
+                    missing = [c for c in item["cite"] if c not in facts["labels"]]
+                    if missing:
+                        self.problems.append(f"{canonical} {d['lang']}: profile cites missing section(s) {', '.join(missing)}")
+                    items.append(f'<li>{esc(item[lang])} <span class="cites">({self.cite(item["cite"], text_url, lang)})</span></li>')
+                content = f'<ul class="profile-points">{"".join(items)}</ul>' if items else f'<p class="quiet">{esc(sec["empty"][lang])}</p>'
+                secs.append(f'<section class="profile-sec"><h3>{esc(sec["heading"][lang])}</h3>{content}</section>')
+            out.append(f'<h2 id="profile">{esc(t["profile_heading"])}</h2><p>{esc(t["profile_intro"])}</p>{"".join(secs)}')
+        return "".join(out)
+
+    def provenance(self, canonical: str, d: dict, lang: str) -> list[str]:
+        t = T[lang]
+        items = []
+        current = next((v for v in reversed(d.get("versions") or []) if v.get("file")), None)
+        if current:
+            sha = current["file"].rsplit("/", 1)[-1].split(".")[0]
+            if len(sha) == 64:
+                items.append(f'<li>{esc(t["prov_file"])} <code title="SHA-256 {sha}">{sha[:12]}…</code></li>')
+        vs = d.get("versions") or []
+        if vs:
+            items.append(f'<li>{esc(t["prov_versions"].format(n=num(len(vs), lang)))}</li>')
+        prof = self.profiles.get(canonical)
+        if prof:
+            items.append(f'<li>{esc(t["prov_profile"].format(date=fmt_date(prof["written"], lang), n=prof["based_on_version"]))}</li>')
+        return items
 
     def text_page(self, canonical: str, d: dict, lang: str, fallback: bool, crumbs) -> None:
         t = T[lang]
@@ -876,6 +960,7 @@ class Site:
                                      versions=num(c["versions"], lang), missing=num(missing, lang), in_scope=num(in_scope, lang),
                                      categories=self.url(lang, "categories"), timeline=self.url(lang, "timeline"),
                                      sources=self.url(lang, "sources"),
+                                     sources_images=self.url(lang, "sources") + ("#images" if self.images else ""),
                                      errors=t["methods_errors"].format(report=self.url(lang, "report")) if self.issues_repo else "")
         body = f'<h1>{esc(t["methods_title"])}</h1><div class="prose">{prose}</div>'
         other = t["other_lang_code"]

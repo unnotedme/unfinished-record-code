@@ -225,3 +225,13 @@ h1.cat-title { border-left: 10px solid var(--cat); padding-left: .75rem; }
 .law-image figcaption { font: .85rem/1.45 var(--sans); color: var(--muted); margin-top: .4rem; }
 .law-image figcaption .cap { color: var(--ink); }
 @media (prefers-reduced-motion: no-preference) { .history .decade > h2 { scroll-margin-top: 1rem; } }
+
+/* research profile */
+.glance-h { margin-top: 1.25rem; }
+blockquote.purpose { margin: .5rem 0 1.5rem; padding: .75rem 1rem; border-left: 4px solid var(--green); background: var(--surface); max-width: var(--measure); }
+blockquote.purpose p { margin: 0; }
+.parts { max-width: var(--measure); }
+.profile-sec { max-width: var(--measure); }
+.profile-sec h3 { font-size: 1.1rem; margin: 1.25rem 0 .4rem; }
+.profile-points li { margin-bottom: .45rem; }
+.cites { font: .85rem var(--sans); white-space: normal; }

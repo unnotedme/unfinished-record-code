@@ -40,6 +40,7 @@ It documents progress and regression alike: protections that were won, bills tha
 | Loader: silver records → Postgres, with version history | [load.py](data-engineering/ssfa_ingest/load.py), [0002](database/migrations/0002_silver_loader.sql), [0003](database/migrations/0003_version_history.sql), [0004](database/migrations/0004_point_in_time.sql) | Tested on throwaway Postgres 17: 212 versions back to 2003, no clashes, reload is a no-op, upgrade path and fresh load give identical timelines |
 | Categories: AI-assisted suggestions for all 898 Acts, published once approved | [research/categories/acts.csv](research/categories/acts.csv), [ADR-018](docs/decisions/ADR-018-categories.md) | All suggestions approved by the project lead and published 2026-12-22 (195 Acts in scope) |
 | History of rights: filterable timeline of Acts, changes, constitutional texts and court decisions, with openly licensed images | [research/history/](research/history/images.json), [ADR-020](docs/decisions/ADR-020-history-and-images.md) | Built; 11 images |
+| Law pages as research profiles: at a glance, the law's own purpose section, its parts, provenance; full sourced profile for the Accessible Canada Act | [research/profiles/](research/profiles/README.md), [ADR-019](docs/decisions/ADR-019-ai-research.md) | Built; 1 full profile (pilot) |
 | Architecture decision records | [docs/decisions/](docs/decisions/) | ADR-001 to ADR-020 |
 | AI governance | [AI_GOVERNANCE.md](AI_GOVERNANCE.md) | Draft |
 
