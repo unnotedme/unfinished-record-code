@@ -20,7 +20,7 @@ T = {
         "skip": "Skip to main content",
         "nav_label": "Main",
         "nav": {"categories": "Categories", "acts": "Acts", "regulations": "Regulations", "constitution": "Constitution and courts",
-                "timeline": "Timeline", "sources": "Sources", "methods": "Methods", "about": "About"},
+                "timeline": "History", "sources": "Sources", "methods": "Methods", "about": "About"},
         "home": "Home",
         "preview": "Private preview. Not for publication: this build contains LEGISinfo content, which needs Parliament's permission to republish.",
         "footer_official": "This is not the official version of any law. For legal purposes, use the official publications linked on each page.",
@@ -82,10 +82,24 @@ T = {
         "types": {"act": "Act", "regulation": "Regulation", "constitutional_provision": "Constitution",
                   "constitutional_amendment": "Constitutional amendment", "court_decision": "Court decision",
                   "international_convention": "International convention"},
-        "timeline_title": "When the laws were made",
+        "timeline_title": "History of rights",
+        "history_intro": "Acts, constitutional texts and court decisions on equality, human rights and accessibility, in the order they happened. Choose a decade, a category or a kind of record to narrow the list.",
+        "history_scope": "Everything here is federal. Repealed Acts, bills and provincial law are not in the collection yet, so this is not yet a complete history. More in",
+        "history_nocat": "Constitutional texts and court decisions have no categories yet, so they appear only when all categories are shown.",
+        "history_missing": "{n} Acts with a category give no year in their files and are not listed.",
+        "f_label": "Filter the history", "f_decade": "Decade", "f_category": "Category", "f_kind": "Kind of record",
+        "f_all_decades": "All decades", "f_all_categories": "All categories", "f_all_kinds": "All kinds", "f_reset": "Show everything",
+        "f_kinds": {"act": "Acts passed", "amended": "Changes to Acts", "constitution": "Constitution", "decision": "Court decisions", "convention": "International agreements"},
+        "ev_kinds": {"act": "Act passed", "amended": "Act changed", "constitution": "Constitution", "decision": "Court decision", "convention": "International agreement"},
+        "ev_new_version": "Version {n} in force from this date.", "ev_see_changes": "See what changed",
+        "history_count": "{n} entries shown", "history_count_one": "{n} entry shown",
+        "figures_title": "In figures", "figures_caption": "Acts by decade of enactment",
+        "img_source": "Source:", "img_via": "via", "public_domain": "public domain",
+        "images_title": "Images", "images_intro": "The images come from Wikimedia Commons. Each is in the public domain or under the licence shown, keeps that licence, and was resized for this site.",
+        "col_image": "Image", "col_law": "Law", "col_author": "Author",
         "timeline_intro": "Federal Acts in force today, by the decade in which each was enacted. Acts that have been repealed are not in this collection yet, so earlier decades look emptier than they were.",
         "timeline_missing": "{n} Acts give no year in their files, for example the Access to Information Act, and are not counted.",
-        "see_figures": "See the figures by decade",
+        "see_figures": "Explore the history of rights",
         "decade": "Decade", "acts_count": "Acts",
         "cat_timeline_title": "Categories by decade",
         "cat_timeline_intro": "Acts in each category, by the decade in which they were enacted. The bigger the dot, the more Acts; the number is under each dot. An Act in more than one category is counted in each.",
@@ -123,7 +137,7 @@ T = {
         "skip": "Passer au contenu principal",
         "nav_label": "Principal",
         "nav": {"categories": "Catégories", "acts": "Lois", "regulations": "Règlements", "constitution": "Constitution et tribunaux",
-                "timeline": "Chronologie", "sources": "Sources", "methods": "Méthodes", "about": "À propos"},
+                "timeline": "Histoire", "sources": "Sources", "methods": "Méthodes", "about": "À propos"},
         "home": "Accueil",
         "preview": "Aperçu privé. Ne pas publier : cette version contient des données de LEGISinfo, dont la reproduction exige la permission du Parlement.",
         "footer_official": "Ceci n'est la version officielle d'aucune loi. À des fins juridiques, consultez les publications officielles indiquées sur chaque page.",
@@ -185,10 +199,24 @@ T = {
         "types": {"act": "Loi", "regulation": "Règlement", "constitutional_provision": "Constitution",
                   "constitutional_amendment": "Modification constitutionnelle", "court_decision": "Décision judiciaire",
                   "international_convention": "Convention internationale"},
-        "timeline_title": "Quand les lois ont été adoptées",
+        "timeline_title": "Histoire des droits",
+        "history_intro": "Les lois, les textes constitutionnels et les décisions judiciaires sur l'égalité, les droits de la personne et l'accessibilité, dans l'ordre où ils sont survenus. Choisissez une décennie, une catégorie ou un type de document pour réduire la liste.",
+        "history_scope": "Tout ce qui figure ici est fédéral. Les lois abrogées, les projets de loi et le droit provincial ne sont pas encore dans la collection : ce n'est donc pas encore une histoire complète. Pour en savoir plus :",
+        "history_nocat": "Les textes constitutionnels et les décisions judiciaires n'ont pas encore de catégorie : ils n'apparaissent que lorsque toutes les catégories sont affichées.",
+        "history_missing": "{n} lois classées dans une catégorie n'indiquent aucune année dans leurs fichiers et ne sont pas listées.",
+        "f_label": "Filtrer l'histoire", "f_decade": "Décennie", "f_category": "Catégorie", "f_kind": "Type de document",
+        "f_all_decades": "Toutes les décennies", "f_all_categories": "Toutes les catégories", "f_all_kinds": "Tous les types", "f_reset": "Tout afficher",
+        "f_kinds": {"act": "Lois adoptées", "amended": "Modifications de lois", "constitution": "Constitution", "decision": "Décisions judiciaires", "convention": "Accords internationaux"},
+        "ev_kinds": {"act": "Loi adoptée", "amended": "Loi modifiée", "constitution": "Constitution", "decision": "Décision judiciaire", "convention": "Accord international"},
+        "ev_new_version": "Version {n} en vigueur à partir de cette date.", "ev_see_changes": "Voir ce qui a changé",
+        "history_count": "{n} entrées affichées", "history_count_one": "{n} entrée affichée",
+        "figures_title": "En chiffres", "figures_caption": "Lois selon la décennie d'adoption",
+        "img_source": "Source :", "img_via": "via", "public_domain": "domaine public",
+        "images_title": "Images", "images_intro": "Les images proviennent de Wikimedia Commons. Chacune est du domaine public ou sous la licence indiquée, qu'elle conserve, et a été redimensionnée pour ce site.",
+        "col_image": "Image", "col_law": "Texte", "col_author": "Auteur",
         "timeline_intro": "Les lois fédérales en vigueur aujourd'hui, selon la décennie de leur adoption. Les lois abrogées ne figurent pas encore dans la collection : les décennies anciennes paraissent donc moins remplies qu'elles ne l'étaient.",
         "timeline_missing": "{n} lois n'indiquent aucune année dans leurs fichiers, par exemple la Loi sur l'accès à l'information, et ne sont pas comptées.",
-        "see_figures": "Voir les données par décennie",
+        "see_figures": "Explorer l'histoire des droits",
         "decade": "Décennie", "acts_count": "Lois",
         "cat_timeline_title": "Les catégories par décennie",
         "cat_timeline_intro": "Les lois de chaque catégorie, selon la décennie de leur adoption. Plus le point est gros, plus il y a de lois; le nombre figure sous chaque point. Une loi qui appartient à plusieurs catégories est comptée dans chacune.",
@@ -323,9 +351,12 @@ METHODS = {
 <h2>How categories were assigned</h2>
 <p>The 14 categories come from the project's taxonomy. Categories were suggested for each Act, with the help of AI, from the Act's title and stated purpose; {in_scope} of the {acts} Acts were found to be in scope. The project lead approved the suggestions on 22 December 2026. An Act can belong to more than one category.</p>
 <p>Regulations take the categories of the Act they are made under, and their pages say so. The exception is eight broad Acts whose regulations mostly concern other subjects: the Broadcasting Act, the Canada Transportation Act, the Criminal Code, the Canada Elections Act, the Department of Employment and Social Development Act, the Canada Labour Code, the Public Service Employment Act and the Royal Canadian Mounted Police Act. Even so, a regulation may sit in a category that fits its Act better than it fits the regulation itself.</p>
+<h2>Images</h2>
+<p>The images on the history page and on some law pages come from Wikimedia Commons. Each one is in the public domain or under an open licence, and its author, licence and source are shown with it and listed on the <a href="{sources}#images">Sources</a> page. They were chosen to illustrate a law's subject; a picture is not evidence of what the law says.</p>
 <h2>What AI did</h2>
 <ul>
 <li>It suggested the categories, which a person then approved.</li>
+<li>It chose the images and wrote their descriptions.</li>
 <li>It helped write the software that collects, checks and publishes the laws, and the wording of this site.</li>
 </ul>
 <p>The text of the laws, their dates and their versions come from the sources, not from AI. The project's rules allow AI-written research on this site provided every statement links to its source in the collection; none has been published yet.</p>
@@ -355,9 +386,12 @@ METHODS = {
 <h2>Comment les catégories ont été attribuées</h2>
 <p>Les 14 catégories proviennent de la taxonomie du projet. Des catégories ont été proposées pour chaque loi, avec l'aide de l'IA, à partir de son titre et de son objet; {in_scope} des {acts} lois ont été jugées pertinentes. La personne responsable du projet a approuvé les propositions le 22 décembre 2026. Une loi peut appartenir à plusieurs catégories.</p>
 <p>Les règlements prennent les catégories de la loi en vertu de laquelle ils sont pris, et leurs pages l'indiquent. Font exception huit lois de portée générale dont les règlements portent surtout sur d'autres sujets : la Loi sur la radiodiffusion, la Loi sur les transports au Canada, le Code criminel, la Loi électorale du Canada, la Loi sur le ministère de l'Emploi et du Développement social, le Code canadien du travail, la Loi sur l'emploi dans la fonction publique et la Loi sur la Gendarmerie royale du Canada. Même ainsi, un règlement peut se trouver dans une catégorie qui convient mieux à sa loi qu'à lui-même.</p>
+<h2>Images</h2>
+<p>Les images de la page d'histoire et de certaines pages de lois proviennent de Wikimedia Commons. Chacune est du domaine public ou sous une licence ouverte; son auteur, sa licence et sa source sont indiqués avec elle et sur la page <a href="{sources}#images">Sources</a>. Elles ont été choisies pour illustrer le sujet d'une loi; une image ne prouve pas ce que dit la loi.</p>
 <h2>Ce que l'IA a fait</h2>
 <ul>
 <li>Elle a proposé les catégories, qu'une personne a ensuite approuvées.</li>
+<li>Elle a choisi les images et rédigé leurs descriptions.</li>
 <li>Elle a aidé à écrire le logiciel qui recueille, vérifie et publie les lois, ainsi que les textes de ce site.</li>
 </ul>
 <p>Le texte des lois, leurs dates et leurs versions proviennent des sources, pas de l'IA. Les règles du projet permettent de publier sur ce site des recherches rédigées par l'IA, à condition que chaque affirmation renvoie à sa source dans la collection; aucune n'a encore été publiée.</p>

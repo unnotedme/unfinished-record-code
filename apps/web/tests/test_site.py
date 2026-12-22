@@ -184,6 +184,49 @@ class SiteTests(unittest.TestCase):
         long = " ".join(f"w{i}" for i in range(200))
         self.assertIn("…", word_diff(long + " end", long + " fin", "-", "+"))
 
+    def history_build(self, **kw):
+        imgs = self.root / "imgs"
+        imgs.mkdir(exist_ok=True)
+        (imgs / "t.jpg").write_bytes(b"\xff\xd8\xff\xc0\x00\x11\x08\x00\x10\x00\x20" + b"\x00" * 20)
+        image = {"file": "t.jpg", "canonical": "CA/act/T-1", "lang": None, "source_url": "https://commons.wikimedia.org/wiki/File:T.jpg",
+                 "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+                 "author": {"en": "A. Person", "fr": "A. Person"}, "alt": {"en": "A test picture", "fr": "Une image d'essai"},
+                 "caption": {"en": "Test caption", "fr": "Légende d'essai"}}
+        return self.build(categories={"CA/act/T-1": ["DEI-03"]}, taxonomy={"DEI-03": {"en": "Disability", "fr": "Handicap"}},
+                          images=[image], images_dir=imgs, **kw)
+
+    def test_history_lists_acts_changes_and_constitution_with_filters(self):
+        out = self.history_build()
+        self.assertEqual(check(out), [])
+        page = self.read(out, "en/timeline")
+        self.assertIn("<h1>History of rights</h1>", page)
+        self.assertIn('class="history-filters" hidden', page)                 # shown by the script only
+        self.assertIn('<option value="DEI-03">Disability</option>', page)
+        self.assertIn('data-decade="2010" data-cats="DEI-03" data-kind="act"', page)
+        self.assertIn('data-decade="2020" data-cats="DEI-03" data-kind="amended"', page)
+        self.assertIn('data-kind="constitution"', page)                        # Charter s. 15, 1985
+        self.assertIn('<h2 id="figures">In figures</h2>', page)
+        self.assertIn('src="/assets/history.js"', page)
+        self.assertIn("<h1>Histoire des droits</h1>", self.read(out, "fr/chronologie"))
+
+    def test_images_carry_their_source_and_licence(self):
+        out = self.history_build()
+        record = self.read(out, "en/acts/T-1")
+        self.assertIn('alt="A test picture" width="32" height="16" loading="lazy"', record)
+        self.assertIn('Source: A. Person, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via '
+                      '<a href="https://commons.wikimedia.org/wiki/File:T.jpg">Wikimedia Commons</a>.', record)
+        self.assertIn("Source : A. Person", self.read(out, "fr/lois/T-1"))
+        self.assertTrue((out / "assets/history/t.jpg").exists())
+        sources = self.read(out, "en/sources")
+        self.assertIn('<h2 id="images">Images</h2>', sources)
+        self.assertIn("Test caption", sources)
+
+    def test_checker_flags_an_image_without_a_description(self):
+        out = self.history_build()
+        page = out / "en/acts/T-1/index.html"
+        page.write_text(page.read_text().replace('alt="A test picture"', 'alt=""'))
+        self.assertIn("en/acts/T-1/index.html: image without a description", check(out))
+
     def test_english_only_record_falls_back_with_a_note(self):
         out = self.build()
         page = self.read(out, "fr/constitution-et-tribunaux/constitution-1982-charter-s15")

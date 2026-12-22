@@ -18,6 +18,7 @@ class _Page(HTMLParser):
         self.links: list[str] = []
         self.ids: set[str] = set()
         self.unlabelled_svg = 0
+        self.no_alt = 0
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -31,6 +32,11 @@ class _Page(HTMLParser):
             self.ids.add(a["id"])
         if tag in ("a", "link") and a.get("href"):
             self.links.append(a["href"])
+        if tag == "img":
+            if a.get("src"):
+                self.links.append(a["src"])
+            if not (a.get("alt") or "").strip():
+                self.no_alt += 1
         if tag == "script" and a.get("src"):
             self.links.append(a["src"])
         if tag == "svg" and not (a.get("aria-label") or a.get("aria-hidden") == "true"):
@@ -61,6 +67,8 @@ def check(site: Path, base: str = "/", public: bool = True) -> list[str]:
             problems.append(f"{rel}: no title")
         if page.h1 != 1:
             problems.append(f"{rel}: {page.h1} h1")
+        if page.no_alt:
+            problems.append(f"{rel}: image without a description")
         if page.unlabelled_svg:
             problems.append(f"{rel}: chart without a text alternative")
         if public and 'data-source="legisinfo"' in text:

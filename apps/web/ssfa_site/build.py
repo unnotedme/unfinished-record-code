@@ -20,6 +20,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 from . import compare as cmp
+from .history import DIR as HISTORY_DIR
 from .strings import ABOUT, METHODS, REPORT, SECTIONS, T
 from .text import ClmlRenderer, JusticeRenderer
 
@@ -51,6 +52,21 @@ def fmt_date(d, lang: str) -> str:
     return f"{months[m - 1]} {dd}, {y}"
 
 
+def jpeg_size(path: Path) -> tuple[int, int]:
+    """Width and height from a JPEG's frame header."""
+    data = path.read_bytes()
+    i = 2
+    while i < len(data):
+        if data[i] != 0xFF:
+            i += 1
+            continue
+        marker = data[i + 1]
+        if marker in (0xC0, 0xC1, 0xC2):
+            return int.from_bytes(data[i + 7:i + 9], "big"), int.from_bytes(data[i + 5:i + 7], "big")
+        i += 2 + int.from_bytes(data[i + 2:i + 4], "big")
+    raise ValueError(f"{path.name}: not a JPEG")
+
+
 def num(n: int, lang: str) -> str:
     s = f"{n:,}"
     return s.replace(",", "\u00a0") if lang == "fr" else s
@@ -61,7 +77,9 @@ class Site:
                  indexable: bool = False, text: bool = True, today: date | None = None,
                  site_url: str | None = None, issues_repo: str | None = None,
                  categories: dict[str, list[str]] | None = None, taxonomy: dict[str, dict[str, str]] | None = None,
-                 no_inherit: set[str] | None = None):
+                 no_inherit: set[str] | None = None, images: list[dict] | None = None, images_dir: Path | None = None):
+        self.images = images or []
+        self.images_dir = images_dir or HISTORY_DIR / "images"
         self.data_root = data_root
         self.out = out
         self.base = "/" + base.strip("/") + "/" if base.strip("/") else "/"
@@ -174,7 +192,7 @@ class Site:
 
     # -- page frame ---------------------------------------------------------
     def page(self, lang: str, title: str, body: str, *, alt: str, section: str | None = None,
-             crumbs: list[tuple[str, str]] | None = None, scripts: bool = False, home: bool = False) -> str:
+             crumbs: list[tuple[str, str]] | None = None, scripts: bool | str = False, home: bool = False) -> str:
         t = T[lang]
         other = t["other_lang_code"]
         nav = "".join(
@@ -188,7 +206,8 @@ class Site:
         robots = "" if self.indexable else '<meta name="robots" content="noindex, nofollow">'
         preview = f'<p class="preview" role="note" data-source="legisinfo">{esc(t["preview"])}</p>' if self.with_legisinfo else ""
         full_title = t["site"] if home else f"{title} · {t['site']}"
-        script = f'<script src="{self.base}assets/filter.js" defer></script>' if scripts else ""
+        script = (f'<script src="{self.base}assets/{scripts if isinstance(scripts, str) else "filter.js"}" defer></script>'
+                  if scripts else "")
         return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -342,6 +361,8 @@ class Site:
         if cats:
             facts.insert(0, (t["category_fact"], cats))
         body.append(self.dl(facts))
+        if img := self.image_for(canonical, lang):
+            body.append(self.figure(img, lang))
 
         text_url = self.doc_url(canonical, lang, TEXT[lang])
         has_text = self.text and bool(d.get("versions")) and any(v.get("file") for v in d["versions"])
@@ -669,6 +690,112 @@ class Site:
                 f'<div class="table-wrap"><table class="cat-decades"><caption class="sr">{esc(t["cat_timeline_title"])}</caption>'
                 f'<thead><tr><th scope="col">{esc(t["category"])}</th>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
 
+    # -- images and the history of rights ------------------------------------
+    def image_for(self, canonical: str, lang: str) -> dict | None:
+        mine = [i for i in self.images if i["canonical"] == canonical]
+        return next((i for i in mine if i.get("lang") == lang), None) or next((i for i in mine if not i.get("lang")), None)
+
+    def figure(self, img: dict, lang: str) -> str:
+        t = T[lang]
+        w, h = jpeg_size(self.images_dir / img["file"])
+        lic = img["licence"]
+        lic_html = (esc(t["public_domain"]) if lic.lower() == "public domain"
+                    else f'<a href="{esc(img["licence_url"])}">{esc(lic)}</a>' if img.get("licence_url") else esc(lic))
+        return (f'<figure class="law-image"><img src="{self.base}assets/history/{esc(img["file"])}" alt="{esc(img["alt"][lang])}" '
+                f'width="{w}" height="{h}" loading="lazy" decoding="async">'
+                f'<figcaption><span class="cap">{esc(img["caption"][lang])}.</span> {esc(t["img_source"])} {esc(img["author"][lang])}, {lic_html}, '
+                f'{esc(t["img_via"])} <a href="{esc(img["source_url"])}">Wikimedia Commons</a>.</figcaption></figure>')
+
+    def history_entries(self) -> tuple[list[dict], int]:
+        """Everything with a date, in order: Acts with categories, later versions of those Acts, and the constitutional
+        and court records. Returns (entries, Acts with categories but no year)."""
+        entries, missing = [], 0
+        for canonical, g in self.groups.items():
+            d = next(iter(g.values()))
+            kind = {"act": "act", "constitutional_provision": "constitution", "constitutional_amendment": "constitution",
+                    "court_decision": "decision", "international_convention": "convention"}.get(d["type"])
+            if not kind:
+                continue
+            codes = [c for c in self.cats.get(canonical) or [] if c in self.taxonomy]
+            if kind == "act":
+                if not codes:
+                    continue
+                y = self.enacted_year(d)
+                if not y:
+                    missing += 1
+                    continue
+                day = (d.get("meta") or {}).get("enacted_on")
+                entries.append({"canonical": canonical, "kind": "act", "date": day or str(y), "year": y, "codes": codes})
+                versions = d.get("versions") or []
+                for v in versions[1:]:
+                    if v.get("from"):
+                        entries.append({"canonical": canonical, "kind": "amended", "date": str(v["from"])[:10],
+                                        "year": int(str(v["from"])[:4]), "codes": codes, "n": v["n"]})
+            else:
+                first = next((v.get("from") for v in d.get("versions") or [] if v.get("from")), None)
+                m = re.search(r"/(1[89]\d\d|20\d\d)(/|$)", canonical)
+                if not first and not m:
+                    continue
+                date_s = str(first)[:10] if first else m.group(1)
+                entries.append({"canonical": canonical, "kind": kind, "date": date_s, "year": int(date_s[:4]), "codes": []})
+        entries.sort(key=lambda e: (e["date"].ljust(10, "0"), e["kind"] != "act", e["canonical"]))
+        return entries, missing
+
+    def history(self, lang: str) -> str:
+        t = T[lang]
+        entries, missing = self.history_entries()
+        if not entries:
+            return ""
+        suffix = "s" if lang == "en" else ""
+        decades = sorted({e["year"] // 10 * 10 for e in entries})
+        kinds_present = [k for k in ("act", "amended", "constitution", "decision", "convention") if any(e["kind"] == k for e in entries)]
+        opts = lambda pairs: "".join(f'<option value="{esc(v)}">{esc(x)}</option>' for v, x in pairs)
+        filters = (f'<form class="history-filters" hidden aria-label="{esc(t["f_label"])}">'
+                   f'<label>{esc(t["f_decade"])}<select name="decade"><option value="">{esc(t["f_all_decades"])}</option>'
+                   + opts((str(dec), f"{dec}{suffix}") for dec in decades) + '</select></label>'
+                   f'<label>{esc(t["f_category"])}<select name="category"><option value="">{esc(t["f_all_categories"])}</option>'
+                   + opts((c, n[lang]) for c, n in self.taxonomy.items() if any(c in e["codes"] for e in entries)) + '</select></label>'
+                   f'<label>{esc(t["f_kind"])}<select name="kind"><option value="">{esc(t["f_all_kinds"])}</option>'
+                   + opts((k, t["f_kinds"][k]) for k in kinds_present) + '</select></label>'
+                   f'<button type="button">{esc(t["f_reset"])}</button>'
+                   f'<p id="history-count" class="quiet" aria-live="polite" data-template="{esc(t["history_count"])}" data-template-one="{esc(t["history_count_one"])}">'
+                   f'{esc(t["history_count"].format(n=num(len(entries), lang)))}</p></form>')
+        groups = []
+        for dec in decades:
+            items = []
+            for e in (x for x in entries if x["year"] // 10 * 10 == dec):
+                d, fallback = self.pick(e["canonical"], lang)
+                m = d.get("meta") or {}
+                when = fmt_date(e["date"], lang) if len(e["date"]) == 10 else e["date"]
+                link = self.doc_url(e["canonical"], lang)
+                hl = f' lang="{d["lang"]}"' if fallback else ""
+                cls = self.cat_class(e["codes"][0]) if e["codes"] else ""
+                parts = [f'<p class="ev-date">{esc(when)}</p>', f'<h3><a href="{link}"{hl}>{esc(d["title"])}</a></h3>',
+                         f'<p class="ev-kind">{esc(t["ev_kinds"][e["kind"]])}</p>']
+                if e["kind"] == "amended":
+                    text = esc(t["ev_new_version"].format(n=e["n"]))
+                    if e["n"] in self.comparable(d):
+                        text += f' <a href="{self.doc_url(e["canonical"], lang, CHANGES[lang] + "/" + str(e["n"]))}">{esc(t["ev_see_changes"])}</a>'
+                    parts.append(f"<p>{text}</p>")
+                else:
+                    long = m.get("long_title") or m.get("citation")
+                    if long and long != d["title"]:
+                        parts.append(f'<p class="ev-long" lang="{d["lang"]}">{esc(long)}</p>')
+                    if e["codes"]:
+                        parts.append('<ul class="cat-list">' + "".join(
+                            f'<li><a class="cat-chip {self.cat_class(c)}" href="{self.url(lang, "categories", c.lower())}">{esc(self.taxonomy[c][lang])}</a></li>'
+                            for c in e["codes"]) + "</ul>")
+                    if img := self.image_for(e["canonical"], lang):
+                        parts.append(self.figure(img, lang))
+                items.append(f'<li class="ev {cls}" data-decade="{dec}" data-cats="{" ".join(e["codes"])}" data-kind="{e["kind"]}">'
+                             + "".join(parts) + "</li>")
+            groups.append(f'<li class="decade" id="d{dec}"><h2>{dec}{suffix}</h2><ol>{"".join(items)}</ol></li>')
+        notes = [t["history_nocat"]] + ([t["history_missing"].format(n=num(missing, lang))] if missing else [])
+        return (f'<p class="lede">{esc(t["history_intro"])}</p>'
+                f'<p>{esc(t["history_scope"])} <a href="{self.url(lang, "methods")}">{esc(t["methods_title"])}</a>.</p>'
+                + "".join(f'<p class="quiet">{esc(n)}</p>' for n in notes)
+                + filters + f'<ol class="history">{"".join(groups)}</ol>')
+
     def timeline(self, lang: str) -> None:
         t = T[lang]
         decades, missing = Counter(), 0
@@ -694,15 +821,19 @@ class Site:
             if i % 2 == 0:
                 labels.append(f'<text x="{i * bar + bar / 2:.1f}" y="240" text-anchor="middle" class="axis">{dec}</text>')
         rows = "".join(f'<tr><th scope="row">{dec}{"s" if lang == "en" else ""}</th><td>{decades.get(dec, 0)}</td></tr>' for dec in all_decades)
+        history = self.history(lang)
         body = f"""<h1>{esc(t["timeline_title"])}</h1>
-<p class="lede">{esc(t["timeline_intro"])}</p>
+{history}
+<h2 id="figures">{esc(t["figures_title"])}</h2>
+<p>{esc(t["timeline_intro"])}</p>
 {f'<p>{esc(t["timeline_missing"].format(n=num(missing, lang)))}</p>' if missing else ""}
 <figure class="chart"><svg viewBox="0 0 {w} {h}" aria-hidden="true" focusable="false">{"".join(bars)}<line x1="0" x2="{w}" y1="220" y2="220" class="base"/>{"".join(labels)}</svg>
 <figcaption><a href="#decades">{esc(t["chart_table"])}</a></figcaption></figure>
-<div class="table-wrap"><table id="decades" class="narrow"><caption>{esc(t["timeline_title"])}</caption><thead><tr><th scope="col">{esc(t["decade"])}</th><th scope="col">{esc(t["acts_count"])}</th></tr></thead><tbody>{rows}</tbody></table></div>
+<div class="table-wrap"><table id="decades" class="narrow"><caption>{esc(t["figures_caption"])}</caption><thead><tr><th scope="col">{esc(t["decade"])}</th><th scope="col">{esc(t["acts_count"])}</th></tr></thead><tbody>{rows}</tbody></table></div>
 {self.category_decades(lang)}"""
         other = t["other_lang_code"]
-        self.write(self.url(lang, "timeline"), self.page(lang, t["timeline_title"], body, alt=self.url(other, "timeline"), section="timeline"))
+        self.write(self.url(lang, "timeline"), self.page(lang, t["timeline_title"], body, alt=self.url(other, "timeline"), section="timeline",
+                                                         scripts="history.js" if history else False))
 
     def sources_page(self, lang: str) -> None:
         t = T[lang]
@@ -713,9 +844,28 @@ class Site:
         body = (f'<h1>{esc(t["sources_title"])}</h1><p class="lede">{esc(t["sources_intro"])}</p>'
                 f'<div class="table-wrap"><table><caption class="sr">{esc(t["sources_title"])}</caption><thead><tr><th scope="col">{esc(t["col_title"])}</th>'
                 f'<th scope="col">{esc(t["institution"])}</th><th scope="col">{esc(t["licence"])}</th></tr></thead><tbody>{rows}</tbody></table></div>'
-                f'<p>{esc(t["not_shown"])}</p>')
+                f'<p>{esc(t["not_shown"])}</p>' + self.image_credits(lang))
         other = t["other_lang_code"]
         self.write(self.url(lang, "sources"), self.page(lang, t["sources_title"], body, alt=self.url(other, "sources"), section="sources"))
+
+    def image_credits(self, lang: str) -> str:
+        if not self.images:
+            return ""
+        t = T[lang]
+        rows = []
+        for img in self.images:
+            if img.get("lang") and img["lang"] != lang:
+                continue
+            d, _ = self.pick(img["canonical"], lang) if img["canonical"] in self.groups else ({"title": ""}, False)
+            lic = esc(t["public_domain"]) if img["licence"].lower() == "public domain" else (
+                f'<a href="{esc(img["licence_url"])}">{esc(img["licence"])}</a>' if img.get("licence_url") else esc(img["licence"]))
+            law = f'<a href="{self.doc_url(img["canonical"], lang)}">{esc(d["title"])}</a>' if img["canonical"] in self.groups else ""
+            rows.append(f'<tr><th scope="row"><a href="{esc(img["source_url"])}">{esc(img["caption"][lang])}</a></th><td>{law}</td>'
+                        f'<td>{esc(img["author"][lang])}</td><td>{lic}</td></tr>')
+        return (f'<h2 id="images">{esc(t["images_title"])}</h2><p>{esc(t["images_intro"])}</p>'
+                f'<div class="table-wrap"><table><caption class="sr">{esc(t["images_title"])}</caption><thead><tr>'
+                f'<th scope="col">{esc(t["col_image"])}</th><th scope="col">{esc(t["col_law"])}</th><th scope="col">{esc(t["col_author"])}</th>'
+                f'<th scope="col">{esc(t["licence"])}</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
 
     def methods(self, lang: str) -> None:
         t = T[lang]
@@ -786,6 +936,10 @@ class Site:
         here = Path(__file__).parent / "assets"
         for f in here.iterdir():
             shutil.copy(f, a / f.name)
+        if self.images:
+            (a / "history").mkdir(exist_ok=True)
+            for img in self.images:
+                shutil.copy(self.images_dir / img["file"], a / "history" / img["file"])
 
     # -- everything ---------------------------------------------------------
     def build(self) -> dict:

@@ -39,7 +39,8 @@ It documents progress and regression alike: protections that were won, bills tha
 | Website: bilingual static site built from the database, checked on every build (`make site`) | [apps/web](apps/web/README.md), [ADR-017](docs/decisions/ADR-017-static-website.md) | **Live at https://unnotedme.github.io/ssfa/** (published 2026-12-22; [how to update](docs/plans/github-pages.md)) |
 | Loader: silver records → Postgres, with version history | [load.py](data-engineering/ssfa_ingest/load.py), [0002](database/migrations/0002_silver_loader.sql), [0003](database/migrations/0003_version_history.sql), [0004](database/migrations/0004_point_in_time.sql) | Tested on throwaway Postgres 17: 212 versions back to 2003, no clashes, reload is a no-op, upgrade path and fresh load give identical timelines |
 | Categories: AI-assisted suggestions for all 898 Acts, published once approved | [research/categories/acts.csv](research/categories/acts.csv), [ADR-018](docs/decisions/ADR-018-categories.md) | All suggestions approved by the project lead and published 2026-12-22 (195 Acts in scope) |
-| Architecture decision records | [docs/decisions/](docs/decisions/) | ADR-001 to ADR-019 |
+| History of rights: filterable timeline of Acts, changes, constitutional texts and court decisions, with openly licensed images | [research/history/](research/history/images.json), [ADR-020](docs/decisions/ADR-020-history-and-images.md) | Built; 11 images |
+| Architecture decision records | [docs/decisions/](docs/decisions/) | ADR-001 to ADR-020 |
 | AI governance | [AI_GOVERNANCE.md](AI_GOVERNANCE.md) | Draft |
 
 ## Quick start
