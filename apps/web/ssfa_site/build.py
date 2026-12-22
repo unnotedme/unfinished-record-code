@@ -841,9 +841,32 @@ class Site:
                    + opts((c, n[lang]) for c, n in self.taxonomy.items() if any(c in e["codes"] for e in entries)) + '</select></label>'
                    f'<label>{esc(t["f_kind"])}<select name="kind"><option value="">{esc(t["f_all_kinds"])}</option>'
                    + opts((k, t["f_kinds"][k]) for k in kinds_present) + '</select></label>'
+                   f'<label>{esc(t["f_search"])}<input type="search" name="q" autocomplete="off"></label>'
+                   f'<label class="check"><input type="checkbox" name="compact"> {esc(t["f_compact"])}</label>'
                    f'<button type="button">{esc(t["f_reset"])}</button>'
                    f'<p id="history-count" class="quiet" aria-live="polite" data-template="{esc(t["history_count"])}" data-template-one="{esc(t["history_count_one"])}">'
                    f'{esc(t["history_count"].format(n=num(len(entries), lang)))}</p></form>')
+        # decade strip: one bar per decade, stacked by each entry's first category; a link to the decade without the script
+        per = {dec: Counter((e["codes"][0] if e["codes"] else "") for e in entries if e["year"] // 10 * 10 == dec) for dec in decades}
+        top = max(sum(c.values()) for c in per.values())
+        order = [c for c in self.taxonomy if any(c in p for p in per.values())] + ([""] if any("" in p for p in per.values()) else [])
+        bars = []
+        for dec in range(decades[0], decades[-1] + 10, 10):
+            if dec not in per:   # an empty decade still takes its place, so gaps in the record show
+                bars.append(f'<li class="none"><span class="bar-n" aria-hidden="true">0</span><span class="track"></span>'
+                            f'<span class="bar-dec">{dec}</span></li>')
+                continue
+            n = sum(per[dec].values())
+            segs = "".join(f'<span class="seg {self.cat_class(c) if c else "seg-none"}" data-cat="{c}" style="flex-grow:{per[dec].get(c, 0)}"></span>'
+                           for c in order)
+            label = (t["strip_bar_one"] if n == 1 else t["strip_bar"]).format(dec=f"{dec}{suffix}", n=num(n, lang))
+            bars.append(f'<li><a href="#d{dec}" data-decade="{dec}" data-dec-label="{dec}{suffix}" aria-label="{esc(label)}">'
+                        f'<span class="bar-n" aria-hidden="true">{esc(num(n, lang))}</span>'
+                        f'<span class="track"><span class="dbar" style="height:{max(4, round(100 * n / top))}%">{segs}</span></span>'
+                        f'<span class="bar-dec" aria-hidden="true">{dec}</span></a></li>')
+        strip = (f'<nav class="decade-strip" aria-label="{esc(t["strip_label"])}" data-label="{esc(t["strip_bar"])}" data-label-one="{esc(t["strip_bar_one"])}">'
+                 f'<p class="strip-hint quiet" hidden>{esc(t["strip_hint"])}</p>'
+                 f'<ol>{"".join(bars)}</ol></nav>')
         groups = []
         for dec in decades:
             items = []
@@ -878,7 +901,8 @@ class Site:
         return (f'<p class="lede">{esc(t["history_intro"])}</p>'
                 f'<p>{esc(t["history_scope"])} <a href="{self.url(lang, "methods")}">{esc(t["methods_title"])}</a>.</p>'
                 + "".join(f'<p class="quiet">{esc(n)}</p>' for n in notes)
-                + filters + f'<ol class="history">{"".join(groups)}</ol>')
+                + strip + filters + f'<p class="history-empty" hidden>{esc(t["history_empty"])}</p>'
+                + f'<ol class="history">{"".join(groups)}</ol>')
 
     def timeline(self, lang: str) -> None:
         t = T[lang]

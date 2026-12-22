@@ -207,7 +207,14 @@ class SiteTests(unittest.TestCase):
         self.assertIn('data-kind="constitution"', page)                        # Charter s. 15, 1985
         self.assertIn('<h2 id="figures">In figures</h2>', page)
         self.assertIn('src="/assets/history.js"', page)
-        self.assertIn("<h1>Histoire des droits</h1>", self.read(out, "fr/chronologie"))
+        # decade strip: each bar is a plain link to its decade, labelled with its count, works without the script
+        self.assertIn('<nav class="decade-strip" aria-label="Entries by decade"', page)
+        self.assertRegex(page, r'<a href="#d2010" data-decade="2010" data-dec-label="2010s" aria-label="2010s: \d+ entr(y|ies)">')
+        self.assertIn('id="d2010"', page)
+        self.assertIn('<input type="search" name="q"', page)
+        fr = self.read(out, "fr/chronologie")
+        self.assertIn("<h1>Histoire des droits</h1>", fr)
+        self.assertRegex(fr, r'aria-label="Années 2010 : \d+ entr')
 
     def test_images_carry_their_source_and_licence(self):
         out = self.history_build()
