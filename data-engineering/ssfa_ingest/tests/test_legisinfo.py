@@ -6,7 +6,7 @@ from dataclasses import asdict
 from datetime import date, datetime
 from pathlib import Path
 
-from ssfa_ingest.connectors.federal.justice_laws import amending_citations, parse_xml
+from ssfa_ingest.connectors.federal.justice_laws import amending_citations, citations_in, parse_xml
 from ssfa_ingest.connectors.federal.legisinfo import LegisInfoConnector, bill_facts, source_date, titles
 from ssfa_ingest.httpclient import HttpResponse, PermanentFetchError
 from ssfa_ingest.load import build_sql, plan_load
@@ -218,3 +218,21 @@ class LoadTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CitationStringTests(unittest.TestCase):
+    def test_bare_chapters_take_the_year_before_them(self):
+        self.assertEqual(citations_in("R.S., 1985, c. H-6, s. 3; 1996, c. 14, s. 2; 2012, c. 1, s. 138(E); "
+                                      "2017, c. 3, ss. 10, 11, c. 13, s. 2"),
+                         [(1996, 14), (2012, 1), (2017, 3), (2017, 13)])
+        self.assertEqual(citations_in("L.R. (1985), ch. H-6, art. 3; 2017, ch. 3, art. 10 et 11, ch. 13, art. 2"),
+                         [(2017, 3), (2017, 13)])
+
+    def test_revised_statute_chapters_and_supplements_are_not_annual_statutes(self):
+        self.assertEqual(citations_in("R.S., 1985, c. H-6, s. 2, c. 31 (1st Supp.), s. 62; 1998, c. 9, s. 9"), [(1998, 9)])
+        self.assertEqual(citations_in("R.S., 1985, c. 31 (1st Supp.), s. 1, c. 32 (2nd Supp.)"), [])
+        self.assertEqual(citations_in("L.R. (1985), ch. 31 (1er suppl.), art. 62"), [])
+
+    def test_a_new_year_or_semicolon_resets(self):
+        self.assertEqual(citations_in("2001, c. 4, s. 1, 2003, c. 2, s. 5, c. 7"), [(2001, 4), (2003, 2), (2003, 7)])
+        self.assertEqual(citations_in("2001, c. 4; s. 9, c. 8"), [(2001, 4)])

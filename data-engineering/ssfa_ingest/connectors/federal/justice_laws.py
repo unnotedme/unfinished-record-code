@@ -161,7 +161,30 @@ def text_checksum(root: ET.Element) -> str:
 
 # "2012, c. 19, s. 694" / "2012, ch. 19, art. 694". Revised-statute chapters ("R.S., 1985, c. H-6")
 # have letters and are not annual statutes, so they never match.
-CITATION = re.compile(r"(?<![\d-])((?:18|19|20)\d{2}), ch?\. (\d{1,4})(?![\d-])")
+# A note lists several chapters of one year without repeating it: "2017, c. 3, ss. 9, 11, c. 13, s. 1"
+# (French "2017, ch. 3, art. 9 et 11, ch. 13, art. 1"). Supplements to the Revised Statutes,
+# "c. 31 (1st Supp.)" / "ch. 31 (1er suppl.)", are not annual statutes.
+_CITE_TOKEN = re.compile(r"(?<![\d-])(?P<year>(?:18|19|20)\d{2}),\s*ch?\.\s*(?P<ch>\d{1,4})(?![\d-])"
+                         r"|,\s*ch?\.\s*(?P<bare>\d{1,4})(?![\d-])|(?P<stop>;|R\.S\.|L\.R\.)")
+_SUPPLEMENT = re.compile(r"\s*\(\d+\w*\s*(?:Supp|suppl)", re.I)
+
+
+def citations_in(text: str) -> list[tuple[int, int]]:
+    """(year, chapter) pairs in a citation string, carrying the year over to bare chapters."""
+    out, year = [], None
+    for m in _CITE_TOKEN.finditer(text or ""):
+        if m.group("stop"):
+            year = None
+            continue
+        if _SUPPLEMENT.match(text, m.end()):
+            year = None
+            continue
+        if m.group("year"):
+            year = int(m.group("year"))
+            out.append((year, int(m.group("ch"))))
+        elif year is not None:
+            out.append((year, int(m.group("bare"))))
+    return out
 
 
 def amending_citations(root: ET.Element) -> list[dict]:
@@ -174,8 +197,7 @@ def amending_citations(root: ET.Element) -> list[dict]:
     found: dict[tuple[int, int], dict] = {}
 
     def add(text: str, basis: str, when: str | None = None):
-        for m in CITATION.finditer(text or ""):
-            key = (int(m.group(1)), int(m.group(2)))
+        for key in citations_in(text):
             entry = found.setdefault(key, {"year": key[0], "chapter": key[1], "bases": [], "dates": []})
             if basis not in entry["bases"]:
                 entry["bases"].append(basis)
@@ -271,7 +293,7 @@ def _annual_statute(el: ET.Element | None) -> dict | None:
 
 class JusticeLawsConnector(BaseConnector):
     source_id = "justice-laws-xml"
-    connector_version = "0.6.0"
+    connector_version = "0.7.0"
     min_interval = 0.5  # raw.githubusercontent.com; be polite
 
     def __init__(self, store, *, chapters: Sequence[str] | None = PILOT_CHAPTERS,

@@ -120,8 +120,10 @@ Key decisions are recorded in [docs/decisions](docs/decisions/). The three that 
 
 ## Licensing
 
-- Code: Apache-2.0 (full licence text to be added to `LICENSE` before the repository is made public).
-- Documentation: CC BY 4.0.
-- Data: per-source licence and attribution metadata; federal enactments reproduced under the Reproduction of Federal Law Order. **No blanket open-data licence is applied to archival material.** See ADR-009.
+- Code: [Apache-2.0](LICENSE). Documentation: [CC BY 4.0](docs/LICENSE-docs.txt). See [NOTICE](NOTICE).
+- Data: no project-wide licence; each record keeps its source's terms, checked against each source's published terms and recorded in the [source register](research/source-register/sources.csv) ([ADR-009](docs/decisions/ADR-009-separate-licensing.md)).
+  - Federal enactments are reproduced under the Reproduction of Federal Law Order, never as the official version.
+  - LEGISinfo is under Parliament of Canada copyright: kept private until permission to republish is granted.
+- [Terms of use](TERMS.md) (draft, to be reviewed by a lawyer before any public release).
 
 *The work is not finished. Neither is the story.*
