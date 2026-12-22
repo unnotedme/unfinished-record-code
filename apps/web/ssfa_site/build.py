@@ -441,7 +441,7 @@ class Site:
             if not laws:
                 continue
             items.append(f'<li><a href="{self.url(lang, "categories", code.lower())}">{esc(names[lang])}</a> '
-                         f'<span class="quiet">{esc(t["categories_count"].format(acts=num(acts, lang), regs=num(regs, lang)))}</span></li>')
+                         f'<span class="quiet">{esc(t["categories_count"].format(acts=num(acts, lang), regs=num(regs, lang), acts_w=t["count_words"]["act"][acts != 1 if lang == "en" else acts > 1], regs_w=t["count_words"]["reg"][regs != 1 if lang == "en" else regs > 1]))}</span></li>')
         listing = f'<ul class="categories">{"".join(items)}</ul>' if items else f'<p>{esc(t["categories_none"])}</p>'
         body = (f'<h1>{esc(t["categories_title"])}</h1><p class="lede">{esc(t["categories_intro"])}</p>'
                 f'{listing}<p class="quiet">{esc(t["categories_note"])}</p>')
