@@ -97,6 +97,9 @@ def main(argv: list[str] | None = None) -> int:
     dx.add_argument("--dataset", action="append", help="only this dataset (default: all)")
     dx.add_argument("--documents", metavar="URLS_JSON",
                     help="after uploading: write datasets/<name> documents from {name: url} into the export folder")
+    ac = sub.add_parser("autocheck", help="check every law against its stored originals (a worklist, not a review)")
+    ac.add_argument("--data", default=os.environ.get("SSFA_DATA_ROOT", ".data"))
+    ac.add_argument("--out", help="folder for the results (default: DATA/checks)")
     rv = sub.add_parser("review", help="human review: queue, show, record (ADR-014)")
     rv.add_argument("--psql", default=None, help="psql command (default: the Compose database)")
     rvs = rv.add_subparsers(dest="action", required=True)
@@ -148,6 +151,13 @@ def main(argv: list[str] | None = None) -> int:
             view = type("View", (), {"source_id": source_id})()
             status |= _write_run(view, part, out, {"waiting_for_files": connector.waiting})
         return status
+    if args.command == "autocheck":
+        from .autocheck import run
+        from .dashboard import default_psql
+        psql = [a for a in default_psql() if a not in ("-q",)]
+        summary = run(psql, Path(args.data), Path(args.out or Path(args.data) / "checks"))
+        print(json.dumps(summary, indent=2))
+        return 0
     if args.command == "dashboard-export":
         from .dashboard import dataset_documents, export
         if args.documents:

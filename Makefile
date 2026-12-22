@@ -3,7 +3,7 @@ COMPOSE ?= docker compose
 -include .env
 export
 
-.PHONY: up down test db-migrate db-check psql ingest ingest-history ingest-pit db-load upload ingest-legisinfo review ingest-curated dashboard-export review-web ingest-regulations site site-public deploy
+.PHONY: up down test db-migrate db-check psql ingest ingest-history ingest-pit db-load upload ingest-legisinfo review ingest-curated dashboard-export review-web ingest-regulations site site-public deploy autocheck
 
 DATA ?= .data
 
@@ -66,7 +66,7 @@ ingest-curated:
 
 # Export the dashboard's datasets from the database (then upload them to the dashboard artifact).
 dashboard-export:
-	PYTHONPATH=data-engineering python3 -m ssfa_ingest.cli dashboard-export review-web ingest-regulations site
+	PYTHONPATH=data-engineering python3 -m ssfa_ingest.cli dashboard-export
 
 # The review screen in a browser: http://127.0.0.1:8765/ (add AS="Your Name" to record under one name only).
 review-web:
@@ -92,3 +92,7 @@ site-public:
 # Checks the build, then publishes it (public): make deploy PUSH=1. Without PUSH it is a dry run.
 deploy:
 	PYTHONPATH=apps/web $(PY) -m ssfa_site.deploy --repo $(SITE_REPO) $(if $(PUSH),--push)
+
+# Automated check of every law against its stored originals: a worklist for reviewers, not a review.
+autocheck:
+	PYTHONPATH=data-engineering $(PY) -m ssfa_ingest.cli autocheck --data $(DATA)
