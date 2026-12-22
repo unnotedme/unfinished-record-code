@@ -1,6 +1,6 @@
 # ADR-006: Human-reviewed AI classifications
 
-- Status: Accepted
+- Status: Superseded by ADR-019 (AI may do research on the website, labelled and sourced)
 - Date: 2026-12-22
 
 ## Context
