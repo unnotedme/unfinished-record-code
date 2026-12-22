@@ -142,3 +142,35 @@ class TextTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DeployTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.site = Path(self.tmp.name)
+        (self.site / "en").mkdir()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def manifest(self, **kw):
+        import json
+        m = {"built": "2026-12-22", "base": "/ssfa-site/", "pages": 1, "with_legisinfo": False, "problems": []}
+        m.update(kw)
+        (self.site / "build.json").write_text(json.dumps(m))
+
+    def test_guards(self):
+        from ssfa_site.deploy import expected_base, preflight
+        self.assertEqual(expected_base("me/ssfa-site", False), "/ssfa-site/")
+        self.assertEqual(expected_base("me/me.github.io", False), "/")
+        self.assertEqual(expected_base("me/ssfa-site", True), "/")
+        self.manifest(with_legisinfo=True, base="/")
+        problems, _ = preflight(self.site, "unnotedme/still-so-far-away")
+        joined = " ".join(problems)
+        self.assertIn("code repository", joined)
+        self.assertIn("LEGISinfo", joined)
+        self.assertIn("rebuild with make site BASE=/still-so-far-away/", joined)
+        self.manifest()
+        problems, m = preflight(self.site, "me/ssfa-site")
+        self.assertEqual(problems, [])
+        self.assertGreater(m["size_bytes"], 0)

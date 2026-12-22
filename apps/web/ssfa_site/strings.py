@@ -207,6 +207,8 @@ ABOUT = {
 </ul>
 <h2>Indigenous data</h2>
 <p>Records concerning Indigenous peoples are handled under the CARE Principles for Indigenous Data Governance. Some may be set aside until they can be reviewed with the communities concerned.</p>
+<h2>Privacy</h2>
+<p>This site sets no cookies and has no analytics or tracking. The service that hosts it may log visitors' IP addresses for security.</p>
 <h2>Accessibility</h2>
 <p>This site aims to meet WCAG 2.2 level AA. It works without JavaScript, every chart has a table with the same figures, and the text follows your browser's size and colour settings.</p>
 """,
@@ -225,6 +227,8 @@ ABOUT = {
 </ul>
 <h2>Données autochtones</h2>
 <p>Les documents concernant les peuples autochtones sont traités selon les principes CARE pour la gouvernance des données autochtones. Certains peuvent être mis de côté jusqu'à ce qu'ils puissent être examinés avec les communautés concernées.</p>
+<h2>Confidentialité</h2>
+<p>Ce site n'utilise aucun témoin (cookie) ni outil d'analyse ou de suivi. Le service qui l'héberge peut consigner l'adresse IP des visiteurs à des fins de sécurité.</p>
 <h2>Accessibilité</h2>
 <p>Ce site vise la conformité aux WCAG 2.2, niveau AA. Il fonctionne sans JavaScript, chaque graphique est accompagné d'un tableau des mêmes données, et le texte suit les réglages de taille et de couleur de votre navigateur.</p>
 """,

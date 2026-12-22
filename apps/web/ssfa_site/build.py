@@ -578,7 +578,7 @@ class Site:
             self.about(lang)
             for canonical in self.groups:
                 self.record_page(canonical, lang)
-        manifest = {"built": self.today.isoformat(), "pages": self.written, "records": len(self.groups),
+        manifest = {"built": self.today.isoformat(), "base": self.base, "pages": self.written, "records": len(self.groups),
                     "with_legisinfo": self.with_legisinfo, "indexable": self.indexable, "problems": self.problems}
         (self.out / "build.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
         return manifest

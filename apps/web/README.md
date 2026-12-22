@@ -15,3 +15,12 @@ python3 -m http.server 8090 --bind 127.0.0.1 --directory .data/site
 - **Served under a sub-path:** use `--base /path/` (for example a GitHub Pages project site).
 
 The checker (`python3 -m ssfa_site.check`) verifies internal links and anchors, one `h1`, `lang` and `<title>` on every page, text alternatives for charts, and that no LEGISinfo content is present.
+
+## Publishing
+
+Publishing on GitHub Pages makes the site public. The steps, limits and the decisions that come first are in [docs/plans/github-pages.md](../../docs/plans/github-pages.md). The deploy command checks a build and does nothing more without `--push`:
+
+```bash
+make site BASE=/still-so-far-away-site/
+PYTHONPATH=apps/web python3 -m ssfa_site.deploy --repo unnotedme/still-so-far-away-site
+```
