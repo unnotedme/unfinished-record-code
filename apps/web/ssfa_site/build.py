@@ -1,0 +1,584 @@
+"""Build the static website from the database and the stored originals.
+
+    PYTHONPATH=apps/web python3 -m ssfa_site --out .data/site [--data .data] [--base /] [--with-legisinfo] [--indexable]
+
+Every page exists in English (/en/) and French (/fr/). Pages are plain HTML and work without JavaScript;
+one small script adds filtering to the long lists. The build is noindex unless --indexable, so a preview
+cannot end up in search results by accident.
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import shutil
+import unicodedata
+from collections import Counter, defaultdict
+from datetime import date
+from pathlib import Path
+
+from .strings import ABOUT, SECTIONS, T
+from .text import ClmlRenderer, JusticeRenderer
+
+LANGS = ("en", "fr")
+RULER_START = 1867
+TEXT = {"en": "text", "fr": "texte"}
+
+
+def esc(s) -> str:
+    return html.escape("" if s is None else str(s), quote=True)
+
+
+def sort_key(s: str) -> str:
+    s = unicodedata.normalize("NFKD", s or "")
+    return "".join(c for c in s if not unicodedata.combining(c)).casefold().lstrip("«“\"'( ")
+
+
+def fmt_date(d, lang: str) -> str:
+    if not d:
+        return ""
+    y, m, dd = (int(x) for x in str(d)[:10].split("-"))
+    months = {"en": ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+                     "October", "November", "December"],
+              "fr": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre",
+                     "octobre", "novembre", "décembre"]}[lang]
+    if lang == "fr":
+        return f"{'1er' if dd == 1 else dd} {months[m - 1]} {y}"
+    return f"{months[m - 1]} {dd}, {y}"
+
+
+def num(n: int, lang: str) -> str:
+    s = f"{n:,}"
+    return s.replace(",", "\u00a0") if lang == "fr" else s
+
+
+class Site:
+    def __init__(self, data: dict, *, data_root: Path, out: Path, base: str = "/", with_legisinfo: bool = False,
+                 indexable: bool = False, text: bool = True, today: date | None = None):
+        self.data_root = data_root
+        self.out = out
+        self.base = "/" + base.strip("/") + "/" if base.strip("/") else "/"
+        self.with_legisinfo = with_legisinfo
+        self.indexable = indexable
+        self.text = text
+        self.today = today or date.today()
+        self.groups: dict[str, dict[str, dict]] = defaultdict(dict)
+        for d in data["documents"]:
+            self.groups[d["canonical"]][d["lang"]] = d
+        self.bills = data.get("bills") or {}
+        self.queue = data.get("queue") or []
+        self.sources = data.get("sources") or []
+        self.source_names = {s["id"]: s["name"] for s in self.sources}
+        self.source_urls = {s["id"]: s["url"] for s in self.sources if str(s.get("url") or "").startswith("https://")}
+        self.written = 0
+        self.problems: list[str] = []
+
+    # -- addresses ----------------------------------------------------------
+    def url(self, lang: str, section: str | None = None, slug: str | None = None, sub: str | None = None) -> str:
+        parts = [lang] + ([SECTIONS[section][lang]] if section else []) + ([slug] if slug else []) + ([sub] if sub else [])
+        return self.base + "/".join(parts) + "/"
+
+    @staticmethod
+    def section_of(doc_type: str) -> str:
+        return {"act": "acts", "regulation": "regulations"}.get(doc_type, "constitution")
+
+    @staticmethod
+    def slug(canonical: str, doc_type: str) -> str:
+        if doc_type in ("act", "regulation"):
+            return canonical.rsplit("/", 1)[-1]
+        return canonical.split("/", 1)[-1].replace("/", "-")
+
+    def doc_url(self, canonical: str, lang: str, sub: str | None = None) -> str:
+        g = self.groups.get(canonical)
+        if not g:
+            return ""
+        d = next(iter(g.values()))
+        return self.url(lang, self.section_of(d["type"]), self.slug(canonical, d["type"]), sub)
+
+    def pick(self, canonical: str, lang: str) -> tuple[dict, bool]:
+        """The record in this language, or the other one with fallback=True."""
+        g = self.groups[canonical]
+        if lang in g:
+            return g[lang], False
+        return next(iter(g.values())), True
+
+    # -- page frame ---------------------------------------------------------
+    def page(self, lang: str, title: str, body: str, *, alt: str, section: str | None = None,
+             crumbs: list[tuple[str, str]] | None = None, scripts: bool = False, home: bool = False) -> str:
+        t = T[lang]
+        other = t["other_lang_code"]
+        nav = "".join(
+            f'<li><a href="{self.url(lang, key)}"{" aria-current=\"page\"" if section == key and not crumbs else ""}>{esc(label)}</a></li>'
+            for key, label in t["nav"].items())
+        crumb_html = ""
+        if crumbs:
+            items = [f'<li><a href="{self.url(lang)}">{esc(t["home"])}</a></li>']
+            items += [f'<li><a href="{esc(h)}">{esc(n)}</a></li>' for n, h in crumbs]
+            crumb_html = f'<nav class="crumbs" aria-label="{"Fil d’Ariane" if lang == "fr" else "Breadcrumb"}"><ol>{"".join(items)}</ol></nav>'
+        robots = "" if self.indexable else '<meta name="robots" content="noindex, nofollow">'
+        preview = f'<p class="preview" role="note" data-source="legisinfo">{esc(t["preview"])}</p>' if self.with_legisinfo else ""
+        full_title = t["site"] if home else f"{title} · {t['site']}"
+        script = f'<script src="{self.base}assets/filter.js" defer></script>' if scripts else ""
+        return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{robots}
+<title>{esc(full_title)}</title>
+<link rel="stylesheet" href="{self.base}assets/site.css">
+<link rel="alternate" hreflang="{other}" href="{esc(alt)}">
+{script}
+</head>
+<body>
+<a class="skip" href="#main">{esc(t["skip"])}</a>
+{preview}
+<header class="masthead">
+  <div class="bar">
+    <a class="wordmark" href="{self.url(lang)}">{esc(t["site"])}</a>
+    <a class="lang" href="{esc(alt)}" lang="{other}" hreflang="{other}">{esc(t["other_lang"])}</a>
+  </div>
+  <nav class="primary" aria-label="{esc(t["nav_label"])}"><ul>{nav}</ul></nav>
+</header>
+{crumb_html}
+<main id="main" tabindex="-1">
+{body}
+</main>
+<footer class="foot">
+  <p>{esc(t["footer_official"])}</p>
+  <p>{esc(t["footer_ogl"])}</p>
+  <p>{esc(t["footer_licence"])} <a href="{self.url(lang, "about")}">{esc(t["nav"]["about"])}</a></p>
+</footer>
+</body>
+</html>
+"""
+
+    def write(self, url: str, content: str) -> None:
+        rel = url[len(self.base):]
+        path = self.out / rel / "index.html" if rel else self.out / "index.html"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+        self.written += 1
+
+    # -- shared pieces ------------------------------------------------------
+    def status_box(self, d: dict, lang: str) -> str:
+        t = T[lang]
+        if d["status"] == "human_verified":
+            text, cls = t["status_verified"].format(date=fmt_date(d.get("verified_on"), lang)), "checked"
+        elif d["status"] == "discovered":
+            text, cls = t["status_discovered"], "unchecked"
+        else:
+            text, cls = t["status_extracted"], "unchecked"
+        return (f'<aside class="status {cls}" aria-labelledby="status-h"><h2 id="status-h">{esc(t["status_heading"])}</h2>'
+                f'<p>{esc(text)} <a href="{self.url(lang, "about")}#status">{esc(t["status_more"])}</a></p></aside>')
+
+    def ruler(self, marks: list[tuple[float, int]], lang: str, label: str, *, highlights: list[tuple[float, str]] = (),
+              start: int = RULER_START) -> str:
+        """The distance ruler: one tick per year with something in it, taller for more; the right end is today."""
+        end = self.today.year
+        width, height, pad = 1000, 120, 8
+        span = max(end - start, 1)
+        x = lambda y: pad + (y - start) / span * (width - 2 * pad)
+        top = max((n for _, n in marks), default=1)
+        ticks = []
+        for year, n in marks:
+            h = 10 + 70 * (n / top) ** 0.5
+            ticks.append(f'<line x1="{x(year):.1f}" x2="{x(year):.1f}" y1="{96 - h:.1f}" y2="96" class="tick"/>')
+        hl_lines, hl_labels = [], []
+        for i, (year, text) in enumerate(sorted(highlights)):
+            hx = x(year)
+            pct = hx / width * 100
+            hl_lines.append(f'<line x1="{hx:.1f}" x2="{hx:.1f}" y1="98" y2="108" class="hl"/>')
+            # labels are HTML so they never stretch; alternate rows keep neighbours apart
+            side = "left" if pct < 50 else "right"
+            pos = f"left:{pct:.2f}%" if side == "left" else f"right:{100 - pct:.2f}%"
+            hl_labels.append(f'<span class="hl-label row{i % 2}" style="{pos}">{esc(text)}, {int(year)}</span>')
+        labels = hl_lines
+        label_row = f'<div class="hl-row" aria-hidden="true">{"".join(hl_labels)}</div>' if hl_labels else ""
+        return f"""<figure class="ruler">
+<svg viewBox="0 0 {width} {height}" role="img" aria-label="{esc(label)}" preserveAspectRatio="none">
+<line x1="{pad}" x2="{width - pad}" y1="96" y2="96" class="base"/>
+{''.join(ticks)}
+<circle cx="{x(end):.1f}" cy="96" r="5" class="today"/>
+{''.join(labels)}
+</svg>
+{label_row}
+<figcaption><span>{start}</span><span class="cap-mid">{esc(label)}</span><span class="cap-end">{end}, {esc(T[lang]["ruler_today"])}</span></figcaption>
+</figure>"""
+
+    def sources_list(self, d: dict, lang: str) -> str:
+        t = T[lang]
+        items = []
+        official = (d.get("meta") or {}).get("official_page")
+        if official:
+            items.append(f'<li>{esc(t["official"])}: <a href="{esc(official)}">{esc(official)}</a></li>')
+        by_source: dict[str, list] = {}
+        for s in d.get("sources") or []:
+            by_source.setdefault(s["source_id"], []).append(s)
+        for sid, files in by_source.items():
+            name = self.source_names.get(sid, sid)
+            newest = max(files, key=lambda s: str(s["retrieved"]))
+            web = newest["url"] if str(newest["url"]).startswith("https://") else self.source_urls.get(sid)
+            label = f'<a href="{esc(web)}">{esc(name)}</a>' if web else esc(name)
+            count = f'{t["files_n"].format(n=len(files))}, ' if len(files) > 1 else ""
+            items.append(f'<li>{label} <span class="quiet">({esc(count)}{esc(t["retrieved"].format(date=fmt_date(newest["retrieved"], lang)))})</span></li>')
+        return f'<h2>{esc(t["sources_heading"])}</h2><ul class="plain">{"".join(items)}</ul>'
+
+    def dl(self, rows: list[tuple[str, str]]) -> str:
+        return "<dl class=\"facts\">" + "".join(f"<dt>{esc(k)}</dt><dd>{v}</dd>" for k, v in rows if v) + "</dl>"
+
+    # -- record pages -------------------------------------------------------
+    def record_page(self, canonical: str, lang: str) -> None:
+        d, fallback = self.pick(canonical, lang)
+        t = T[lang]
+        m = d.get("meta") or {}
+        other = T[lang]["other_lang_code"]
+        alt = self.doc_url(canonical, other)
+        section = self.section_of(d["type"])
+        content_lang = d["lang"]
+        body = [f'<h1 lang="{content_lang}">{esc(d["title"])}</h1>']
+        if fallback:
+            body.append(f'<p class="note">{esc(t["fallback"])}</p>')
+        if m.get("long_title") and m["long_title"] != d["title"]:
+            body.append(f'<p class="long-title" lang="{content_lang}">{esc(m["long_title"])}</p>')
+        body.append(self.status_box(d, lang))
+
+        facts = []
+        if d["type"] == "act":
+            facts += [(t["chapter"], esc(canonical.rsplit("/", 1)[-1])),
+                      (t["citation"], esc(m.get("official_number"))),
+                      (t["enacted"], esc(fmt_date(m.get("enacted_on"), lang))),
+                      (t["current_to"], esc(fmt_date(m.get("current_to"), lang)))]
+        elif d["type"] == "regulation":
+            acts = " ".join(f'<a href="{self.doc_url(a["canonical"], lang)}">{esc(self.pick(a["canonical"], lang)[0]["title"])}</a>'
+                            for a in d.get("enabling") or [] if a["canonical"] in self.groups)
+            facts += [(t["number"], esc(m.get("number"))), (t["made_under"], acts),
+                      (t["registered"], esc(fmt_date(m.get("registered_on"), lang))),
+                      (t["current_to"], esc(fmt_date(m.get("current_to"), lang)))]
+        else:
+            first = (d.get("versions") or [{}])[0]
+            facts += [(t["citation"], esc(m.get("citation"))),
+                      (t["in_force_from"], esc(fmt_date(first.get("from"), lang))),
+                      (t["date_basis"], esc(m.get("valid_from_basis")))]
+        body.append(self.dl(facts))
+
+        text_url = self.doc_url(canonical, lang, TEXT[lang])
+        has_text = self.text and bool(d.get("versions")) and any(v.get("file") for v in d["versions"])
+        if has_text:
+            n = m.get("section_count")
+            more = f' <span class="quiet">({esc(t["sections_n"].format(n=num(n, lang)))})</span>' if n else ""
+            body.append(f'<p class="read"><a class="read-link" href="{text_url}">{esc(t["read_text"])}</a>{more}</p>')
+        cited = m.get("cited_source")
+        if cited:
+            body.append(f'<p>{esc(t["cited_source"])} <a href="{esc(cited["url"])}">{esc(cited["url"])}</a></p>')
+
+        versions = d.get("versions") or []
+        if versions:
+            def frac(d):
+                y, mo, dd = (int(p) for p in str(d)[:10].split("-"))
+                return y + (date(y, mo, dd).timetuple().tm_yday - 1) / 366
+            marks = [(frac(v["from"]), 1) for v in versions if v.get("from")]
+            years = Counter(int(str(v["from"])[:4]) for v in versions if v.get("from"))
+            first_year = min(years) if years else self.today.year
+            start = max(min(first_year - 2, self.today.year - 10), RULER_START) if d["type"] != "constitutional_provision" else RULER_START
+            body.append(f'<h2>{esc(t["versions_heading"])}</h2><p>{esc(t["versions_intro"])}</p>')
+            body.append(self.ruler(marks, lang, t["versions_ruler"].format(first=start), start=start))
+            rows = []
+            for v in versions:
+                frm = fmt_date(v.get("from"), lang)
+                if v.get("precision") == "on_or_before":
+                    frm = f'{t["on_or_before"]} {frm}'
+                rows.append(f'<tr><td>{v["n"]}</td><td>{esc(frm)}</td><td>{esc(fmt_date(v.get("to"), lang) or t["now"])}</td></tr>')
+            body.append(f'<div class="table-wrap"><table><caption class="sr">{esc(t["versions_heading"])}</caption><thead><tr><th scope="col">{esc(t["version"])}</th>'
+                        f'<th scope="col">{esc(t["from"])}</th><th scope="col">{esc(t["until"])}</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+            enacted = m.get("enacted_on")
+            if d["type"] == "act" and str(versions[0].get("from")) > "2003-01-01" and (not enacted or enacted < str(versions[0]["from"])):
+                body.append(f'<p class="quiet">{esc(t["history_note"])}</p>')
+
+        if d["type"] == "act":
+            regs = [r for r in d.get("regulations") or [] if r["canonical"] in self.groups]
+            body.append(f'<h2>{esc(t["regs_heading"])}</h2>')
+            if regs:
+                body.append('<ul class="plain">' + "".join(
+                    f'<li><a href="{self.doc_url(r["canonical"], lang)}">{esc(self.pick(r["canonical"], lang)[0]["title"])}</a></li>'
+                    for r in regs) + "</ul>")
+            else:
+                body.append(f"<p>{esc(t['regs_none'])}</p>")
+            own = m.get("enacted_by") or {}
+            cites = sorted({(c["year"], c["chapter"]) for c in m.get("amending_citations") or []}
+                           - {(own.get("year"), own.get("chapter"))})
+            body.append(f'<h2>{esc(t["changed_heading"])}</h2>')
+            if cites:
+                body.append(f"<p>{esc(t['changed_intro'])}</p><ul class=\"cites\">" +
+                            "".join(f"<li>{esc(t['sc'].format(y=y, c=c))}</li>" for y, c in cites) + "</ul>")
+            else:
+                body.append(f"<p>{esc(t['changed_none'])}</p>")
+            bills = self.bills.get((canonical, d["lang"])) if self.with_legisinfo else None
+            if bills:
+                rows = "".join(f'<tr><td>{esc(b["bill"])}</td><td>{esc(b["session"])}</td><td>{esc(t["link_words"].get(b["link"], b["link"]))}</td>'
+                               f'<td>{esc(b["citation"])}</td><td>{esc(fmt_date(b.get("assent"), lang))}</td></tr>' for b in bills)
+                body.append(f'<h2>{esc(t["bills_heading"])}</h2><div class="table-wrap" data-source="legisinfo"><table><thead><tr><th scope="col">{esc(t["bill"])}</th>'
+                            f'<th scope="col">{esc(t["session"])}</th><th scope="col">{esc(t["link"])}</th><th scope="col">{esc(t["citation"])}</th>'
+                            f'<th scope="col">{esc(t["assent"])}</th></tr></thead><tbody>{rows}</tbody></table></div>')
+        if m.get("notes") and d["type"] not in ("act", "regulation"):
+            body.append(f'<h2>{esc(t["notes"])}</h2><p lang="en">{esc(m["notes"])}</p>')
+        body.append(self.sources_list(d, lang))
+
+        crumbs = [(t["nav"][section], self.url(lang, section))]
+        self.write(self.doc_url(canonical, lang), self.page(lang, d["title"], "".join(body), alt=alt, section=section, crumbs=crumbs))
+        if has_text:
+            self.text_page(canonical, d, lang, fallback, crumbs + [(d["title"], self.doc_url(canonical, lang))])
+
+    def text_page(self, canonical: str, d: dict, lang: str, fallback: bool, crumbs) -> None:
+        t = T[lang]
+        m = d.get("meta") or {}
+        current = next((v for v in reversed(d["versions"]) if v.get("file")), None)
+        path = self.data_root / current["file"]
+        try:
+            content = path.read_bytes()
+            if current["file"].startswith("bronze/legislation-gov-uk/"):
+                r = ClmlRenderer()
+                law = r.render(content, m.get("element_id"))
+            else:
+                r = JusticeRenderer()
+                law = r.render(content)
+        except (OSError, ValueError, SyntaxError) as exc:   # SyntaxError covers XML ParseError
+            self.problems.append(f"{canonical} {d['lang']}: {exc}")
+            return
+        official = m.get("official_page") or (d.get("sources") or [{}])[0].get("url")
+        notice = (t["text_unofficial"].format(date=fmt_date(m.get("current_to"), lang)) if m.get("current_to")
+                  else t["text_unofficial_nodate"])
+        toc = ""
+        if len(r.toc) > 2:
+            items = "".join(f'<li class="toc{lvl}"><a href="#{hid}">{esc(text)}</a></li>' for lvl, hid, text in r.toc)
+            toc = f'<details class="toc"><summary>{esc(t["contents"])}</summary><ol>{items}</ol></details>'
+        body = (f'<h1 lang="{d["lang"]}">{esc(d["title"])}</h1>'
+                + (f'<p class="note">{esc(t["fallback"])}</p>' if fallback else "")
+                + f'<p class="notice">{esc(notice)} <a href="{esc(official)}">{esc(official)}</a></p>'
+                + toc + f'<article class="law" lang="{d["lang"]}">{law}</article>')
+        other = t["other_lang_code"]
+        self.write(self.doc_url(canonical, lang, TEXT[lang]),
+                   self.page(lang, f'{d["title"]}: {t["text_heading"]}', body,
+                             alt=self.doc_url(canonical, other, TEXT[other]), section=self.section_of(d["type"]), crumbs=crumbs))
+
+    # -- lists --------------------------------------------------------------
+    def enacted_year(self, d: dict) -> int | None:
+        m = d.get("meta") or {}
+        if m.get("enacted_on"):
+            return int(m["enacted_on"][:4])
+        match = re.search(r"(18|19|20)\d{2}", m.get("official_number") or "")
+        return int(match.group(0)) if match else None
+
+    def filter_box(self, lang: str, total: int) -> str:
+        t = T[lang]
+        return (f'<div class="filter" hidden><label for="filter">{esc(t["filter"])}</label>'
+                f'<input id="filter" type="search" autocomplete="off" data-count-template="{esc(t["filter_count"])}" '
+                f'data-lang="{lang}"><p id="filter-count" class="quiet" aria-live="polite">'
+                f'{esc(t["filter_count"].format(n=num(total, lang)))}</p></div>')
+
+    def list_page(self, lang: str, section: str, types: tuple[str, ...]) -> None:
+        t = T[lang]
+        canon = [c for c, g in self.groups.items() if next(iter(g.values()))["type"] in types]
+        rows = []
+        for c in sorted(canon, key=lambda c: sort_key(self.pick(c, lang)[0]["title"])):
+            d, fallback = self.pick(c, lang)
+            m = d.get("meta") or {}
+            title_cell = f'<a href="{self.doc_url(c, lang)}"{" lang=\"" + d["lang"] + "\"" if fallback else ""}>{esc(d["title"])}</a>'
+            status = esc(t["status_short"].get(d["status"], d["status"]))
+            if section == "acts":
+                cells = [title_cell, esc(c.rsplit("/", 1)[-1]), esc(self.enacted_year(d) or ""), esc(len(d.get("versions") or [])), status]
+            elif section == "regulations":
+                act = next(iter(d.get("enabling") or []), None)
+                act_cell = (f'<a href="{self.doc_url(act["canonical"], lang)}">{esc(act["canonical"].rsplit("/", 1)[-1])}</a>'
+                            if act and act["canonical"] in self.groups else "")
+                cells = [title_cell, esc(m.get("number")), act_cell, status]
+            else:
+                first = (d.get("versions") or [{}])[0]
+                cells = [title_cell, esc(t["types"].get(d["type"], d["type"])), esc(fmt_date(first.get("from"), lang)), status]
+            search = sort_key(f'{d["title"]} {c.rsplit("/", 1)[-1]} {m.get("number") or ""}')
+            rows.append(f'<tr data-search="{esc(search)}"><td>' + "</td><td>".join(cells) + "</td></tr>")
+        heads = {"acts": [t["col_title"], t["col_chapter"], t["col_enacted"], t["col_versions"], t["col_status"]],
+                 "regulations": [t["col_title"], t["col_number"], t["col_act"], t["col_status"]],
+                 "constitution": [t["col_title"], t["col_type"], t["in_force_from"], t["col_status"]]}[section]
+        title = {"acts": t["acts_title"], "regulations": t["regs_title"], "constitution": t["constitution_title"]}[section]
+        intro = {"acts": t["acts_intro"], "regulations": t["regs_intro"], "constitution": t["constitution_intro"]}[section]
+        body = (f"<h1>{esc(title)}</h1><p class=\"lede\">{esc(intro)}</p>"
+                + (self.filter_box(lang, len(rows)) if len(rows) > 20 else "")
+                + f'<div class="table-wrap"><table class="list" data-filterable><caption class="sr">{esc(title)}</caption><thead><tr>'
+                + "".join(f'<th scope="col">{esc(h)}</th>' for h in heads) + f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+        other = t["other_lang_code"]
+        self.write(self.url(lang, section), self.page(lang, title, body, alt=self.url(other, section), section=section,
+                                                     scripts=len(rows) > 20))
+
+    # -- other pages --------------------------------------------------------
+    def counts(self) -> dict:
+        types = Counter(next(iter(g.values()))["type"] for g in self.groups.values())
+        versions = sum(len(d.get("versions") or []) for g in self.groups.values() for d in g.values())
+        checked = sum(1 for g in self.groups.values() if any(d["status"] == "human_verified" for d in g.values()))
+        return {"acts": types.get("act", 0), "regs": types.get("regulation", 0), "versions": versions, "checked": checked}
+
+    def home(self, lang: str) -> None:
+        t = T[lang]
+        c = self.counts()
+        years = Counter()
+        for g in self.groups.values():
+            d = next(iter(g.values()))
+            y = self.enacted_year(d) if d["type"] in ("act", "regulation") else (
+                int(str(d["versions"][0]["from"])[:4]) if d.get("versions") and d["versions"][0].get("from") else None)
+            if y:
+                years[y] += 1
+        highlights = []
+        names = {"en": ("BNA Act", "Charter", "s. 15 in force", "Accessible Canada Act"),
+                 "fr": ("AANB", "Charte", "art. 15 en vigueur", "Loi canadienne sur l'accessibilité")}[lang]
+        for canonical, label in zip(("CA/constitution/1867", "CA/constitution/1982", "CA/constitution/1982/charter/s15", "CA/act/A-0.6"), names):
+            if canonical in self.groups:
+                d = next(iter(self.groups[canonical].values()))
+                y = self.enacted_year(d) if d["type"] == "act" else (int(str(d["versions"][0]["from"])[:4]) if d.get("versions") else None)
+                if y:
+                    highlights.append((y, label))
+        links = [(self.url(lang, "acts"), t["start_acts"]), (self.url(lang, "constitution"), t["start_constitution"])]
+        if "CA/act/A-0.6" in self.groups:
+            links.append((self.doc_url("CA/act/A-0.6", lang), t["start_aca"]))
+        links.append((self.url(lang, "timeline"), t["start_timeline"]))
+        body = f"""
+<div class="hero">
+<h1>{esc(t["site"])}</h1>
+<p class="lede">{esc(t["tagline"])}</p>
+{self.ruler(sorted(years.items()), lang, t["ruler_label"].format(today=self.today.year), highlights=highlights)}
+<p class="counts"><a href="{self.url(lang, "timeline")}">{esc(t["see_figures"])}</a></p>
+<p class="counts">{esc(t["home_counts"].format(acts=num(c["acts"], lang), regs=num(c["regs"], lang), versions=num(c["versions"], lang), checked=num(c["checked"], lang)))}</p>
+</div>
+<h2>{esc(t["start_here"])}</h2>
+<ul class="starts">{"".join(f'<li><a href="{h}">{esc(x)}</a></li>' for h, x in links)}</ul>
+"""
+        other = t["other_lang_code"]
+        self.write(self.url(lang), self.page(lang, t["site"], body, alt=self.url(other), home=True))
+
+    def timeline(self, lang: str) -> None:
+        t = T[lang]
+        decades, missing = Counter(), 0
+        for g in self.groups.values():
+            d = next(iter(g.values()))
+            if d["type"] != "act":
+                continue
+            if y := self.enacted_year(d):
+                decades[y // 10 * 10] += 1
+            else:
+                missing += 1
+        if not decades:
+            return
+        first, last = min(decades), self.today.year // 10 * 10
+        all_decades = list(range(first, last + 10, 10))
+        top = max(decades.values())
+        w, h, bar = 1000, 260, 1000 / len(all_decades)
+        bars, labels = [], []
+        for i, dec in enumerate(all_decades):
+            n = decades.get(dec, 0)
+            bh = 200 * n / top
+            bars.append(f'<rect x="{i * bar + 2:.1f}" y="{220 - bh:.1f}" width="{bar - 4:.1f}" height="{bh:.1f}" class="bar"/>')
+            if i % 2 == 0:
+                labels.append(f'<text x="{i * bar + bar / 2:.1f}" y="240" text-anchor="middle" class="axis">{dec}</text>')
+        rows = "".join(f'<tr><th scope="row">{dec}{"s" if lang == "en" else ""}</th><td>{decades.get(dec, 0)}</td></tr>' for dec in all_decades)
+        body = f"""<h1>{esc(t["timeline_title"])}</h1>
+<p class="lede">{esc(t["timeline_intro"])}</p>
+{f'<p>{esc(t["timeline_missing"].format(n=num(missing, lang)))}</p>' if missing else ""}
+<figure class="chart"><svg viewBox="0 0 {w} {h}" aria-hidden="true" focusable="false">{"".join(bars)}<line x1="0" x2="{w}" y1="220" y2="220" class="base"/>{"".join(labels)}</svg>
+<figcaption><a href="#decades">{esc(t["chart_table"])}</a></figcaption></figure>
+<div class="table-wrap"><table id="decades" class="narrow"><caption>{esc(t["timeline_title"])}</caption><thead><tr><th scope="col">{esc(t["decade"])}</th><th scope="col">{esc(t["acts_count"])}</th></tr></thead><tbody>{rows}</tbody></table></div>"""
+        other = t["other_lang_code"]
+        self.write(self.url(lang, "timeline"), self.page(lang, t["timeline_title"], body, alt=self.url(other, "timeline"), section="timeline"))
+
+    def review(self, lang: str) -> None:
+        t = T[lang]
+        counts = Counter()
+        for g in self.groups.values():
+            for d in g.values():
+                counts[(d["type"], d["status"])] += 1
+        statuses = sorted({s for _, s in counts})
+        types = sorted({ty for ty, _ in counts}, key=lambda ty: list(t["types"]).index(ty) if ty in t["types"] else 99)
+        head = "".join(f'<th scope="col">{esc(t["status_short"].get(s, s))}</th>' for s in statuses)
+        rows = "".join(f'<tr><th scope="row">{esc(t["types"].get(ty, ty))}</th>' + "".join(f"<td>{num(counts.get((ty, s), 0), lang)}</td>" for s in statuses) + "</tr>"
+                       for ty in types)
+        q = "".join(
+            f'<tr><td>{esc(i["priority"])}</td><td lang="en">{esc(i["subject"])}</td><td>{esc(t["queue_status"].get(i["status"], i["status"]))}</td>'
+            f'<td>{(f"<a href=\"{self.doc_url(i["canonical"], lang)}\">{esc(self.pick(i["canonical"], lang)[0]["title"])}</a>") if i.get("canonical") in self.groups else ""}</td></tr>'
+            for i in self.queue)
+        body = (f'<h1>{esc(t["review_title"])}</h1><p class="lede">{esc(t["review_intro"])}</p>'
+                f'<h2>{esc(t["review_counts"])}</h2><div class="table-wrap"><table><caption class="sr">{esc(t["review_counts"])}</caption>'
+                f'<thead><tr><th scope="col">{esc(t["col_type"])}</th>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+                f'<p class="quiet">{"Each language counts separately." if lang == "en" else "Chaque langue est comptée séparément."}</p>'
+                f'<h2>{esc(t["review_queue"])}</h2><div class="table-wrap"><table><caption class="sr">{esc(t["review_queue"])}</caption><thead><tr>'
+                f'<th scope="col">{esc(t["priority"])}</th><th scope="col">{esc(t["subject"])}</th><th scope="col">{esc(t["col_status"])}</th>'
+                f'<th scope="col">{esc(t["record"])}</th></tr></thead><tbody>{q}</tbody></table></div>')
+        other = t["other_lang_code"]
+        self.write(self.url(lang, "review"), self.page(lang, t["review_title"], body, alt=self.url(other, "review"), section="review"))
+
+    def sources_page(self, lang: str) -> None:
+        t = T[lang]
+        used = {s["source_id"] for g in self.groups.values() for d in g.values() for s in d.get("sources") or []}
+        used |= {"justice-laws"}
+        rows = "".join(f'<tr><th scope="row" lang="en"><a href="{esc(s["url"])}">{esc(s["name"])}</a></th><td lang="en">{esc(s["institution"])}</td>'
+                       f'<td lang="en">{esc(s["licence"])}</td></tr>' for s in self.sources if s["id"] in used and s.get("url"))
+        body = (f'<h1>{esc(t["sources_title"])}</h1><p class="lede">{esc(t["sources_intro"])}</p>'
+                f'<div class="table-wrap"><table><caption class="sr">{esc(t["sources_title"])}</caption><thead><tr><th scope="col">{esc(t["col_title"])}</th>'
+                f'<th scope="col">{esc(t["institution"])}</th><th scope="col">{esc(t["licence"])}</th></tr></thead><tbody>{rows}</tbody></table></div>'
+                f'<p>{esc(t["not_shown"])}</p>')
+        other = t["other_lang_code"]
+        self.write(self.url(lang, "sources"), self.page(lang, t["sources_title"], body, alt=self.url(other, "sources"), section="sources"))
+
+    def about(self, lang: str) -> None:
+        t = T[lang]
+        body = f'<h1>{esc(t["about_title"])}</h1><div class="prose">{ABOUT[lang].replace("{sources}", self.url(lang, "sources"))}</div>'
+        other = t["other_lang_code"]
+        self.write(self.url(lang, "about"), self.page(lang, t["about_title"], body, alt=self.url(other, "about"), section="about"))
+
+    def root(self) -> None:
+        en, fr = T["en"], T["fr"]
+        robots = "" if self.indexable else '<meta name="robots" content="noindex, nofollow">'
+        html_ = f"""<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{robots}
+<title>{esc(en["site"])}</title><link rel="stylesheet" href="{self.base}assets/site.css"></head>
+<body class="door"><main id="main">
+<h1>{esc(en["site"])}</h1>
+<div class="door-choices">
+<p><a href="{self.url("en")}" lang="en" hreflang="en">English</a><br><span lang="en">{esc(en["tagline"])}</span></p>
+<p><a href="{self.url("fr")}" lang="fr" hreflang="fr">Français</a><br><span lang="fr">{esc(fr["tagline"])}</span></p>
+</div></main></body></html>
+"""
+        (self.out / "index.html").write_text(html_, encoding="utf-8")
+        nf = (f'<h1>{esc(en["not_found"])}</h1><p>{esc(en["not_found_body"])} <a href="{self.url("en")}">English</a></p>'
+              f'<h2 lang="fr">{esc(fr["not_found"])}</h2><p lang="fr">{esc(fr["not_found_body"])} <a href="{self.url("fr")}">Français</a></p>')
+        (self.out / "404.html").write_text(self.page("en", en["not_found"], nf, alt=self.url("fr")), encoding="utf-8")
+        (self.out / "robots.txt").write_text("User-agent: *\n" + ("Allow: /\n" if self.indexable else "Disallow: /\n"), encoding="utf-8")
+
+    def assets(self) -> None:
+        a = self.out / "assets"
+        a.mkdir(parents=True, exist_ok=True)
+        here = Path(__file__).parent / "assets"
+        for f in here.iterdir():
+            shutil.copy(f, a / f.name)
+
+    # -- everything ---------------------------------------------------------
+    def build(self) -> dict:
+        if self.out.exists():
+            shutil.rmtree(self.out)
+        self.out.mkdir(parents=True)
+        self.assets()
+        self.root()
+        for lang in LANGS:
+            self.home(lang)
+            self.list_page(lang, "acts", ("act",))
+            self.list_page(lang, "regulations", ("regulation",))
+            self.list_page(lang, "constitution", ("constitutional_provision", "constitutional_amendment", "court_decision",
+                                                  "international_convention"))
+            self.timeline(lang)
+            self.review(lang)
+            self.sources_page(lang)
+            self.about(lang)
+            for canonical in self.groups:
+                self.record_page(canonical, lang)
+        manifest = {"built": self.today.isoformat(), "pages": self.written, "records": len(self.groups),
+                    "with_legisinfo": self.with_legisinfo, "indexable": self.indexable, "problems": self.problems}
+        (self.out / "build.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+        return manifest

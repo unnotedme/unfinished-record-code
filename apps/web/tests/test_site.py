@@ -1,0 +1,144 @@
+import tempfile
+import unittest
+from datetime import date
+from pathlib import Path
+
+from ssfa_site.build import Site
+from ssfa_site.check import check
+from ssfa_site.text import ClmlRenderer, JusticeRenderer
+
+ACT_XML = """<Statute xmlns:lims="http://justice.gc.ca/lims" xml:lang="{lang}">
+<Identification><LongTitle>An Act &lt;b&gt;to test</LongTitle></Identification>
+<Body><Heading level="1"><TitleText>Part 1</TitleText></Heading>
+<Section><MarginalNote>Short title</MarginalNote><Label>1</Label><Text>This Act may be cited as the <Emphasis style="italic">Test Act</Emphasis>.</Text></Section>
+<Section><Label>2</Label><Subsection><Label>(1)</Label><Text>In this Act, <DefinedTermEn>barrier</DefinedTermEn> means anything.</Text>
+<Paragraph><Label>(a)</Label><Text>first <Sup>1</Sup></Text></Paragraph></Subsection>
+<HistoricalNote><HistoricalNoteSubItem>2023, c. 8, s. 1</HistoricalNoteSubItem></HistoricalNote></Section>
+<Section><Label>3</Label><Text>See table.</Text><TableGroup><table><tgroup><thead><row><entry>A</entry></row></thead>
+<tbody><row><entry>x &lt;script&gt;</entry></row></tbody></tgroup></table></TableGroup></Section>
+<Heading level="2"><TitleText>Division A</TitleText></Heading><Heading level="2"><TitleText>Division B</TitleText></Heading>
+</Body></Statute>"""
+CLML = b"""<Legislation xmlns="http://www.legislation.gov.uk/namespaces/legislation"><Primary><Body>
+<P1 id="s-15"><Pnumber>15</Pnumber><P1para><P2><Pnumber>1</Pnumber><P2para><Text>Every individual is equal</Text></P2para></P2></P1para></P1>
+</Body></Primary></Legislation>"""
+
+
+def doc(canonical, lang, title, type_="act", status="extracted", file=None, **meta):
+    return {"canonical": canonical, "lang": lang, "title": title, "type": type_, "status": status, "verified_on": None,
+            "jurisdiction": "CA", "legal_force": "binding_law",
+            "sources": [{"source_id": "justice-laws-xml", "url": "https://example.org/x.xml", "retrieved": "2026-12-22"}],
+            "meta": meta, "versions": [{"n": 1, "from": "2019-06-21", "to": "2023-04-27", "precision": "day", "file": file},
+                                       {"n": 2, "from": "2023-04-27", "to": None, "precision": "day", "file": file}],
+            "regulations": [], "enabling": []}
+
+
+class SiteTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        (root / "bronze/justice-laws-xml/aa").mkdir(parents=True)
+        (root / "bronze/legislation-gov-uk/bb").mkdir(parents=True)
+        for lang in ("en", "fr"):
+            (root / f"bronze/justice-laws-xml/aa/{lang}.xml").write_text(ACT_XML.format(lang=lang), encoding="utf-8")
+        (root / "bronze/legislation-gov-uk/bb/c.xml").write_bytes(CLML)
+        reg = doc("CA/regulation/SOR-1", "en", "Test Regulations", "regulation", number="SOR/1")
+        reg["enabling"] = [{"canonical": "CA/act/T-1", "title": "Test Act"}]
+        act_en = doc("CA/act/T-1", "en", "Test Act <script>", status="human_verified", file="bronze/justice-laws-xml/aa/en.xml",
+                     enacted_on="2019-06-21", official_number="2019, c. 10", section_count=3,
+                     official_page="https://laws-lois.justice.gc.ca/eng/acts/T-1/",
+                     enacted_by={"year": 2019, "chapter": 10},
+                     amending_citations=[{"year": 2019, "chapter": 10}, {"year": 2023, "chapter": 8}])
+        act_en["verified_on"] = "2026-12-22"
+        act_en["regulations"] = [{"canonical": "CA/regulation/SOR-1", "title": "Test Regulations"}]
+        act_fr = doc("CA/act/T-1", "fr", "Loi d'essai", file="bronze/justice-laws-xml/aa/fr.xml", enacted_on="2019-06-21")
+        s15 = doc("CA/constitution/1982/charter/s15", "en", "Charter s. 15", "constitutional_provision",
+                  file="bronze/legislation-gov-uk/bb/c.xml", element_id="s-15", valid_from_basis="s. 32(2)")
+        self.data = {"documents": [act_en, act_fr, reg, s15],
+                     "bills": {("CA/act/T-1", "en"): [{"bill": "C-81", "session": "42-1", "link": "enacts",
+                                                       "citation": "2019, c. 10", "assent": "2019-06-21"}]},
+                     "queue": [{"priority": 1, "subject": "Test", "status": "open", "canonical": "CA/act/T-1"}],
+                     "sources": [{"id": "justice-laws-xml", "name": "Justice XML", "institution": "Justice", "url": "https://github.com/x",
+                                  "licence": "OGL-Canada"}]}
+        self.root = root
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def build(self, **kw):
+        out = self.root / "site"
+        Site(self.data, data_root=self.root, out=out, today=date(2026, 12, 22), **kw).build()
+        return out
+
+    def read(self, out, path):
+        return (out / path / "index.html").read_text(encoding="utf-8")
+
+    def test_public_build_passes_the_checker_and_has_both_languages(self):
+        out = self.build()
+        self.assertEqual(check(out), [])
+        for path in ("en", "fr", "en/acts/T-1", "fr/lois/T-1", "en/acts/T-1/text", "fr/lois/T-1/texte",
+                     "en/regulations/SOR-1", "fr/reglements/SOR-1", "en/timeline", "fr/chronologie", "en/about", "fr/a-propos"):
+            self.assertTrue((out / path / "index.html").exists(), path)
+
+    def test_titles_and_law_text_are_escaped(self):
+        out = self.build()
+        self.assertIn("Test Act &lt;script&gt;", self.read(out, "en/acts/T-1"))
+        self.assertNotIn("<script>", self.read(out, "en/acts/T-1/text").replace('<script src="/assets/filter.js" defer></script>', ""))
+
+    def test_no_legisinfo_and_noindex_unless_asked(self):
+        out = self.build()
+        page = self.read(out, "en/acts/T-1")
+        self.assertNotIn("C-81", page)
+        self.assertIn('content="noindex, nofollow"', page)
+        self.assertIn("Disallow: /", (out / "robots.txt").read_text())
+        out = self.build(with_legisinfo=True, indexable=True)
+        self.assertIn("C-81", self.read(out, "en/acts/T-1"))
+        self.assertTrue(check(out))                     # the checker refuses it as a public build
+
+    def test_status_is_shown_without_reviewer_names(self):
+        out = self.build()
+        self.assertIn("Checked by a person on December 22, 2026", self.read(out, "en/acts/T-1"))
+        self.assertIn("Pas encore vérifié", self.read(out, "fr/lois/T-1"))
+
+    def test_english_only_record_falls_back_with_a_note(self):
+        out = self.build()
+        page = self.read(out, "fr/constitution-et-tribunaux/constitution-1982-charter-s15")
+        self.assertIn("Disponible en anglais seulement", page)
+        self.assertIn('<h1 lang="en">', page)
+
+    def test_own_enacting_statute_is_not_listed_as_an_amendment(self):
+        page = self.read(self.build(), "en/acts/T-1")
+        self.assertIn("S.C. 2023, c. 8", page)
+        self.assertNotIn("S.C. 2019, c. 10", page)
+
+    def test_regulation_links_to_its_act_and_back(self):
+        out = self.build()
+        self.assertIn('href="/en/acts/T-1/"', self.read(out, "en/regulations/SOR-1"))
+        self.assertIn('href="/en/regulations/SOR-1/"', self.read(out, "en/acts/T-1"))
+
+    def test_base_path_for_a_project_site(self):
+        out = self.build(base="/ssfa/")
+        self.assertIn('href="/ssfa/en/acts/"', self.read(out, "en"))
+        self.assertEqual(check(out, base="/ssfa/"), [])
+
+
+class TextTests(unittest.TestCase):
+    def test_justice_renderer(self):
+        r = JusticeRenderer()
+        out = r.render(ACT_XML.format(lang="en").encode())
+        self.assertIn('<section class="law-s" id="s-1">', out)
+        self.assertIn('<span class="lbl">1</span> This Act may be cited as the <em>Test Act</em>.', out)
+        self.assertIn("<dfn>barrier</dfn>", out)
+        self.assertIn('<p class="hist">2023, c. 8, s. 1</p>', out)
+        self.assertIn("<td>x &lt;script&gt;</td>", out)
+        self.assertEqual([t[2] for t in r.toc], ["Part 1", "Division A", "Division B"])
+        self.assertNotIn("An Act", out)                 # the Identification block is not law text
+
+    def test_clml_renderer_one_element(self):
+        out = ClmlRenderer().render(CLML, "s-15")
+        self.assertIn('<span class="lbl">(1)</span> Every individual is equal', out)
+        with self.assertRaises(ValueError):
+            ClmlRenderer().render(CLML, "missing")
+
+
+if __name__ == "__main__":
+    unittest.main()

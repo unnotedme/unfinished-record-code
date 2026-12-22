@@ -3,7 +3,7 @@ COMPOSE ?= docker compose
 -include .env
 export
 
-.PHONY: up down test db-migrate db-check psql ingest ingest-history ingest-pit db-load upload ingest-legisinfo review ingest-curated dashboard-export review-web ingest-regulations
+.PHONY: up down test db-migrate db-check psql ingest ingest-history ingest-pit db-load upload ingest-legisinfo review ingest-curated dashboard-export review-web ingest-regulations site
 
 DATA ?= .data
 
@@ -15,6 +15,7 @@ down:
 
 test:
 	PYTHONPATH=data-engineering $(PY) -m unittest discover -s data-engineering/ssfa_ingest/tests -t data-engineering -v
+	PYTHONPATH=apps/web $(PY) -m unittest discover -s apps/web/tests -t apps/web -v
 
 # Applies only migrations not yet recorded in public.schema_migrations, then the seeds.
 db-migrate:
@@ -65,7 +66,7 @@ ingest-curated:
 
 # Export the dashboard's datasets from the database (then upload them to the dashboard artifact).
 dashboard-export:
-	PYTHONPATH=data-engineering python3 -m ssfa_ingest.cli dashboard-export review-web ingest-regulations
+	PYTHONPATH=data-engineering python3 -m ssfa_ingest.cli dashboard-export review-web ingest-regulations site
 
 # The review screen in a browser: http://127.0.0.1:8765/ (add AS="Your Name" to record under one name only).
 review-web:
@@ -74,3 +75,9 @@ review-web:
 # Every consolidated federal regulation, EN and FR (about 7,800 files, an hour at the polite rate).
 ingest-regulations:
 	PYTHONPATH=data-engineering $(PY) -m ssfa_ingest.cli regulations --all --out $(DATA)
+
+# The public website, built from the database into $(DATA)/site, then checked (links, languages, headings,
+# no LEGISinfo). BASE=/path/ when served under a sub-path. Preview: python3 -m http.server -d $(DATA)/site.
+site:
+	PYTHONPATH=apps/web $(PY) -m ssfa_site --out $(DATA)/site --data $(DATA) --base $(or $(BASE),/)
+	PYTHONPATH=apps/web $(PY) -m ssfa_site.check $(DATA)/site $(or $(BASE),/)

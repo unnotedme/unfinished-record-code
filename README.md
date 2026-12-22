@@ -37,9 +37,10 @@ It documents progress and regression alike: protections that were won, bills tha
 | Dashboard export (every dataset from one command) | [dashboard.py](data-engineering/ssfa_ingest/dashboard.py) | `make dashboard-export`; the files are then uploaded to the dashboard artifact |
 | Federal regulations (EN and FR) linked to their enabling Acts | [justice_regulations.py](data-engineering/ssfa_ingest/connectors/federal/justice_regulations.py), [ADR-016](docs/decisions/ADR-016-regulations.md) | Tested; Accessible Canada Act and Canada Disability Benefit Act regulations loaded, full set being fetched |
 | Review screen in a browser (`make review-web`) and defer/reopen for queue items | [review_web.py](data-engineering/ssfa_ingest/review_web.py), [0007_defer.sql](database/migrations/0007_defer.sql) | Tested; same database rules as the terminal command |
+| Website: bilingual static site built from the database, checked on every build (`make site`) | [apps/web](apps/web/README.md), [ADR-017](docs/decisions/ADR-017-static-website.md) | Built and previewed locally; not hosted yet |
 | Human review workflow (queue, review packet, rules in the database) | [review.py](data-engineering/ssfa_ingest/review.py), [0006](database/migrations/0006_review.sql), [ADR-014](docs/decisions/ADR-014-human-review-workflow.md) | Tested; first queue seeded; no reviewers registered and no reviews recorded yet |
 | Loader: silver records → Postgres, with version history | [load.py](data-engineering/ssfa_ingest/load.py), [0002](database/migrations/0002_silver_loader.sql), [0003](database/migrations/0003_version_history.sql), [0004](database/migrations/0004_point_in_time.sql) | Tested on throwaway Postgres 17: 212 versions back to 2003, no clashes, reload is a no-op, upgrade path and fresh load give identical timelines |
-| Architecture decision records | [docs/decisions/](docs/decisions/) | ADR-001 to ADR-016 |
+| Architecture decision records | [docs/decisions/](docs/decisions/) | ADR-001 to ADR-017 |
 | AI governance | [AI_GOVERNANCE.md](AI_GOVERNANCE.md) | Draft |
 
 ## Quick start
@@ -122,7 +123,7 @@ Key decisions are recorded in [docs/decisions](docs/decisions/). The three that 
 | 1 — Data engineering | Justice Laws XML connector ✓, loading into Postgres ✓, version history 2003– ✓ (git history and point-in-time XML), LEGISinfo adapter, regulations, Airflow | **In progress** |
 | 2 — Warehouse | dbt staging/marts, data quality tests | |
 | 3 — ML/AI | Pilot annotated dataset, baseline classifier, NER, chunking, RAG prototype | |
-| 4 — Public platform | FastAPI, archive search, timeline, document pages, accessibility testing | |
+| 4 — Public platform | FastAPI, archive search, timeline, document pages, accessibility testing | Static site started (ADR-017) |
 
 ## Principles
 
