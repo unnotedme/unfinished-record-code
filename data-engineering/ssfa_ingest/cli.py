@@ -55,6 +55,8 @@ def main(argv: list[str] | None = None) -> int:
     pgroup.add_argument("--all", action="store_true", help="every Act on the server")
     pit.add_argument("--lang", default="en,fr")
     pit.add_argument("--until", type=date.fromisoformat, help="skip versions starting on or after this date")
+    pit.add_argument("--skip-missing", action="store_true",
+                     help="record and skip chapters with no point-in-time folder instead of stopping")
     pit.add_argument("--reextract", action="store_true",
                      help="rebuild every record from the stored originals, fetching nothing")
     pit.add_argument("--out", default=os.environ.get("SSFA_DATA_ROOT", ".data"))
@@ -99,14 +101,15 @@ def main(argv: list[str] | None = None) -> int:
         out = Path(args.out)
         chapters = None if args.all else (args.chapters.split(",") if args.chapters else PILOT_CHAPTERS)
         connector = JusticeLawsPitConnector(BronzeStore(out / "bronze"), chapters=chapters,
-                                            languages=args.lang.split(","), until=args.until)
+                                            languages=args.lang.split(","), until=args.until,
+                                            skip_missing=args.skip_missing)
         if args.reextract:
             return _reextract(connector, out / "silver" / connector.source_id)
         try:
             report = connector.run()
         finally:
             connector.ftp.close()
-        return _write_run(connector, report, out, {"mode": "point-in-time"})
+        return _write_run(connector, report, out, {"mode": "point-in-time", "skipped": connector.skipped})
 
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     out = Path(args.out)

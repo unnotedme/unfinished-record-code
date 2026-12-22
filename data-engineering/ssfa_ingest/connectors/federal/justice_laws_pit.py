@@ -22,6 +22,7 @@ from collections.abc import Iterable, Sequence
 from datetime import date, datetime, timezone
 
 from ...ftpclient import FtpClient
+from ...httpclient import PermanentFetchError
 from ...models import FetchedDocument, SourceRef
 from ..base import TransientError
 from .justice_laws import PILOT_CHAPTERS, JusticeLawsConnector, NotAStatuteError, _date
@@ -38,13 +39,16 @@ class JusticeLawsPitConnector(JusticeLawsConnector):
 
     def __init__(self, store, *, chapters: Sequence[str] | None = PILOT_CHAPTERS,
                  languages: Sequence[str] = ("en", "fr"), ftp: FtpClient | None = None,
-                 until: date | None = None, **kwargs):
+                 until: date | None = None, skip_missing: bool = False, **kwargs):
         """chapters=None means every Act folder on the server. until: skip versions starting on
         or after this date (e.g. those already covered by repository history)."""
         super().__init__(store, chapters=chapters, languages=languages, **kwargs)
         self.ftp = ftp or FtpClient(PIT_HOST)
         self.until = until
+        self.skip_missing = skip_missing
         self._folder_dates: dict[str, date] = {}
+        # Folders skipped while listing every Act (a missing French folder, an empty one).
+        self.skipped: list[dict] = []
 
     def _list(self, path: str) -> list[str]:
         for attempt in range(1, self.retry.max_attempts + 1):
@@ -65,9 +69,16 @@ class JusticeLawsPitConnector(JusticeLawsConnector):
         for ch in wanted:
             for lang in self.languages:
                 folder = f"{PIT_ROOT}/{PIT_DIRS[lang]}/{ch}"
-                versions = [n for n in self._list(folder) if len(n) == 8 and n.isdigit()]
-                if not versions:
-                    raise ValueError(f"no point-in-time versions for {ch} ({lang}) at {folder}")
+                try:
+                    versions = [n for n in self._list(folder) if len(n) == 8 and n.isdigit()]
+                    if not versions:
+                        raise ValueError(f"no point-in-time versions for {ch} ({lang}) at {folder}")
+                except (ValueError, PermanentFetchError, TransientError) as exc:
+                    if self.chapters is not None and not self.skip_missing:
+                        raise
+                    # One odd folder must not end a multi-hour run over every Act.
+                    self.skipped.append({"chapter": ch, "language": lang, "error": str(exc)})
+                    continue
                 for v in versions:
                     start = _date(v)
                     if start is None:

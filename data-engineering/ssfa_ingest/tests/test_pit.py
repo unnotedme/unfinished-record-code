@@ -122,6 +122,23 @@ class PitConnectorTests(unittest.TestCase):
         with self.assertRaises(PermanentFetchError):
             list(self.connector(FakeFtp(tree()), chapters=["Z-99"]).discover())
 
+    def test_listing_every_act_skips_odd_folders(self):
+        t = tree()
+        t[f"{PIT_ROOT}/acts"] = ["H-6", "Z-1", "Z-2"]
+        t[f"{PIT_ROOT}/acts/Z-1"] = []            # no version folders
+        t[f"{PIT_ROOT}/acts/Z-2"] = ["20100101"]  # no French folder at all
+        t[f"{PIT_ROOT}/acts/Z-2/20100101/Z-2.xml"] = regenerated(EN, "20100101").replace(b">H-6<", b">Z-2<")
+        c = self.connector(FakeFtp(t), chapters=None)
+        report = c.run()
+        self.assertEqual(len(report.records), 7)  # H-6 in both languages, Z-2 in English
+        self.assertEqual(sorted((x["chapter"], x["language"]) for x in c.skipped),
+                         [("Z-1", "en"), ("Z-1", "fr"), ("Z-2", "fr")])
+
+    def test_named_chapters_can_skip_missing_folders_when_asked(self):
+        c = self.connector(FakeFtp(tree()), chapters=["Z-99", "H-6"], skip_missing=True)
+        self.assertEqual(len(c.run().records), 6)
+        self.assertEqual(len(c.skipped), 2)
+
     def test_missing_file_is_reported_and_run_continues(self):
         t = tree()
         del t[f"{PIT_ROOT}/acts/H-6/20190712/H-6.xml"]
