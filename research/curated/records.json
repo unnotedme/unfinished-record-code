@@ -1,0 +1,282 @@
+{
+  "about": "Records no bulk connector covers, one entry each. Every fact needs evidence; facts without a file behind them say their basis. Loaded by `make ingest-curated`. Entries with an \"inbox\" original wait until a person puts that file under .data/inbox/. See research/curated/README.md.",
+  "records": [
+    {
+      "id": "CA/constitution/1867",
+      "backlog_priority": 1,
+      "document_type": "constitutional_provision",
+      "record_family": "legislative",
+      "legal_force": "binding_law",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-01",
+        "DEI-08",
+        "DEI-09"
+      ],
+      "languages": {
+        "en": {
+          "title": "British North America Act, 1867 (now the Constitution Act, 1867), as enacted",
+          "page_url": "https://www.legislation.gov.uk/ukpga/Vict/30-31/3/enacted"
+        }
+      },
+      "original": {
+        "source_id": "legislation-gov-uk",
+        "url": "https://www.legislation.gov.uk/ukpga/Vict/30-31/3/enacted/data.xml"
+      },
+      "citation": "30 & 31 Vict., c. 3 (U.K.)",
+      "published_on": "1867-03-29",
+      "valid_from": "1867-07-01",
+      "valid_from_basis": "In force on the day appointed by proclamation under s. 3; the date (1 July 1867) is not in this file and still needs the proclamation as evidence. 29 March 1867 (Royal Assent) is from the file.",
+      "evidence": [
+        {
+          "url": "https://www.legislation.gov.uk/ukpga/Vict/30-31/3/enacted/data.xml",
+          "read_on": "2026-12-22",
+          "supports": "title, chapter, Royal Assent 1867-03-29, enacted text"
+        }
+      ],
+      "entered_by": "Claude (from the file in evidence)",
+      "notes": "Original UK enactment as published by legislation.gov.uk (Open Government Licence v3.0). Enacted in English only. It is not Canada's consolidation: the Constitution Act, 1867 as amended (Justice Laws) still needs to be downloaded by hand, since that site refuses automated access."
+    },
+    {
+      "id": "CA/constitution/1982",
+      "backlog_priority": 12,
+      "document_type": "constitutional_provision",
+      "record_family": "legislative",
+      "legal_force": "binding_law",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-01",
+        "DEI-08",
+        "DEI-14"
+      ],
+      "languages": {
+        "en": {
+          "title": "Constitution Act, 1982, as enacted",
+          "element_id": "schedule-B",
+          "page_url": "https://www.legislation.gov.uk/ukpga/1982/11/schedule/B/enacted"
+        },
+        "fr": {
+          "title": "Loi constitutionnelle de 1982, version édictée",
+          "element_id": "schedule-4",
+          "page_url": "https://www.legislation.gov.uk/ukpga/1982/11/enacted"
+        }
+      },
+      "original": {
+        "source_id": "legislation-gov-uk",
+        "url": "https://www.legislation.gov.uk/ukpga/1982/11/enacted/data.xml"
+      },
+      "citation": "Schedule B to the Canada Act 1982 (U.K.), 1982, c. 11",
+      "published_on": "1982-03-29",
+      "valid_from": "1982-04-17",
+      "valid_from_basis": "In force on a day fixed by proclamation (s. 58); the date (17 April 1982) is not in this file and still needs the proclamation as evidence. 29 March 1982 (Royal Assent to the Canada Act 1982) is from the file.",
+      "evidence": [
+        {
+          "url": "https://www.legislation.gov.uk/ukpga/1982/11/enacted/data.xml",
+          "read_on": "2026-12-22",
+          "supports": "Schedule B in English and French (s. 57: equally authoritative), Royal Assent 1982-03-29, s. 58, s. 32(2)"
+        }
+      ],
+      "entered_by": "Claude (from the file in evidence)",
+      "notes": "English text is Schedule B of the file; French is its second Schedule B (ANNEXE B). Includes the Charter (Part I) and section 35 (Part II). Priority 13, section 15, is its own record."
+    },
+    {
+      "id": "CA/constitution/1982/charter/s15",
+      "backlog_priority": 13,
+      "document_type": "constitutional_provision",
+      "record_family": "legislative",
+      "legal_force": "binding_law",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-14",
+        "DEI-02",
+        "DEI-03"
+      ],
+      "languages": {
+        "en": {
+          "title": "Canadian Charter of Rights and Freedoms, section 15 (equality rights), as enacted",
+          "element_id": "schedule-B-paragraph-15",
+          "page_url": "https://www.legislation.gov.uk/ukpga/1982/11/schedule/B/part/I/crossheading/equality-rights/enacted"
+        },
+        "fr": {
+          "title": "Charte canadienne des droits et libertés, article 15 (droits à l'égalité), version édictée",
+          "element_id": "schedule-4-paragraph-15",
+          "page_url": "https://www.legislation.gov.uk/ukpga/1982/11/enacted"
+        }
+      },
+      "original": {
+        "source_id": "legislation-gov-uk",
+        "url": "https://www.legislation.gov.uk/ukpga/1982/11/enacted/data.xml"
+      },
+      "citation": "Constitution Act, 1982, s. 15",
+      "published_on": "1982-03-29",
+      "valid_from": "1985-04-17",
+      "valid_from_basis": "s. 32(2) in the file: section 15 has no effect until three years after s. 32 comes into force; three years after 17 April 1982 (itself still needing the proclamation as evidence).",
+      "evidence": [
+        {
+          "url": "https://www.legislation.gov.uk/ukpga/1982/11/enacted/data.xml",
+          "read_on": "2026-12-22",
+          "supports": "text of s. 15 in both languages; s. 32(2) three-year delay"
+        }
+      ],
+      "entered_by": "Claude (from the file in evidence)",
+      "notes": "A provision record inside CA/constitution/1982. Its words are hashed alone, so it gets its own version history."
+    },
+    {
+      "id": "CA/decision/scc/1928/reference-persons",
+      "backlog_priority": 4,
+      "document_type": "court_decision",
+      "record_family": "judicial_rights",
+      "legal_force": "judicial_authority",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-02"
+      ],
+      "languages": {
+        "en": {
+          "title": "Persons Case: Supreme Court of Canada reference on the meaning of \"persons\" in s. 24 of the BNA Act, 1928"
+        }
+      },
+      "original": {
+        "source_id": "scc-decisions",
+        "inbox": "persons-case/scc-1928.pdf"
+      },
+      "entered_by": "Claude (title from the research backlog; no fact checked yet)",
+      "notes": "Waiting for the judgment: download it by hand from the Supreme Court's judgments site (it refuses automated access) and save it as .data/inbox/persons-case/scc-1928.pdf. Reproduction is allowed under the Reproduction of Federal Law Order. Date and citation are to be entered from the judgment."
+    },
+    {
+      "id": "CA/decision/jcpc/1929/edwards",
+      "backlog_priority": 4,
+      "document_type": "court_decision",
+      "record_family": "judicial_rights",
+      "legal_force": "judicial_authority",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-02"
+      ],
+      "languages": {
+        "en": {
+          "title": "Persons Case: Edwards v. Canada (Attorney General), Judicial Committee of the Privy Council, 1929"
+        }
+      },
+      "original": {
+        "source_id": "bailii",
+        "page_url": "https://www.bailii.org/uk/cases/UKPC/1929/1929_86.html"
+      },
+      "entered_by": "Claude (title from the research backlog; no fact checked yet)",
+      "notes": "Citation-only: BAILII's terms forbid storing its copy, and its site refused automated reading. A person should confirm the page, date and report citation and add them here."
+    },
+    {
+      "id": "INTL/convention/crpd",
+      "backlog_priority": 17,
+      "document_type": "international_convention",
+      "record_family": "judicial_rights",
+      "legal_force": "international_commitment",
+      "jurisdiction_code": "INTL",
+      "candidate_domains": [
+        "DEI-03"
+      ],
+      "languages": {
+        "en": {
+          "title": "Convention on the Rights of Persons with Disabilities"
+        }
+      },
+      "original": {
+        "source_id": "canada-treaties",
+        "inbox": "crpd/canada-treaty-series.pdf"
+      },
+      "entered_by": "Claude (title from the research backlog; no fact checked yet)",
+      "notes": "Waiting for Canada's publication of the treaty (Canada Treaty Series, treaty-accord.gc.ca), saved as .data/inbox/crpd/canada-treaty-series.pdf. Signature, ratification, any reservation and the Optional Protocol are separate events to enter from Canada's treaty record, not from memory."
+    },
+    {
+      "id": "CA/act/historical/1923/chinese-immigration",
+      "backlog_priority": 5,
+      "document_type": "act",
+      "record_family": "legislative",
+      "legal_force": "binding_law",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-05",
+        "DEI-06"
+      ],
+      "languages": {
+        "en": {
+          "title": "Chinese Immigration Act, 1923"
+        }
+      },
+      "original": {
+        "source_id": "canadiana",
+        "inbox": "1923-chinese-immigration-act.pdf"
+      },
+      "entered_by": "Claude (title from the research backlog; no fact checked yet)",
+      "notes": "Waiting for the Act as enacted: download the page images or PDF by hand from the annual statutes for that year (Canadiana or Library and Archives Canada; Canadiana's terms forbid automated downloading). Save it as .data/inbox/1923-chinese-immigration-act.pdf. Chapter, assent and in-force dates are to be entered from that text, not from memory."
+    },
+    {
+      "id": "CA/act/historical/1946/canadian-citizenship",
+      "backlog_priority": 6,
+      "document_type": "act",
+      "record_family": "legislative",
+      "legal_force": "binding_law",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-06"
+      ],
+      "languages": {
+        "en": {
+          "title": "Canadian Citizenship Act, 1946"
+        }
+      },
+      "original": {
+        "source_id": "canadiana",
+        "inbox": "1946-canadian-citizenship-act.pdf"
+      },
+      "entered_by": "Claude (title from the research backlog; no fact checked yet)",
+      "notes": "Waiting for the Act as enacted: download the page images or PDF by hand from the annual statutes for that year (Canadiana or Library and Archives Canada; Canadiana's terms forbid automated downloading). Save it as .data/inbox/1946-canadian-citizenship-act.pdf. Chapter, assent and in-force dates are to be entered from that text, not from memory."
+    },
+    {
+      "id": "NS/act/historical/1963/human-rights",
+      "backlog_priority": 8,
+      "document_type": "act",
+      "record_family": "legislative",
+      "legal_force": "binding_law",
+      "jurisdiction_code": "NS",
+      "candidate_domains": [
+        "DEI-05",
+        "DEI-09"
+      ],
+      "languages": {
+        "en": {
+          "title": "Nova Scotia Human Rights Act, 1963"
+        }
+      },
+      "original": {
+        "source_id": "ns-legislature",
+        "inbox": "1963-ns-human-rights-act.pdf"
+      },
+      "entered_by": "Claude (title from the research backlog; no fact checked yet)",
+      "notes": "Waiting for the Act as enacted: obtain the 1963 Statutes of Nova Scotia text by hand (Nova Scotia Legislative Library or a digitized copy). Save it as .data/inbox/1963-ns-human-rights-act.pdf. Chapter, assent and in-force dates are to be entered from that text, not from memory."
+    },
+    {
+      "id": "CA/act/historical/1969/criminal-law-amendment",
+      "backlog_priority": 9,
+      "document_type": "act",
+      "record_family": "legislative",
+      "legal_force": "binding_law",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-04",
+        "DEI-11"
+      ],
+      "languages": {
+        "en": {
+          "title": "Criminal Law Amendment Act, 1968-69"
+        }
+      },
+      "original": {
+        "source_id": "canadiana",
+        "inbox": "1969-criminal-law-amendment-act.pdf"
+      },
+      "entered_by": "Claude (title from the research backlog; no fact checked yet)",
+      "notes": "Waiting for the Act as enacted: download the page images or PDF by hand from the annual statutes for that year (Canadiana or Library and Archives Canada; Canadiana's terms forbid automated downloading). Save it as .data/inbox/1969-criminal-law-amendment-act.pdf. Chapter, assent and in-force dates are to be entered from that text, not from memory."
+    }
+  ]
+}

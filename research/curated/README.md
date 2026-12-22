@@ -1,0 +1,25 @@
+# Curated records
+
+Subjects that no bulk connector covers are listed one by one in [`records.json`](records.json) and loaded with `make ingest-curated`, then `make db-load` ([ADR-015](../../docs/decisions/ADR-015-curated-records.md)).
+
+## What an entry holds
+
+- `id`, `document_type`, `record_family`, `legal_force`, `jurisdiction_code`, `candidate_domains`
+- `languages`: a title per language, and optionally the `element_id` of the part of the file that is this record (the Charter's section 15 inside the Constitution Act, 1982)
+- `original`, one of:
+  - `url`: an openly licensed file fetched politely (5 seconds between requests);
+  - `inbox`: a file a person saved by hand under `.data/inbox/` (for sites that refuse automated access);
+  - neither: a citation-only record, for sources whose terms forbid keeping a copy. The entry itself is stored as the original.
+- `citation`, `published_on`, `valid_from`, and `valid_from_basis` when the date is not in the file
+- `evidence`: the pages or files each fact was read from, and when
+- `entered_by`, `notes`
+
+## Rules
+
+1. Never enter a fact from memory. A fact without a file behind it says its basis, and the reviewer checks it.
+2. Records load as `extracted` (with a file) or `discovered` (citation only). Only a person's review verifies them.
+3. To add a subject to the review queue, map it in [`../backlog/backlog_documents.csv`](../backlog/backlog_documents.csv) and run `make review ARGS="seed"`.
+
+## Files waiting for a person
+
+`make ingest-curated` lists entries still waiting under `waiting_for_files`. Save each file at the path its entry names, add the page you got it from as `original.page_url`, and rerun.

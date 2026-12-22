@@ -3,7 +3,7 @@ COMPOSE ?= docker compose
 -include .env
 export
 
-.PHONY: up down test db-migrate db-check psql ingest ingest-history ingest-pit db-load upload ingest-legisinfo review
+.PHONY: up down test db-migrate db-check psql ingest ingest-history ingest-pit db-load upload ingest-legisinfo review ingest-curated dashboard-export
 
 DATA ?= .data
 
@@ -58,3 +58,11 @@ upload:
 # Human review (ADR-014). Example: make review ARGS="show 19"
 review:
 	PYTHONPATH=data-engineering python3 -m ssfa_ingest.cli review $(ARGS)
+
+# Records listed one by one in research/curated/records.json (files in $(DATA)/inbox are picked up).
+ingest-curated:
+	PYTHONPATH=data-engineering python3 -m ssfa_ingest.cli curated --out $(DATA)
+
+# Export the dashboard's datasets from the database (then upload them to the dashboard artifact).
+dashboard-export:
+	PYTHONPATH=data-engineering python3 -m ssfa_ingest.cli dashboard-export

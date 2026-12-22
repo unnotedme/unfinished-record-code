@@ -80,6 +80,14 @@ def main(argv: list[str] | None = None) -> int:
     target.add_argument("--psql", default=os.environ.get("SSFA_PSQL", "psql -X -q -v ON_ERROR_STOP=1"),
                         help="psql command to pipe the script into")
     target.add_argument("--sql-out", help="write the SQL script here instead of running it")
+    cu = sub.add_parser("curated", help="records listed one by one in research/curated/records.json")
+    cu.add_argument("--out", default=os.environ.get("SSFA_DATA_ROOT", ".data"))
+    cu.add_argument("--manifest", default=str(Path(__file__).resolve().parents[2] / "research/curated/records.json"))
+    dx = sub.add_parser("dashboard-export", help="export the dashboard's datasets from Postgres as CSV")
+    dx.add_argument("--out", default=str(Path(os.environ.get("SSFA_DATA_ROOT", ".data")) / "dashboard" / "export"))
+    dx.add_argument("--dataset", action="append", help="only this dataset (default: all)")
+    dx.add_argument("--documents", metavar="URLS_JSON",
+                    help="after uploading: write datasets/<name> documents from {name: url} into the export folder")
     rv = sub.add_parser("review", help="human review: queue, show, record (ADR-014)")
     rv.add_argument("--psql", default=None, help="psql command (default: the Compose database)")
     rvs = rv.add_subparsers(dest="action", required=True)
@@ -105,6 +113,35 @@ def main(argv: list[str] | None = None) -> int:
     rc.add_argument("--rationale")
     args = p.parse_args(argv)
 
+    if args.command == "curated":
+        from .connectors.curated import CuratedConnector
+        logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+        out = Path(args.out)
+        connector = CuratedConnector(BronzeStore(out / "bronze"), Path(args.manifest), out / "inbox")
+        report = connector.run()
+        # One silver folder per source, as the loader expects; each gets the run report.
+        from dataclasses import replace
+        by_source: dict[str, list] = {}
+        for r in report.records:
+            by_source.setdefault(r.source_id, []).append(r)
+        status = 0
+        for source_id in sorted(by_source) or [connector.source_id]:
+            part = replace(report, records=by_source.get(source_id, []))
+            view = type("View", (), {"source_id": source_id})()
+            status |= _write_run(view, part, out, {"waiting_for_files": connector.waiting})
+        return status
+    if args.command == "dashboard-export":
+        from .dashboard import dataset_documents, export
+        if args.documents:
+            docs = dataset_documents(Path(args.out), json.loads(Path(args.documents).read_text()))
+            for name, doc in docs.items():
+                (Path(args.out) / f"ds_{name}.json").write_text(json.dumps(doc, ensure_ascii=False))
+            print(f"wrote {len(docs)} dataset documents to {args.out}")
+            return 0
+        manifest = export(Path(args.out), names=args.dataset)
+        for name, d in manifest["datasets"].items():
+            print(f"{name:14} {d['rows']:>7} rows  {d['bytes'] // 1024:>6} KB")
+        return 0
     if args.command == "review":
         return _review(args)
     if args.command == "load":
