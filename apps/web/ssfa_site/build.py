@@ -573,6 +573,40 @@ class Site:
         other = t["other_lang_code"]
         self.write(self.url(lang), self.page(lang, t["site"], body, alt=self.url(other), home=True))
 
+    def category_decades(self, lang: str) -> str:
+        """Acts per category and decade, as a table whose cells hold a dot in the category's colour."""
+        t = T[lang]
+        counts: dict[str, Counter] = {}
+        for canonical, codes in self.cats.items():
+            d = next(iter(self.groups[canonical].values()))
+            if d["type"] != "act" or not (y := self.enacted_year(d)):
+                continue
+            for c in codes:
+                counts.setdefault(c, Counter())[y // 10 * 10] += 1
+        if not counts:
+            return ""
+        decades = list(range(min(min(c) for c in counts.values()), self.today.year // 10 * 10 + 10, 10))
+        top = max(n for c in counts.values() for n in c.values())
+        suffix = "s" if lang == "en" else ""
+        head = "".join(f'<th scope="col">{dec}{suffix}</th>' for dec in decades)
+        rows = []
+        for code, names in self.taxonomy.items():
+            if code not in counts:
+                continue
+            cells = []
+            for dec in decades:
+                n = counts[code].get(dec, 0)
+                if n:
+                    size = 6 + 22 * (n / top) ** 0.5
+                    cells.append(f'<td><span class="dot" style="width:{size:.0f}px;height:{size:.0f}px" aria-hidden="true"></span>{n}</td>')
+                else:
+                    cells.append('<td><span class="sr">0</span></td>')
+            rows.append(f'<tr class="{self.cat_class(code)}"><th scope="row"><a class="cat-chip" href="{self.url(lang, "categories", code.lower())}">'
+                        f'{esc(names[lang])}</a></th>{"".join(cells)}</tr>')
+        return (f'<h2 id="categories">{esc(t["cat_timeline_title"])}</h2><p>{esc(t["cat_timeline_intro"])}</p>'
+                f'<div class="table-wrap"><table class="cat-decades"><caption class="sr">{esc(t["cat_timeline_title"])}</caption>'
+                f'<thead><tr><th scope="col">{esc(t["category"])}</th>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+
     def timeline(self, lang: str) -> None:
         t = T[lang]
         decades, missing = Counter(), 0
@@ -603,7 +637,8 @@ class Site:
 {f'<p>{esc(t["timeline_missing"].format(n=num(missing, lang)))}</p>' if missing else ""}
 <figure class="chart"><svg viewBox="0 0 {w} {h}" aria-hidden="true" focusable="false">{"".join(bars)}<line x1="0" x2="{w}" y1="220" y2="220" class="base"/>{"".join(labels)}</svg>
 <figcaption><a href="#decades">{esc(t["chart_table"])}</a></figcaption></figure>
-<div class="table-wrap"><table id="decades" class="narrow"><caption>{esc(t["timeline_title"])}</caption><thead><tr><th scope="col">{esc(t["decade"])}</th><th scope="col">{esc(t["acts_count"])}</th></tr></thead><tbody>{rows}</tbody></table></div>"""
+<div class="table-wrap"><table id="decades" class="narrow"><caption>{esc(t["timeline_title"])}</caption><thead><tr><th scope="col">{esc(t["decade"])}</th><th scope="col">{esc(t["acts_count"])}</th></tr></thead><tbody>{rows}</tbody></table></div>
+{self.category_decades(lang)}"""
         other = t["other_lang_code"]
         self.write(self.url(lang, "timeline"), self.page(lang, t["timeline_title"], body, alt=self.url(other, "timeline"), section="timeline"))
 
