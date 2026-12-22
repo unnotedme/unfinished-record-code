@@ -450,9 +450,9 @@ class Site:
         match = re.search(r"(18|19|20)\d{2}", m.get("official_number") or "")
         return int(match.group(0)) if match else None
 
-    def filter_box(self, lang: str, total: int) -> str:
+    def filter_box(self, lang: str, total: int, label: str = "filter") -> str:
         t = T[lang]
-        return (f'<div class="filter" hidden><label for="filter">{esc(t["filter"])}</label>'
+        return (f'<div class="filter" hidden><label for="filter">{esc(t[label])}</label>'
                 f'<input id="filter" type="search" autocomplete="off" data-count-template="{esc(t["filter_count"])}" '
                 f'data-lang="{lang}"><p id="filter-count" class="quiet" aria-live="polite">'
                 f'{esc(t["filter_count"].format(n=num(total, lang)))}</p></div>')
@@ -504,8 +504,12 @@ class Site:
             d, fallback = self.pick(c, lang)
             m = d.get("meta") or {}
             title_cell = f'<a href="{self.doc_url(c, lang)}"{" lang=\"" + d["lang"] + "\"" if fallback else ""}>{esc(d["title"])}</a>'
+            codes = [x for x in self.cats.get(c) or [] if x in self.taxonomy]
             if section == "acts":
-                cells = [title_cell, esc(c.rsplit("/", 1)[-1]), esc(self.enacted_year(d) or ""), esc(len(d.get("versions") or []))]
+                chips = "".join(f'<li><a class="cat-chip {self.cat_class(x)}" href="{self.url(lang, "categories", x.lower())}">{esc(self.taxonomy[x][lang])}</a></li>'
+                                for x in codes)
+                cells = [title_cell, f'<ul class="cat-list">{chips}</ul>' if chips else "",
+                         esc(c.rsplit("/", 1)[-1]), esc(self.enacted_year(d) or ""), esc(len(d.get("versions") or []))]
             elif section == "regulations":
                 act = next(iter(d.get("enabling") or []), None)
                 act_cell = (f'<a href="{self.doc_url(act["canonical"], lang)}">{esc(act["canonical"].rsplit("/", 1)[-1])}</a>'
@@ -514,15 +518,16 @@ class Site:
             else:
                 first = (d.get("versions") or [{}])[0]
                 cells = [title_cell, esc(t["types"].get(d["type"], d["type"])), esc(fmt_date(first.get("from"), lang))]
-            search = sort_key(f'{d["title"]} {c.rsplit("/", 1)[-1]} {m.get("number") or ""}')
+            cat_names = " ".join(self.taxonomy[x][lang] for x in codes) if section == "acts" else ""
+            search = sort_key(f'{d["title"]} {c.rsplit("/", 1)[-1]} {m.get("number") or ""} {cat_names}')
             rows.append(f'<tr data-search="{esc(search)}"><td>' + "</td><td>".join(cells) + "</td></tr>")
-        heads = {"acts": [t["col_title"], t["col_chapter"], t["col_enacted"], t["col_versions"]],
+        heads = {"acts": [t["col_title"], t["categories_title"], t["col_chapter"], t["col_enacted"], t["col_versions"]],
                  "regulations": [t["col_title"], t["col_number"], t["col_act"]],
                  "constitution": [t["col_title"], t["col_type"], t["in_force_from"]]}[section]
         title = {"acts": t["acts_title"], "regulations": t["regs_title"], "constitution": t["constitution_title"]}[section]
         intro = {"acts": t["acts_intro"], "regulations": t["regs_intro"], "constitution": t["constitution_intro"]}[section]
         body = (f"<h1>{esc(title)}</h1><p class=\"lede\">{esc(intro)}</p>"
-                + (self.filter_box(lang, len(rows)) if len(rows) > 20 else "")
+                + (self.filter_box(lang, len(rows), "filter_acts" if section == "acts" else "filter") if len(rows) > 20 else "")
                 + f'<div class="table-wrap"><table class="list" data-filterable><caption class="sr">{esc(title)}</caption><thead><tr>'
                 + "".join(f'<th scope="col">{esc(h)}</th>' for h in heads) + f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
         other = t["other_lang_code"]
