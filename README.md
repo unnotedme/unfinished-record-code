@@ -94,7 +94,7 @@ Key decisions are recorded in [docs/decisions](docs/decisions/). The three that 
 
 1. **Source-first.** Originals are stored immutably and never replaced by summaries (ADR-005).
 2. **Bitemporal law.** "What did the law say in 1990?" and "what did we know in 2026?" are both answerable (ADR-004).
-3. **Humans verify; AI is labelled.** Only a named person can mark a record verified, and the database enforces it. AI may research and publish on the website, but every AI statement is labelled as such and linked to its source in the archive (ADR-019, replacing ADR-006).
+3. **Humans verify; AI cites its sources.** Only a named person can mark a record verified, and the database enforces it. AI may research and publish on the website, but every AI statement links to its source in the archive (ADR-019, replacing ADR-006).
 
 ## Roadmap
 
