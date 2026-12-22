@@ -1,0 +1,49 @@
+name: Report an error / Signaler une erreur
+description: Something on the website is wrong or hard to use. / Quelque chose est erroné ou difficile à utiliser sur le site.
+title: "Error: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Reports are public. Do not include personal information.**
+        **Les signalements sont publics. N'y mettez aucun renseignement personnel.**
+
+        Write in English or French. / Écrivez en français ou en anglais.
+  - type: input
+    id: page
+    attributes:
+      label: Page address / Adresse de la page
+      description: The page with the error. / La page où se trouve l'erreur.
+      placeholder: https://unnotedme.github.io/ssfa/en/acts/A-0.6/
+    validations:
+      required: true
+  - type: input
+    id: record
+    attributes:
+      label: Record / Document
+      description: Filled in for you from a law's page. / Rempli automatiquement depuis la page d'une loi.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of error? / Quel type d'erreur?
+      options:
+        - Text is wrong or missing / Texte erroné ou manquant
+        - Date is wrong / Date erronée
+        - Title or citation is wrong / Titre ou référence erroné
+        - A version or a law is missing / Version ou loi manquante
+        - Hard to use or not accessible / Difficile à utiliser ou inaccessible
+        - Rights holder request / Demande d'un titulaire de droits
+        - Something else / Autre chose
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, and what should it be? / Qu'est-ce qui est erroné, et que devrait-on lire?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where can we check? / Où pouvons-nous vérifier?
+      description: A link to an official source, if you have one. / Un lien vers une source officielle, si possible.

@@ -121,6 +121,28 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(check(out, base="/ssfa/"), [])
 
 
+    def test_public_build_reports_errors_and_lists_itself(self):
+        out = self.build(base="/ssfa/", indexable=True, site_url="https://me.github.io/ssfa/", issues_repo="me/ssfa")
+        self.assertEqual(check(out, base="/ssfa/"), [])
+        page = self.read(out, "en/acts/T-1")
+        self.assertIn("https://github.com/me/ssfa/issues/new?template=report-error.yml", page)
+        self.assertIn("page=https%3A%2F%2Fme.github.io%2Fssfa%2Fen%2Facts%2FT-1%2F", page)
+        self.assertIn("record=CA%2Fact%2FT-1%20%28en%29", page)
+        self.assertIn("Report an error on this page", self.read(out, "en/acts/T-1/text"))
+        self.assertIn("Signaler une erreur", self.read(out, "fr/signaler-une-erreur"))
+        self.assertIn("Reports are public", self.read(out, "en/report-an-error"))
+        self.assertIn('href="/ssfa/en/report-an-error/"', self.read(out, "en"))
+        sitemap = (out / "sitemap.xml").read_text()
+        self.assertIn("<loc>https://me.github.io/ssfa/fr/lois/T-1/</loc>", sitemap)
+        self.assertIn("Sitemap: https://me.github.io/ssfa/sitemap.xml", (out / "robots.txt").read_text())
+        self.assertNotIn("noindex", page)
+
+    def test_no_report_links_without_a_repository(self):
+        out = self.build()
+        self.assertNotIn("issues/new", self.read(out, "en/acts/T-1"))
+        self.assertFalse((out / "sitemap.xml").exists())
+
+
 class TextTests(unittest.TestCase):
     def test_justice_renderer(self):
         r = JusticeRenderer()
@@ -170,6 +192,11 @@ class DeployTests(unittest.TestCase):
         self.assertIn("code repository", joined)
         self.assertIn("LEGISinfo", joined)
         self.assertIn("rebuild with make site BASE=/still-so-far-away/", joined)
+        self.manifest()
+        self.manifest(issues_repo="other/repo", indexable=True)
+        problems, _ = preflight(self.site, "me/ssfa-site")
+        self.assertTrue(any("error reports go to other/repo" in p for p in problems))
+        self.assertTrue(any("needs --site-url" in p for p in problems))
         self.manifest()
         problems, m = preflight(self.site, "me/ssfa-site")
         self.assertEqual(problems, [])

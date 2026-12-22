@@ -17,7 +17,9 @@ from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
-from .strings import ABOUT, SECTIONS, T
+from urllib.parse import quote
+
+from .strings import ABOUT, REPORT, SECTIONS, T
 from .text import ClmlRenderer, JusticeRenderer
 
 LANGS = ("en", "fr")
@@ -54,12 +56,15 @@ def num(n: int, lang: str) -> str:
 
 class Site:
     def __init__(self, data: dict, *, data_root: Path, out: Path, base: str = "/", with_legisinfo: bool = False,
-                 indexable: bool = False, text: bool = True, today: date | None = None):
+                 indexable: bool = False, text: bool = True, today: date | None = None,
+                 site_url: str | None = None, issues_repo: str | None = None):
         self.data_root = data_root
         self.out = out
         self.base = "/" + base.strip("/") + "/" if base.strip("/") else "/"
         self.with_legisinfo = with_legisinfo
         self.indexable = indexable
+        self.site_url = site_url.rstrip("/") + "/" if site_url else None
+        self.issues_repo = issues_repo
         self.text = text
         self.today = today or date.today()
         self.groups: dict[str, dict[str, dict]] = defaultdict(dict)
@@ -148,10 +153,30 @@ class Site:
   <p>{esc(t["footer_official"])}</p>
   <p>{esc(t["footer_ogl"])}</p>
   <p>{esc(t["footer_licence"])} <a href="{self.url(lang, "about")}">{esc(t["nav"]["about"])}</a></p>
+  {f'<p><a href="{self.url(lang, "report")}">{esc(t["report_link"])}</a></p>' if self.issues_repo else ""}
 </footer>
 </body>
 </html>
 """
+
+    def absolute(self, url: str) -> str:
+        return (self.site_url + url[len(self.base):]) if self.site_url else url
+
+    def report_form(self, page_url: str | None = None, record: str | None = None, title: str | None = None) -> str:
+        """GitHub issue form, with the page and record filled in."""
+        params = ["template=report-error.yml"]
+        if title:
+            params.append("title=" + quote(f"Error: {title}"[:120]))
+        if page_url:
+            params.append("page=" + quote(self.absolute(page_url), safe=""))
+        if record:
+            params.append("record=" + quote(record, safe=""))
+        return f"https://github.com/{self.issues_repo}/issues/new?" + "&".join(params)
+
+    def report_line(self, lang: str, page_url: str, record: str, title: str) -> str:
+        if not self.issues_repo:
+            return ""
+        return (f'<p class="report"><a href="{esc(self.report_form(page_url, record, title))}">{esc(T[lang]["report_this"])}</a></p>')
 
     def write(self, url: str, content: str) -> None:
         rel = url[len(self.base):]
@@ -323,6 +348,7 @@ class Site:
         if m.get("notes") and d["type"] not in ("act", "regulation"):
             body.append(f'<h2>{esc(t["notes"])}</h2><p lang="en">{esc(m["notes"])}</p>')
         body.append(self.sources_list(d, lang))
+        body.append(self.report_line(lang, self.doc_url(canonical, lang), f"{canonical} ({d['lang']})", d["title"]))
 
         crumbs = [(t["nav"][section], self.url(lang, section))]
         self.write(self.doc_url(canonical, lang), self.page(lang, d["title"], "".join(body), alt=alt, section=section, crumbs=crumbs))
@@ -355,7 +381,8 @@ class Site:
         body = (f'<h1 lang="{d["lang"]}">{esc(d["title"])}</h1>'
                 + (f'<p class="note">{esc(t["fallback"])}</p>' if fallback else "")
                 + f'<p class="notice">{esc(notice)} <a href="{esc(official)}">{esc(official)}</a></p>'
-                + toc + f'<article class="law" lang="{d["lang"]}">{law}</article>')
+                + toc + f'<article class="law" lang="{d["lang"]}">{law}</article>'
+                + self.report_line(lang, self.doc_url(canonical, lang, TEXT[lang]), f"{canonical} ({d['lang']})", d["title"]))
         other = t["other_lang_code"]
         self.write(self.doc_url(canonical, lang, TEXT[lang]),
                    self.page(lang, f'{d["title"]}: {t["text_heading"]}', body,
@@ -532,6 +559,25 @@ class Site:
         other = t["other_lang_code"]
         self.write(self.url(lang, "about"), self.page(lang, t["about_title"], body, alt=self.url(other, "about"), section="about"))
 
+    def report(self, lang: str) -> None:
+        if not self.issues_repo:
+            return
+        t = T[lang]
+        body = f'<h1>{esc(t["report_title"])}</h1><div class="prose">{REPORT[lang].replace("{form}", esc(self.report_form()))}</div>'
+        other = t["other_lang_code"]
+        self.write(self.url(lang, "report"), self.page(lang, t["report_title"], body, alt=self.url(other, "report")))
+
+    def sitemap(self) -> None:
+        if not (self.indexable and self.site_url):
+            return
+        urls = []
+        for p in sorted(self.out.rglob("index.html")):
+            rel = p.parent.relative_to(self.out).as_posix()
+            urls.append(self.site_url + ("" if rel == "." else rel + "/"))
+        body = "".join(f"<url><loc>{esc(u)}</loc></url>" for u in urls)
+        (self.out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+                                              f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>\n', encoding="utf-8")
+
     def root(self) -> None:
         en, fr = T["en"], T["fr"]
         robots = "" if self.indexable else '<meta name="robots" content="noindex, nofollow">'
@@ -550,7 +596,10 @@ class Site:
         nf = (f'<h1>{esc(en["not_found"])}</h1><p>{esc(en["not_found_body"])} <a href="{self.url("en")}">English</a></p>'
               f'<h2 lang="fr">{esc(fr["not_found"])}</h2><p lang="fr">{esc(fr["not_found_body"])} <a href="{self.url("fr")}">Français</a></p>')
         (self.out / "404.html").write_text(self.page("en", en["not_found"], nf, alt=self.url("fr")), encoding="utf-8")
-        (self.out / "robots.txt").write_text("User-agent: *\n" + ("Allow: /\n" if self.indexable else "Disallow: /\n"), encoding="utf-8")
+        robots = "User-agent: *\n" + ("Allow: /\n" if self.indexable else "Disallow: /\n")
+        if self.indexable and self.site_url:
+            robots += f"Sitemap: {self.site_url}sitemap.xml\n"
+        (self.out / "robots.txt").write_text(robots, encoding="utf-8")
 
     def assets(self) -> None:
         a = self.out / "assets"
@@ -576,9 +625,11 @@ class Site:
             self.review(lang)
             self.sources_page(lang)
             self.about(lang)
+            self.report(lang)
             for canonical in self.groups:
                 self.record_page(canonical, lang)
-        manifest = {"built": self.today.isoformat(), "base": self.base, "pages": self.written, "records": len(self.groups),
+        self.sitemap()
+        manifest = {"built": self.today.isoformat(), "base": self.base, "site_url": self.site_url, "issues_repo": self.issues_repo, "pages": self.written, "records": len(self.groups),
                     "with_legisinfo": self.with_legisinfo, "indexable": self.indexable, "problems": self.problems}
         (self.out / "build.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
         return manifest

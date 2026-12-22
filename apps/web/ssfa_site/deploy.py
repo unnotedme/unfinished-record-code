@@ -47,6 +47,10 @@ def preflight(site: Path, repo: str, *, custom_domain: bool = False) -> tuple[li
     if manifest.get("base") != base:
         problems.append(f"built for base {manifest.get('base')!r}, but {repo} is served at {base!r}: "
                         f"rebuild with make site BASE={base}")
+    if manifest.get("issues_repo") and manifest["issues_repo"].lower() != repo.lower():
+        problems.append(f"error reports go to {manifest['issues_repo']}, not to {repo}: rebuild with --issues-repo {repo}")
+    if manifest.get("indexable") and not manifest.get("site_url"):
+        problems.append("a listed site needs --site-url for its sitemap")
     if manifest.get("problems"):
         problems.append(f"the build reported {len(manifest['problems'])} problems")
     size = sum(f.stat().st_size for f in site.rglob("*") if f.is_file())
@@ -72,6 +76,8 @@ def publish(site: Path, repo: str, branch: str, manifest: dict) -> None:
         work = Path(tmp) / "site"
         shutil.copytree(site, work)
         (work / ".nojekyll").write_text("")          # serve files as they are, no Jekyll processing
+        # the issue form and a README for the site repository (its only branch is its default branch)
+        shutil.copytree(Path(__file__).parent / "repo", work, dirs_exist_ok=True)
         run(["git", "init", "-q", "-b", branch], work)
         run(["git", "add", "-A"], work)
         run(["git", "-c", "user.name=SSFA site build", "-c", "user.email=noreply@users.noreply.github.com",

@@ -8,6 +8,7 @@ SECTIONS = {
     "review": {"en": "checking", "fr": "verification"},
     "sources": {"en": "sources", "fr": "sources"},
     "about": {"en": "about", "fr": "a-propos"},
+    "report": {"en": "report-an-error", "fr": "signaler-une-erreur"},
 }
 
 T = {
@@ -99,6 +100,9 @@ T = {
         "cited_source": "Read the decision at",
         "not_found": "Page not found", "not_found_body": "There is no page at this address. Start from the home page.",
         "lang_name": {"en": "English", "fr": "French"},
+        "report_title": "Report an error",
+        "report_this": "Report an error on this page",
+        "report_link": "Report an error",
     },
     "fr": {
         "site": "Still So Far Away",
@@ -188,6 +192,9 @@ T = {
         "cited_source": "Lire la décision sur",
         "not_found": "Page introuvable", "not_found_body": "Aucune page ne se trouve à cette adresse. Repartez de la page d'accueil.",
         "lang_name": {"en": "anglais", "fr": "français"},
+        "report_title": "Signaler une erreur",
+        "report_this": "Signaler une erreur sur cette page",
+        "report_link": "Signaler une erreur",
     },
 }
 
@@ -231,5 +238,45 @@ ABOUT = {
 <p>Ce site n'utilise aucun témoin (cookie) ni outil d'analyse ou de suivi. Le service qui l'héberge peut consigner l'adresse IP des visiteurs à des fins de sécurité.</p>
 <h2>Accessibilité</h2>
 <p>Ce site vise la conformité aux WCAG 2.2, niveau AA. Il fonctionne sans JavaScript, chaque graphique est accompagné d'un tableau des mêmes données, et le texte suit les réglages de taille et de couleur de votre navigateur.</p>
+""",
+}
+
+
+REPORT = {
+    "en": """
+<p class="lede">If something on this site is wrong, tell us: a title, a date, a missing version or law, text that does not match the official version, or a page that is hard to use.</p>
+<h2>How to report</h2>
+<ul>
+<li>On the page of any law, use <strong>Report an error on this page</strong>. It opens the form with that page already filled in.</li>
+<li>Or open the form from here: <a class="read-link" href="{form}">Open the error report form</a></li>
+</ul>
+<p>Tell us what is wrong, what it should be, and, if you can, a link to an official source where we can check.</p>
+<h2>Before you send it</h2>
+<ul>
+<li>The form is on GitHub. You need a free GitHub account to send it.</li>
+<li>Reports are public. Do not include personal information.</li>
+</ul>
+<h2>What happens next</h2>
+<p>A person reads every report and checks it against the source. When a record is corrected, the change is recorded, and the page changes at the next update of the site.</p>
+<h2>Rights holders and accessibility</h2>
+<p>Use the same form to ask for material to be removed, or to tell us about a barrier on the site.</p>
+""",
+    "fr": """
+<p class="lede">Si quelque chose est erroné sur ce site, dites-le-nous : un titre, une date, une version ou une loi manquante, un texte qui ne correspond pas à la version officielle, ou une page difficile à utiliser.</p>
+<h2>Comment signaler une erreur</h2>
+<ul>
+<li>Sur la page d'une loi, utilisez <strong>Signaler une erreur sur cette page</strong>. Le formulaire s'ouvre avec cette page déjà indiquée.</li>
+<li>Ou ouvrez le formulaire d'ici : <a class="read-link" href="{form}">Ouvrir le formulaire de signalement</a></li>
+</ul>
+<p>Indiquez ce qui est erroné, ce que ce devrait être et, si possible, un lien vers une source officielle où nous pouvons vérifier.</p>
+<h2>Avant d'envoyer</h2>
+<ul>
+<li>Le formulaire se trouve sur GitHub. Il faut un compte GitHub gratuit pour l'envoyer.</li>
+<li>Les signalements sont publics. N'y mettez aucun renseignement personnel.</li>
+</ul>
+<h2>La suite</h2>
+<p>Une personne lit chaque signalement et le compare à la source. Quand un document est corrigé, la modification est consignée et la page change à la mise à jour suivante du site.</p>
+<h2>Titulaires de droits et accessibilité</h2>
+<p>Utilisez le même formulaire pour demander le retrait d'un contenu ou nous signaler un obstacle sur le site.</p>
 """,
 }

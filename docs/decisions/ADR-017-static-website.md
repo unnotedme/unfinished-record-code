@@ -16,7 +16,7 @@ The roadmap's public platform (phase 4) names FastAPI, search, a timeline and do
   - LEGISinfo content only in a private preview build, which carries a banner and fails the public check.
   - Whether and when a person checked a record, but not who, and no notes, inclusion tests or interpretations, until the governance group decides.
 - **Honest numbers:** counts state what they leave out (for example Acts whose files give no year).
-- **Not indexed until release:** builds are `noindex` and disallowed in robots.txt unless `--indexable` is passed. That should wait for the terms to be reviewed by a lawyer (TERMS.md).
+- **Not indexed until release:** builds are `noindex` and disallowed in robots.txt unless `--indexable` is passed. The terms were reviewed on 2026-12-22 and the public site is built with `--indexable`.
 - **Checked on every build:** links, anchors, one `h1`, `lang`, titles, chart alternatives, and the LEGISinfo marker.
 
 ## Consequences

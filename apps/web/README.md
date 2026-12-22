@@ -18,9 +18,12 @@ The checker (`python3 -m ssfa_site.check`) verifies internal links and anchors, 
 
 ## Publishing
 
-Publishing on GitHub Pages makes the site public. The steps, limits and the decisions that come first are in [docs/plans/github-pages.md](../../docs/plans/github-pages.md). The deploy command checks a build and does nothing more without `--push`:
+The site is live at https://unnotedme.github.io/ssfa/, published from [unnotedme/ssfa](https://github.com/unnotedme/ssfa) ([plan and history](../../docs/plans/github-pages.md)). To publish an update:
 
 ```bash
-make site BASE=/still-so-far-away-site/
-PYTHONPATH=apps/web python3 -m ssfa_site.deploy --repo unnotedme/still-so-far-away-site
+make site-public       # listed build for /ssfa/, with error-report links, then checked
+make deploy            # dry run
+make deploy PUSH=1     # publish
 ```
+
+Error reports arrive as issues in unnotedme/ssfa, through the form in `ssfa_site/repo/.github/ISSUE_TEMPLATE/`, which every deploy republishes.

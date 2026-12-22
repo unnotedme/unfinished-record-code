@@ -126,6 +126,7 @@ table.narrow td { text-align: right; }
 .img-note { color: var(--muted); font-style: italic; }
 
 .prose h2 { font-size: 1.25rem; }
+.report { margin-top: 2.5rem; font: .95rem var(--sans); }
 .foot { border-top: 1px solid var(--rule); padding-top: 1.5rem; padding-bottom: 3rem; font: .9rem/1.5 var(--sans); color: var(--muted); }
 .foot p { max-width: 52rem; }
 

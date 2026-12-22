@@ -3,7 +3,7 @@ COMPOSE ?= docker compose
 -include .env
 export
 
-.PHONY: up down test db-migrate db-check psql ingest ingest-history ingest-pit db-load upload ingest-legisinfo review ingest-curated dashboard-export review-web ingest-regulations site
+.PHONY: up down test db-migrate db-check psql ingest ingest-history ingest-pit db-load upload ingest-legisinfo review ingest-curated dashboard-export review-web ingest-regulations site site-public deploy
 
 DATA ?= .data
 
@@ -81,3 +81,14 @@ ingest-regulations:
 site:
 	PYTHONPATH=apps/web $(PY) -m ssfa_site --out $(DATA)/site --data $(DATA) --base $(or $(BASE),/)
 	PYTHONPATH=apps/web $(PY) -m ssfa_site.check $(DATA)/site $(or $(BASE),/)
+
+# The public build: listed by search engines, with error reports going to the site repository.
+SITE_REPO ?= unnotedme/ssfa
+site-public:
+	PYTHONPATH=apps/web $(PY) -m ssfa_site --out $(DATA)/site --data $(DATA) --base /ssfa/ --indexable \
+	  --site-url https://unnotedme.github.io/ssfa/ --issues-repo $(SITE_REPO)
+	PYTHONPATH=apps/web $(PY) -m ssfa_site.check $(DATA)/site /ssfa/
+
+# Checks the build, then publishes it (public): make deploy PUSH=1. Without PUSH it is a dry run.
+deploy:
+	PYTHONPATH=apps/web $(PY) -m ssfa_site.deploy --repo $(SITE_REPO) $(if $(PUSH),--push)

@@ -1,6 +1,25 @@
 # Plan: publishing the website on GitHub Pages
 
-*Drafted 2026-12-22. Nothing has been published. Every step marked **(decision)** is the project lead's.*
+*Drafted and carried out 2026-12-22. **Published at https://unnotedme.github.io/ssfa/** from the public repository [unnotedme/ssfa](https://github.com/unnotedme/ssfa).*
+
+## Decisions taken (2026-12-22)
+
+- TERMS.md reviewed before release. Its corrections section now points to the website's error-report page instead of an email address the project does not have.
+- Site repository: `unnotedme/ssfa`, served at `/ssfa/`.
+- Listed by search engines from launch (`--indexable`, with a sitemap).
+- Error reports: a "Report an error" page in both languages, a link on every law's page that opens a GitHub issue form with the page filled in, and the form itself (`apps/web/ssfa_site/repo/.github/ISSUE_TEMPLATE/report-error.yml`). Reporting needs a GitHub account, and reports are public.
+- Reviewer annotations stay unpublished until the governance group decides.
+
+## Publishing an update
+
+```bash
+make site-public          # build for https://unnotedme.github.io/ssfa/ and check
+make deploy               # dry run: checks only
+make deploy PUSH=1        # publish
+```
+
+The first deploy took 50 seconds to push and 58 seconds for Pages to build (3,644 pages, 192 MB).
+
 
 ## The one fact that shapes everything
 

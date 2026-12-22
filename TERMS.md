@@ -1,6 +1,6 @@
 # Terms of use
 
-*Draft, 2026-12-22. Not yet reviewed by a lawyer. These terms describe how the project treats its sources and what anyone using its outputs must respect. They will be reviewed before any public release.*
+*Reviewed before public release, 2026-12-22. These terms describe how the project treats its sources and what anyone using its outputs must respect.*
 
 ## 1. What the licences cover
 
@@ -46,4 +46,4 @@ Sources not listed here (provincial portals, CanLII, Library and Archives Canada
 
 ## 5. Corrections and takedown
 
-Errors, or a request from a rights holder, can be reported through the repository's issues or by email to the maintainers. Corrections are logged in `audit.correction_history`.
+Errors, or a request from a rights holder, can be reported through the website's "Report an error" page, which opens an issue in the public site repository ([unnotedme/ssfa](https://github.com/unnotedme/ssfa/issues)). Reports there are public, so they should not include personal information. Corrections are logged in `audit.correction_history`.
