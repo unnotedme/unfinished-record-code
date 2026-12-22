@@ -19,12 +19,14 @@ from pathlib import Path
 
 from urllib.parse import quote
 
-from .strings import ABOUT, REPORT, SECTIONS, T
+from . import compare as cmp
+from .strings import ABOUT, METHODS, REPORT, SECTIONS, T
 from .text import ClmlRenderer, JusticeRenderer
 
 LANGS = ("en", "fr")
 RULER_START = 1867
 TEXT = {"en": "text", "fr": "texte"}
+CHANGES = {"en": "changes", "fr": "modifications"}
 
 
 def esc(s) -> str:
@@ -362,14 +364,18 @@ class Site:
             start = max(min(first_year - 2, self.today.year - 10), RULER_START) if d["type"] != "constitutional_provision" else RULER_START
             body.append(f'<h2>{esc(t["versions_heading"])}</h2><p>{esc(t["versions_intro"])}</p>')
             body.append(self.ruler(marks, lang, t["versions_ruler"].format(first=start), start=start))
+            pairs = self.comparable(d)
             rows = []
             for v in versions:
                 frm = fmt_date(v.get("from"), lang)
                 if v.get("precision") == "on_or_before":
                     frm = f'{t["on_or_before"]} {frm}'
-                rows.append(f'<tr><td>{v["n"]}</td><td>{esc(frm)}</td><td>{esc(fmt_date(v.get("to"), lang) or t["now"])}</td></tr>')
+                link = (f'<td><a href="{self.doc_url(canonical, lang, CHANGES[lang] + "/" + str(v["n"]))}">{esc(t["compare_link"].format(n=pairs[v["n"]][0]["n"]))}</a></td>'
+                        if v["n"] in pairs else "<td></td>") if pairs else ""
+                rows.append(f'<tr><td>{v["n"]}</td><td>{esc(frm)}</td><td>{esc(fmt_date(v.get("to"), lang) or t["now"])}</td>{link}</tr>')
             body.append(f'<div class="table-wrap"><table><caption class="sr">{esc(t["versions_heading"])}</caption><thead><tr><th scope="col">{esc(t["version"])}</th>'
-                        f'<th scope="col">{esc(t["from"])}</th><th scope="col">{esc(t["until"])}</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+                        f'<th scope="col">{esc(t["from"])}</th><th scope="col">{esc(t["until"])}</th>'
+                        + (f'<th scope="col">{esc(t["col_changes"])}</th>' if pairs else "") + f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
             enacted = m.get("enacted_on")
             if d["type"] == "act" and str(versions[0].get("from")) > "2003-01-01" and (not enacted or enacted < str(versions[0]["from"])):
                 body.append(f'<p class="quiet">{esc(t["history_note"])}</p>')
@@ -408,6 +414,57 @@ class Site:
         self.write(self.doc_url(canonical, lang), self.page(lang, d["title"], "".join(body), alt=alt, section=section, crumbs=crumbs))
         if has_text:
             self.text_page(canonical, d, lang, fallback, crumbs + [(d["title"], self.doc_url(canonical, lang))])
+        for new_n in sorted(self.comparable(d)):
+            self.changes_page(canonical, d, lang, fallback, new_n, crumbs + [(d["title"], self.doc_url(canonical, lang))])
+
+    def comparable(self, d: dict) -> dict[int, tuple[dict, dict]]:
+        """{version number: (previous version, this version)} for consecutive versions that both have a Justice Canada file."""
+        if not self.text:
+            return {}
+        vs = d.get("versions") or []
+        ok = lambda v: v.get("file") and not v["file"].startswith("bronze/legislation-gov-uk/") and v["file"].endswith(".xml")
+        return {b["n"]: (a, b) for a, b in zip(vs, vs[1:]) if ok(a) and ok(b) and a["file"] != b["file"]}
+
+    def changes_page(self, canonical: str, d: dict, lang: str, fallback: bool, new_n: int, crumbs) -> None:
+        t = T[lang]
+        pairs = self.comparable(d)
+        old_v, new_v = pairs[new_n]
+        try:
+            changes = cmp.compare((self.data_root / old_v["file"]).read_bytes(), (self.data_root / new_v["file"]).read_bytes())
+        except (OSError, ValueError, SyntaxError) as exc:
+            self.problems.append(f"{canonical} {d['lang']} changes {new_n}: {exc}")
+            return
+        when = lambda v: (f'{t["on_or_before"]} ' if v.get("precision") == "on_or_before" else "") + fmt_date(v.get("from"), lang)
+        kinds = Counter(c["kind"] for c in changes)
+        nums = sorted(pairs)
+        i = nums.index(new_n)
+        nav = []
+        if i > 0:
+            nav.append(f'<a href="{self.doc_url(canonical, lang, CHANGES[lang] + "/" + str(nums[i - 1]))}">{esc(t["prev_change"].format(n=nums[i - 1]))}</a>')
+        if i < len(nums) - 1:
+            nav.append(f'<a href="{self.doc_url(canonical, lang, CHANGES[lang] + "/" + str(nums[i + 1]))}">{esc(t["next_change"].format(n=nums[i + 1]))}</a>')
+        nav.append(f'<a href="{self.doc_url(canonical, lang)}">{esc(t["all_versions"])}</a>')
+        items = []
+        for c in changes:
+            head = esc(cmp.display_key(c["key"], t["section_word"]))
+            title = f' <span class="chg-title">{esc(c["title"])}</span>' if c["title"] else ""
+            diff = cmp.word_diff(c["old"], c["new"], t["sr_removed"], t["sr_added"])
+            items.append(f'<section class="chg chg-{c["kind"]}" id="{cmp.anchor(c["key"])}"><h2>{head}{title}</h2>'
+                         f'<p class="chg-kind">{esc(t["kind"][c["kind"]])}</p><p class="chg-text" lang="{d["lang"]}">{diff}</p></section>')
+        title = t["changes_title"].format(title=d["title"], n=new_n)
+        body = (f'<h1>{esc(title)}</h1>'
+                + (f'<p class="note">{esc(t["fallback"])}</p>' if fallback else "")
+                + f'<p class="lede">{esc(t["changes_intro"].format(old=old_v["n"], new=new_n, old_from=when(old_v), new_from=when(new_v)))}</p>'
+                + f'<nav class="chg-nav" aria-label="{esc(t["versions_heading"])}">{" ".join(nav)}</nav>'
+                + (f'<p class="counts">{esc(t["changes_summary"].format(changed=kinds["changed"], added=kinds["added"], removed=kinds["removed"]))}</p>'
+                   + "".join(items) if changes else f'<p>{esc(t["changes_none"])}</p>')
+                + self.report_line(lang, self.doc_url(canonical, lang, CHANGES[lang] + "/" + str(new_n)), f"{canonical} ({d['lang']})", d["title"]))
+        other = t["other_lang_code"]
+        alt_d = (self.groups.get(canonical) or {}).get(other)
+        alt = (self.doc_url(canonical, other, CHANGES[other] + "/" + str(new_n)) if alt_d and new_n in self.comparable(alt_d)
+               else self.doc_url(canonical, other))
+        self.write(self.doc_url(canonical, lang, CHANGES[lang] + "/" + str(new_n)),
+                   self.page(lang, title, body, alt=alt, section=self.section_of(d["type"]), crumbs=crumbs))
 
     def text_page(self, canonical: str, d: dict, lang: str, fallback: bool, crumbs) -> None:
         t = T[lang]
@@ -660,9 +717,24 @@ class Site:
         other = t["other_lang_code"]
         self.write(self.url(lang, "sources"), self.page(lang, t["sources_title"], body, alt=self.url(other, "sources"), section="sources"))
 
+    def methods(self, lang: str) -> None:
+        t = T[lang]
+        c = self.counts()
+        missing = sum(1 for g in self.groups.values() for x in [next(iter(g.values()))] if x["type"] == "act" and not self.enacted_year(x))
+        in_scope = sum(1 for k, v in self.cats.items() if v and next(iter(self.groups[k].values()))["type"] == "act")
+        prose = METHODS[lang].format(built=fmt_date(self.today.isoformat(), lang), acts=num(c["acts"], lang), regs=num(c["regs"], lang),
+                                     versions=num(c["versions"], lang), missing=num(missing, lang), in_scope=num(in_scope, lang),
+                                     categories=self.url(lang, "categories"), timeline=self.url(lang, "timeline"),
+                                     sources=self.url(lang, "sources"),
+                                     errors=t["methods_errors"].format(report=self.url(lang, "report")) if self.issues_repo else "")
+        body = f'<h1>{esc(t["methods_title"])}</h1><div class="prose">{prose}</div>'
+        other = t["other_lang_code"]
+        self.write(self.url(lang, "methods"), self.page(lang, t["methods_title"], body, alt=self.url(other, "methods"), section="methods"))
+
     def about(self, lang: str) -> None:
         t = T[lang]
-        body = f'<h1>{esc(t["about_title"])}</h1><div class="prose">{ABOUT[lang].replace("{sources}", self.url(lang, "sources"))}</div>'
+        body = (f'<h1>{esc(t["about_title"])}</h1><p class="lede">{esc(t["about_methods"])} <a href="{self.url(lang, "methods")}">{esc(t["methods_title"])}</a></p>'
+                f'<div class="prose">{ABOUT[lang].replace("{sources}", self.url(lang, "sources"))}</div>')
         other = t["other_lang_code"]
         self.write(self.url(lang, "about"), self.page(lang, t["about_title"], body, alt=self.url(other, "about"), section="about"))
 
@@ -731,6 +803,7 @@ class Site:
                                                   "international_convention"))
             self.timeline(lang)
             self.sources_page(lang)
+            self.methods(lang)
             self.about(lang)
             self.report(lang)
             for canonical in self.groups:

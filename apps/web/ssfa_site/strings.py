@@ -7,6 +7,7 @@ SECTIONS = {
     "constitution": {"en": "constitution-and-courts", "fr": "constitution-et-tribunaux"},
     "timeline": {"en": "timeline", "fr": "chronologie"},
     "sources": {"en": "sources", "fr": "sources"},
+    "methods": {"en": "methods", "fr": "methodes"},
     "about": {"en": "about", "fr": "a-propos"},
     "report": {"en": "report-an-error", "fr": "signaler-une-erreur"},
 }
@@ -19,7 +20,7 @@ T = {
         "skip": "Skip to main content",
         "nav_label": "Main",
         "nav": {"categories": "Categories", "acts": "Acts", "regulations": "Regulations", "constitution": "Constitution and courts",
-                "timeline": "Timeline", "sources": "Sources", "about": "About"},
+                "timeline": "Timeline", "sources": "Sources", "methods": "Methods", "about": "About"},
         "home": "Home",
         "preview": "Private preview. Not for publication: this build contains LEGISinfo content, which needs Parliament's permission to republish.",
         "footer_official": "This is not the official version of any law. For legal purposes, use the official publications linked on each page.",
@@ -95,6 +96,18 @@ T = {
         "not_shown": "Not shown on this site: Parliament's LEGISinfo bill records, until Parliament grants permission to republish them.",
         "licence": "Terms", "institution": "Publisher",
         "about_title": "About this site",
+        "methods_title": "Methods and limitations",
+        "about_methods": "How the collection was built, and what it does not cover yet:",
+        "col_changes": "Changes", "compare_link": "Compare with version {n}",
+        "changes_title": "{title}: changes in version {n}",
+        "changes_intro": "What changed in the wording of the sections between version {old} ({old_from}) and version {new} ({new_from}). Removed words are struck through and added words are underlined. Amendment notes, headings and layout are not compared.",
+        "changes_summary": "Sections changed: {changed}. Added: {added}. Removed: {removed}.",
+        "changes_none": "No change to the wording of any section was found. These versions differ only in material that is not compared, such as amendment notes, headings, coming-into-force details or layout.",
+        "kind": {"changed": "Changed", "added": "Added", "removed": "Removed"},
+        "sr_removed": "removed:", "sr_added": "added:", "section_word": "Section",
+        "prev_change": "Previous: version {n}", "next_change": "Next: version {n}",
+        "all_versions": "All versions of this Act",
+        "methods_errors": '<h2>Errors</h2>\n<p>If something is wrong or missing, please <a href="{report}">report an error</a>.</p>\n',
         "notes": "Record notes",
         "cited_source": "Read the decision at",
         "not_found": "Page not found", "not_found_body": "There is no page at this address. Start from the home page.",
@@ -110,7 +123,7 @@ T = {
         "skip": "Passer au contenu principal",
         "nav_label": "Principal",
         "nav": {"categories": "Catégories", "acts": "Lois", "regulations": "Règlements", "constitution": "Constitution et tribunaux",
-                "timeline": "Chronologie", "sources": "Sources", "about": "À propos"},
+                "timeline": "Chronologie", "sources": "Sources", "methods": "Méthodes", "about": "À propos"},
         "home": "Accueil",
         "preview": "Aperçu privé. Ne pas publier : cette version contient des données de LEGISinfo, dont la reproduction exige la permission du Parlement.",
         "footer_official": "Ceci n'est la version officielle d'aucune loi. À des fins juridiques, consultez les publications officielles indiquées sur chaque page.",
@@ -186,6 +199,18 @@ T = {
         "not_shown": "Absent de ce site : les fiches de projets de loi LEGISinfo du Parlement, tant que le Parlement n'en a pas permis la reproduction.",
         "licence": "Conditions", "institution": "Éditeur",
         "about_title": "À propos de ce site",
+        "methods_title": "Méthodes et limites",
+        "about_methods": "Comment la collection a été constituée, et ce qu'elle ne couvre pas encore :",
+        "col_changes": "Modifications", "compare_link": "Comparer avec la version {n}",
+        "changes_title": "{title} : modifications de la version {n}",
+        "changes_intro": "Ce qui a changé dans le libellé des articles entre la version {old} ({old_from}) et la version {new} ({new_from}). Les mots supprimés sont barrés et les mots ajoutés sont soulignés. Les notes de modification, les intertitres et la mise en page ne sont pas comparés.",
+        "changes_summary": "Articles modifiés : {changed}. Ajoutés : {added}. Supprimés : {removed}.",
+        "changes_none": "Aucune modification du libellé des articles n'a été trouvée. Ces versions ne diffèrent que par des éléments non comparés, comme les notes de modification, les intertitres, les dispositions d'entrée en vigueur ou la mise en page.",
+        "kind": {"changed": "Modifié", "added": "Ajouté", "removed": "Supprimé"},
+        "sr_removed": "supprimé :", "sr_added": "ajouté :", "section_word": "Article",
+        "prev_change": "Précédente : version {n}", "next_change": "Suivante : version {n}",
+        "all_versions": "Toutes les versions de cette loi",
+        "methods_errors": '<h2>Erreurs</h2>\n<p>Si quelque chose est inexact ou manquant, <a href="{report}">signalez une erreur</a>.</p>\n',
         "notes": "Notes sur le document",
         "cited_source": "Lire la décision sur",
         "not_found": "Page introuvable", "not_found_body": "Aucune page ne se trouve à cette adresse. Repartez de la page d'accueil.",
@@ -271,4 +296,72 @@ REPORT = {
 <h2>Titulaires de droits et accessibilité</h2>
 <p>Utilisez le même formulaire pour demander le retrait d'un contenu ou nous signaler un obstacle sur le site.</p>
 """,
+}
+
+# Methods and limitations. Fields: built, acts, regs, versions, missing, in_scope, categories, timeline, sources, errors.
+METHODS = {
+    "en": """
+<p>This page explains what the collection contains, how its dates and categories were decided, and where it falls short. It describes the collection as built on {built}.</p>
+<h2>What is in the collection</h2>
+<p>Every federal Act and regulation that Justice Canada publishes in consolidated form on the Justice Laws Website, in English and French: {acts} Acts and {regs} regulations. All of them are included, not only those about equality or human rights; the <a href="{categories}">categories</a> show which ones concern those subjects.</p>
+<p>The Constitution Acts, 1867 and 1982, and section 15 of the Charter as enacted come from legislation.gov.uk, and a few court decisions are entered by hand with their citations. Each record names its <a href="{sources}">source</a>.</p>
+<h2>What is not in it yet</h2>
+<ul>
+<li>Repealed and expired Acts. Justice Canada's consolidation covers laws in force, so laws that no longer exist are missing. The collection cannot yet show how a right was restricted or taken away, and it is not yet a complete history from 1867.</li>
+<li>Bills. Bills put before Parliament, including those that never passed, are recorded privately, but LEGISinfo's terms do not allow them to be republished here without permission.</li>
+<li>Provincial, territorial and municipal law.</li>
+<li>Most court decisions, and government reports, audits and inquiries.</li>
+<li>A small number of regulation files whose number does not match Justice Canada's list of regulations. They are left out rather than guessed at.</li>
+</ul>
+<h2>How laws are dated</h2>
+<p><strong>Enacted.</strong> The year an Act was passed comes from its own file: the date of assent where the file gives it, otherwise the year in its citation, such as "2019, c. 10". Nothing is estimated.</p>
+<p><strong>Acts with no year.</strong> {missing} Acts give no year in their files, for example the Access to Information Act, which is cited only by its chapter in the Revised Statutes of Canada, 1985. They are listed with an empty year and left out of the <a href="{timeline}">timeline</a> counts, which say so. They are not given the year 1985, because that revision brought together laws first passed earlier.</p>
+<p><strong>Versions.</strong> Each version is a distinct text of the law. A version starts on the date of the most recent amendment it contains, as given in Justice Canada's files; where only a latest possible date is known, the page says "on or before". Earlier versions come from Justice Canada's point-in-time collection, which begins in 2003, so changes before then are not shown. The collection holds {versions} dated versions.</p>
+<p><strong>Comparing versions.</strong> Where an Act has more than one version, each version can be compared with the one before it, from the Act's page. The comparison goes section by section and covers the wording only: amendment notes, headings and layout are not compared.</p>
+<h2>How to read the counts</h2>
+<p>The timeline counts Acts in force today by the decade in which they were passed. It does not measure progress: an Act may protect rights, restrict them, or only set up an office, and Acts that were later repealed are not counted at all. That is partly why earlier decades look emptier.</p>
+<h2>How categories were assigned</h2>
+<p>The 14 categories come from the project's taxonomy. Categories were suggested for each Act, with the help of AI, from the Act's title and stated purpose; {in_scope} of the {acts} Acts were found to be in scope. The project lead approved the suggestions on 22 December 2026. An Act can belong to more than one category.</p>
+<p>Regulations take the categories of the Act they are made under, and their pages say so. The exception is eight broad Acts whose regulations mostly concern other subjects: the Broadcasting Act, the Canada Transportation Act, the Criminal Code, the Canada Elections Act, the Department of Employment and Social Development Act, the Canada Labour Code, the Public Service Employment Act and the Royal Canadian Mounted Police Act. Even so, a regulation may sit in a category that fits its Act better than it fits the regulation itself.</p>
+<h2>What AI did</h2>
+<ul>
+<li>It suggested the categories, which a person then approved.</li>
+<li>It helped write the software that collects, checks and publishes the laws, and the wording of this site.</li>
+</ul>
+<p>The text of the laws, their dates and their versions come from the sources, not from AI. The project's rules allow AI-written research on this site provided every statement links to its source in the collection; none has been published yet.</p>
+<h2>The text of the laws</h2>
+<p>The text shown is converted from Justice Canada's XML files and is not the official version. Editorial material, such as lists of recent amendments, is left out. For legal purposes, use the official text linked from each page.</p>
+{errors}""",
+    "fr": """
+<p>Cette page explique ce que contient la collection, comment ses dates et ses catégories ont été établies, et quelles sont ses lacunes. Elle décrit la collection telle qu'elle a été produite le {built}.</p>
+<h2>Ce que contient la collection</h2>
+<p>Toutes les lois et tous les règlements fédéraux que Justice Canada publie sous forme codifiée sur le site Web de la législation, en français et en anglais : {acts} lois et {regs} règlements. Ils y sont tous, pas seulement ceux qui portent sur l'égalité ou les droits de la personne; les <a href="{categories}">catégories</a> indiquent lesquels concernent ces sujets.</p>
+<p>Les Lois constitutionnelles de 1867 et de 1982 et l'article 15 de la Charte dans sa version adoptée proviennent de legislation.gov.uk, et quelques décisions judiciaires sont saisies à la main avec leur référence. Chaque document indique sa <a href="{sources}">source</a>.</p>
+<h2>Ce qui n'y figure pas encore</h2>
+<ul>
+<li>Les lois abrogées ou expirées. La codification de Justice Canada porte sur les lois en vigueur : les lois qui n'existent plus sont donc absentes. La collection ne peut pas encore montrer comment un droit a été restreint ou retiré, et elle n'est pas encore une histoire complète depuis 1867.</li>
+<li>Les projets de loi. Les projets de loi déposés au Parlement, y compris ceux qui n'ont jamais été adoptés, sont conservés en privé, mais les conditions de LEGISinfo ne permettent pas de les reproduire ici sans autorisation.</li>
+<li>Le droit provincial, territorial et municipal.</li>
+<li>La plupart des décisions judiciaires, ainsi que les rapports, vérifications et enquêtes du gouvernement.</li>
+<li>Un petit nombre de fichiers de règlements dont le numéro ne correspond pas à la liste des règlements de Justice Canada. Ils sont écartés plutôt que devinés.</li>
+</ul>
+<h2>Comment les lois sont datées</h2>
+<p><strong>Édictée.</strong> L'année d'adoption d'une loi provient de son propre fichier : la date de sanction lorsque le fichier l'indique, sinon l'année de sa référence, par exemple « 2019, ch. 10 ». Rien n'est estimé.</p>
+<p><strong>Lois sans année.</strong> {missing} lois n'indiquent aucune année dans leurs fichiers, par exemple la Loi sur l'accès à l'information, citée seulement par son chapitre dans les Lois révisées du Canada (1985). Elles figurent avec une année vide et sont exclues des chiffres de la <a href="{timeline}">chronologie</a>, qui le précise. L'année 1985 ne leur est pas attribuée, car cette révision a regroupé des lois adoptées plus tôt.</p>
+<p><strong>Versions.</strong> Chaque version est un texte distinct de la loi. Une version commence à la date de la modification la plus récente qu'elle contient, selon les fichiers de Justice Canada; lorsque seule une date limite est connue, la page indique « au plus tard le ». Les versions antérieures proviennent de la collection de versions antérieures de Justice Canada, qui commence en 2003 : les modifications plus anciennes ne sont donc pas montrées. La collection compte {versions} versions datées.</p>
+<p><strong>Comparer les versions.</strong> Lorsqu'une loi compte plusieurs versions, chacune peut être comparée à la précédente depuis la page de la loi. La comparaison se fait article par article et porte seulement sur le libellé : les notes de modification, les intertitres et la mise en page ne sont pas comparés.</p>
+<h2>Comment lire les chiffres</h2>
+<p>La chronologie compte les lois en vigueur aujourd'hui selon la décennie de leur adoption. Elle ne mesure pas le progrès : une loi peut protéger des droits, les restreindre ou seulement créer un organisme, et les lois abrogées par la suite ne sont pas comptées du tout. C'est en partie pourquoi les décennies anciennes paraissent moins remplies.</p>
+<h2>Comment les catégories ont été attribuées</h2>
+<p>Les 14 catégories proviennent de la taxonomie du projet. Des catégories ont été proposées pour chaque loi, avec l'aide de l'IA, à partir de son titre et de son objet; {in_scope} des {acts} lois ont été jugées pertinentes. La personne responsable du projet a approuvé les propositions le 22 décembre 2026. Une loi peut appartenir à plusieurs catégories.</p>
+<p>Les règlements prennent les catégories de la loi en vertu de laquelle ils sont pris, et leurs pages l'indiquent. Font exception huit lois de portée générale dont les règlements portent surtout sur d'autres sujets : la Loi sur la radiodiffusion, la Loi sur les transports au Canada, le Code criminel, la Loi électorale du Canada, la Loi sur le ministère de l'Emploi et du Développement social, le Code canadien du travail, la Loi sur l'emploi dans la fonction publique et la Loi sur la Gendarmerie royale du Canada. Même ainsi, un règlement peut se trouver dans une catégorie qui convient mieux à sa loi qu'à lui-même.</p>
+<h2>Ce que l'IA a fait</h2>
+<ul>
+<li>Elle a proposé les catégories, qu'une personne a ensuite approuvées.</li>
+<li>Elle a aidé à écrire le logiciel qui recueille, vérifie et publie les lois, ainsi que les textes de ce site.</li>
+</ul>
+<p>Le texte des lois, leurs dates et leurs versions proviennent des sources, pas de l'IA. Les règles du projet permettent de publier sur ce site des recherches rédigées par l'IA, à condition que chaque affirmation renvoie à sa source dans la collection; aucune n'a encore été publiée.</p>
+<h2>Le texte des lois</h2>
+<p>Le texte affiché est converti à partir des fichiers XML de Justice Canada et n'est pas la version officielle. Les éléments éditoriaux, comme les listes de modifications récentes, sont omis. À des fins juridiques, consultez le texte officiel indiqué sur chaque page.</p>
+{errors}""",
 }

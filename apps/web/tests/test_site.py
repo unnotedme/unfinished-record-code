@@ -5,6 +5,7 @@ from pathlib import Path
 
 from ssfa_site.build import Site
 from ssfa_site.check import check
+from ssfa_site.compare import compare, sections, word_diff
 from ssfa_site.text import ClmlRenderer, JusticeRenderer
 
 ACT_XML = """<Statute xmlns:lims="http://justice.gc.ca/lims" xml:lang="{lang}">
@@ -137,6 +138,51 @@ class SiteTests(unittest.TestCase):
         sheet([{"chapter": "A-0.6", "title": "x", "suggested": "", "why": "", "decision": "", "your_categories": "DEI-99"}])
         with self.assertRaises(SheetError):
             approved(path, known)
+
+    def test_methods_page_in_both_languages_and_linked_from_about(self):
+        out = self.build()
+        en, fr = self.read(out, "en/methods"), self.read(out, "fr/methodes")
+        self.assertIn("Methods and limitations", en)
+        self.assertIn("Repealed and expired Acts", en)
+        self.assertIn("Méthodes et limites", fr)
+        self.assertIn('href="/en/methods/"', self.read(out, "en/about"))
+        self.assertIn('href="/fr/methodes/"', self.read(out, "fr"))      # in the navigation
+
+    def test_versions_are_compared(self):
+        v2 = ACT_XML.replace("means anything.", "means anything that hinders.").replace(
+            "<Section><Label>3</Label>", "<Section><Label>2.1</Label><Text>New rule.</Text></Section><Section><Label>3</Label>")
+        for lang in ("en", "fr"):
+            (self.root / f"bronze/justice-laws-xml/aa/{lang}2.xml").write_text(v2.format(lang=lang), encoding="utf-8")
+        for d in self.data["documents"][:2]:
+            d["versions"][1]["file"] = d["versions"][1]["file"].replace(".xml", "2.xml")
+        out = self.build()
+        self.assertEqual(check(out), [])
+        record = self.read(out, "en/acts/T-1")
+        self.assertIn('href="/en/acts/T-1/changes/2/">Compare with version 1</a>', record)
+        page = self.read(out, "en/acts/T-1/changes/2")
+        self.assertIn("Sections changed: 1. Added: 1. Removed: 0.", page)
+        self.assertIn('<ins><span class="sr">added: </span>anything that hinders.</ins>', page)
+        self.assertIn("Section 2.1", page)
+        self.assertIn('hreflang="fr" href="/fr/lois/T-1/modifications/2/"', page)
+        self.assertTrue((out / "fr/lois/T-1/modifications/2/index.html").exists())
+
+    def test_same_file_versions_have_no_comparison(self):
+        out = self.build()
+        self.assertFalse((out / "en/acts/T-1/changes").exists())
+        self.assertNotIn("Compare with", self.read(out, "en/acts/T-1"))
+
+    def test_compare_sections(self):
+        old = ACT_XML.format(lang="en").encode()
+        keys = [k for k, _, _ in sections(old)]
+        self.assertEqual(keys, ["1", "2", "3"])
+        self.assertNotIn("2023, c. 8", sections(old)[1][2])           # amendment notes are not compared
+        new = old.replace(b"<Section><Label>3</Label>", b"<Section><Label>9</Label>")
+        self.assertEqual([(c["kind"], c["key"]) for c in compare(old, new)], [("removed", "3"), ("added", "9")])
+        self.assertEqual(compare(old, old), [])
+        self.assertEqual(word_diff("a b c", "a x c", "-", "+"),
+                         'a <del><span class="sr">- </span>b</del> <ins><span class="sr">+ </span>x</ins> c')
+        long = " ".join(f"w{i}" for i in range(200))
+        self.assertIn("…", word_diff(long + " end", long + " fin", "-", "+"))
 
     def test_english_only_record_falls_back_with_a_note(self):
         out = self.build()
