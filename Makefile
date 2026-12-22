@@ -3,7 +3,7 @@ COMPOSE ?= docker compose
 -include .env
 export
 
-.PHONY: up down test db-migrate db-check psql ingest ingest-history ingest-pit db-load upload ingest-legisinfo review ingest-curated dashboard-export review-web ingest-regulations site site-public deploy autocheck
+.PHONY: up down test db-migrate db-check psql ingest ingest-history ingest-pit db-load upload ingest-legisinfo ingest-curated dashboard-export ingest-regulations site site-public deploy
 
 DATA ?= .data
 
@@ -56,9 +56,6 @@ db-load:
 upload:
 	PYTHONPATH=data-engineering $(PY) -m ssfa_ingest.cli upload --data $(DATA)
 
-# Human review (ADR-014). Example: make review ARGS="show 19"
-review:
-	PYTHONPATH=data-engineering python3 -m ssfa_ingest.cli review $(ARGS)
 
 # Records listed one by one in research/curated/records.json (files in $(DATA)/inbox are picked up).
 ingest-curated:
@@ -68,9 +65,6 @@ ingest-curated:
 dashboard-export:
 	PYTHONPATH=data-engineering python3 -m ssfa_ingest.cli dashboard-export
 
-# The review screen in a browser: http://127.0.0.1:8765/ (add AS="Your Name" to record under one name only).
-review-web:
-	PYTHONPATH=data-engineering $(PY) -m ssfa_ingest.cli review web $(if $(AS),--as "$(AS)")
 
 # Every consolidated federal regulation, EN and FR (about 7,800 files, an hour at the polite rate).
 ingest-regulations:
@@ -92,7 +86,3 @@ site-public:
 # Checks the build, then publishes it (public): make deploy PUSH=1. Without PUSH it is a dry run.
 deploy:
 	PYTHONPATH=apps/web $(PY) -m ssfa_site.deploy --repo $(SITE_REPO) $(if $(PUSH),--push)
-
-# Automated check of every law against its stored originals: a worklist for reviewers, not a review.
-autocheck:
-	PYTHONPATH=data-engineering $(PY) -m ssfa_ingest.cli autocheck --data $(DATA)

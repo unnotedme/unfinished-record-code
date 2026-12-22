@@ -59,11 +59,6 @@ JOIN legal.instruments ai ON ai.id = l.instrument_id JOIN core.documents ad ON a
 GROUP BY ad.canonical_identifier, ad.language;
 """
 
-QUEUE_SQL = """
-SELECT jsonb_build_object('priority', i.priority, 'subject', i.subject, 'status', i.status,
-  'canonical', (SELECT min(d.canonical_identifier) FROM core.documents d WHERE d.language_group_id = i.language_group_id))
-FROM research.review_items i ORDER BY i.priority, i.id;
-"""
 
 SOURCES_SQL = """
 SELECT jsonb_build_object('id', id, 'name', name, 'institution', institution, 'url', base_url, 'licence', licence)
@@ -89,6 +84,5 @@ def load(psql: str, include_legisinfo: bool = False) -> dict:
     bills = {}
     if include_legisinfo:
         bills = {(r["canonical"], r["lang"]): r["bills"] for r in rows(BILLS_SQL, psql)}
-    queue = rows(QUEUE_SQL, psql)
     sources = rows(SOURCES_SQL, psql)
-    return {"documents": docs, "bills": bills, "queue": queue, "sources": sources}
+    return {"documents": docs, "bills": bills, "sources": sources}

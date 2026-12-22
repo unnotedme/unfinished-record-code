@@ -94,10 +94,49 @@ class SiteTests(unittest.TestCase):
         self.assertIn("C-81", self.read(out, "en/acts/T-1"))
         self.assertTrue(check(out))                     # the checker refuses it as a public build
 
-    def test_status_is_shown_without_reviewer_names(self):
+    def test_no_checking_labels_or_page(self):
         out = self.build()
-        self.assertIn("Checked by a person on December 22, 2026", self.read(out, "en/acts/T-1"))
-        self.assertIn("Pas encore vérifié", self.read(out, "fr/lois/T-1"))
+        for page in ("en/acts/T-1", "fr/lois/T-1", "en", "en/acts"):
+            html = self.read(out, page).lower()
+            self.assertNotIn("checked", html)
+            self.assertNotIn("vérifié", html)
+        self.assertFalse((out / "en" / "checking").exists())
+
+    def test_approved_categories_are_shown_and_inherited(self):
+        tax = {"DEI-03": {"en": "Disability rights and accessibility", "fr": "Droits des personnes handicapées et accessibilité"}}
+        out = self.build(categories={"CA/act/T-1": ["DEI-03"]}, taxonomy=tax)
+        self.assertEqual(check(out), [])
+        page = self.read(out, "en/acts/T-1")
+        self.assertIn('href="/en/categories/dei-03/"', page)
+        cat = self.read(out, "fr/categories/dei-03")
+        self.assertIn("Droits des personnes handicapées", cat)
+        self.assertIn("approuvées par la personne responsable", cat)
+        self.assertIn("Disability rights", self.read(out, "en/categories"))
+
+    def test_sheet_decisions(self):
+        import csv as _csv
+        from ssfa_site.categories import SheetError, approved
+        known = {"DEI-01", "DEI-03", "DEI-14"}
+        path = Path(self.tmp.name) / "acts.csv"
+        def sheet(rows):
+            with open(path, "w", newline="", encoding="utf-8-sig") as fh:
+                w = _csv.DictWriter(fh, ["chapter", "title", "suggested", "why", "decision", "your_categories", "regulations_follow"], restval="")
+                w.writeheader(); w.writerows(rows)
+        sheet([{"chapter": "A-0.6", "title": "x", "suggested": "DEI-03 Disability rights", "why": "", "decision": "Yes", "your_categories": ""},
+               {"chapter": "B-1", "title": "x", "suggested": "Not in scope", "why": "", "decision": "no", "your_categories": ""},
+               {"chapter": "H-6", "title": "x", "suggested": "DEI-14 Intersectional", "why": "", "decision": "", "your_categories": "14; 3"},
+               {"chapter": "Z-1", "title": "x", "suggested": "DEI-01 Indigenous", "why": "", "decision": "", "your_categories": ""}])
+        self.assertEqual(approved(path, known), {"CA/act/A-0.6": ["DEI-03"], "CA/act/B-1": [], "CA/act/H-6": ["DEI-14", "DEI-03"]})
+        from ssfa_site.categories import read_sheet
+        sheet([{"chapter": "C-46", "title": "x", "suggested": "DEI-14 Intersectional, overlapping", "why": "", "decision": "yes",
+                "your_categories": "", "regulations_follow": "no"}])
+        self.assertEqual(read_sheet(path, known), ({"CA/act/C-46": ["DEI-14"]}, {"CA/act/C-46"}))
+        sheet([{"chapter": "A-0.6", "title": "x", "suggested": "", "why": "", "decision": "maybe", "your_categories": ""}])
+        with self.assertRaises(SheetError):
+            approved(path, known)
+        sheet([{"chapter": "A-0.6", "title": "x", "suggested": "", "why": "", "decision": "", "your_categories": "DEI-99"}])
+        with self.assertRaises(SheetError):
+            approved(path, known)
 
     def test_english_only_record_falls_back_with_a_note(self):
         out = self.build()

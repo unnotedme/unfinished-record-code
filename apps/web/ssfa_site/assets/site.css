@@ -71,11 +71,6 @@ ul.cites { columns: 12rem; padding-left: 1.1rem; font-family: var(--sans); font-
 .starts a:hover { text-decoration: underline; }
 
 /* record pages */
-.status { max-width: var(--measure); margin: 1.25rem 0; padding: .8rem 1rem; background: var(--surface); border: 1px solid var(--rule); border-left-width: 6px; }
-.status h2 { font: 600 1rem/1.3 var(--sans); margin: 0 0 .25rem; }
-.status p { margin: 0; font: .98rem/1.5 var(--sans); }
-.status.checked { border-left-color: var(--green); }
-.status.unchecked { border-left-color: var(--muted); border-left-style: dashed; }
 .facts { display: grid; grid-template-columns: minmax(9rem, max-content) 1fr; gap: .35rem 1.5rem; font-family: var(--sans); font-size: .98rem; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; overflow-wrap: anywhere; }
@@ -146,3 +141,5 @@ table.narrow td { text-align: right; }
   .masthead, .foot, .skip, .filter, .crumbs { display: none; }
   body { background: #fff; color: #000; }
 }
+.categories { padding-left: 1.2rem; }
+.categories li { margin: .35rem 0; }

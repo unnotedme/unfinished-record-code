@@ -3,7 +3,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import data
+from . import categories as cats, data
 from .build import Site
 
 
@@ -21,8 +21,10 @@ def main(argv=None) -> int:
     p.add_argument("--psql", default=None)
     args = p.parse_args(argv)
     d = data.load(args.psql or data.default_psql(), include_legisinfo=args.with_legisinfo)
+    sheet = cats.read_sheet()
     site = Site(d, data_root=Path(args.data), out=Path(args.out), base=args.base, with_legisinfo=args.with_legisinfo,
-                indexable=args.indexable, text=not args.no_text, site_url=args.site_url, issues_repo=args.issues_repo)
+                indexable=args.indexable, text=not args.no_text, site_url=args.site_url, issues_repo=args.issues_repo,
+                categories=sheet[0], no_inherit=sheet[1], taxonomy=cats.taxonomy())
     manifest = site.build()
     print(json.dumps({k: v if k != "problems" else v[:10] for k, v in manifest.items()}, indent=2, ensure_ascii=False))
     return 1 if manifest["problems"] else 0

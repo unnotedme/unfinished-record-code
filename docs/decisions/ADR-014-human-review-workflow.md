@@ -1,6 +1,6 @@
 # ADR-014: Human review workflow
 
-- Status: Accepted
+- Status: Superseded by ADR-018
 - Date: 2026-12-22
 
 ## Context

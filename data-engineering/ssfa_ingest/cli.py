@@ -97,41 +97,6 @@ def main(argv: list[str] | None = None) -> int:
     dx.add_argument("--dataset", action="append", help="only this dataset (default: all)")
     dx.add_argument("--documents", metavar="URLS_JSON",
                     help="after uploading: write datasets/<name> documents from {name: url} into the export folder")
-    ac = sub.add_parser("autocheck", help="check every law against its stored originals (a worklist, not a review)")
-    ac.add_argument("--data", default=os.environ.get("SSFA_DATA_ROOT", ".data"))
-    ac.add_argument("--out", help="folder for the results (default: DATA/checks)")
-    rv = sub.add_parser("review", help="human review: queue, show, record (ADR-014)")
-    rv.add_argument("--psql", default=None, help="psql command (default: the Compose database)")
-    rvs = rv.add_subparsers(dest="action", required=True)
-    a = rvs.add_parser("add-reviewer", help="register a person who may review")
-    a.add_argument("name"); a.add_argument("--added-by", required=True)
-    a.add_argument("--care", action="store_true", help="recognised for CARE review of Indigenous records")
-    a.add_argument("--notes")
-    rvs.add_parser("seed", help="queue the research backlog's subjects")
-    q = rvs.add_parser("queue", help="what is waiting"); q.add_argument("--all", action="store_true")
-    sh = rvs.add_parser("show", help="the review packet for one item"); sh.add_argument("item", type=int)
-    sh.add_argument("--json", action="store_true")
-    for action, text in (("defer", "take an item out of the open queue, with a reason"),
-                         ("reopen", "put a deferred item back in the queue, with a reason")):
-        ap = rvs.add_parser(action, help=text)
-        ap.add_argument("item", type=int)
-        ap.add_argument("--reviewer", required=True)
-        ap.add_argument("--reason", required=True)
-    rw = rvs.add_parser("web", help="open the review screen in a browser (this computer only)")
-    rw.add_argument("--port", type=int, default=8765)
-    rw.add_argument("--as", dest="as_reviewer", help="record every review under this registered name")
-    rc = rvs.add_parser("record", help="record one review of one item")
-    rc.add_argument("item", type=int)
-    rc.add_argument("--reviewer", required=True)
-    rc.add_argument("--decision", required=True, choices=["verified", "rejected", "needs_correction"])
-    rc.add_argument("--languages", required=True, help="the languages you checked: en, fr or en,fr")
-    rc.add_argument("--tests", required=True, help="five y/n answers to the inclusion tests, in order")
-    rc.add_argument("--source", action="append", default=[], help="a source you checked the record against")
-    rc.add_argument("--categories", default="", help="taxonomy codes, comma-separated")
-    rc.add_argument("--notes")
-    rc.add_argument("--function", dest="doc_function", help="document function, for an impact interpretation")
-    rc.add_argument("--effects", default="", help="historical effects, comma-separated")
-    rc.add_argument("--rationale")
     args = p.parse_args(argv)
 
     if args.command == "curated":
@@ -151,13 +116,6 @@ def main(argv: list[str] | None = None) -> int:
             view = type("View", (), {"source_id": source_id})()
             status |= _write_run(view, part, out, {"waiting_for_files": connector.waiting})
         return status
-    if args.command == "autocheck":
-        from .autocheck import run
-        from .dashboard import default_psql
-        psql = [a for a in default_psql() if a not in ("-q",)]
-        summary = run(psql, Path(args.data), Path(args.out or Path(args.data) / "checks"))
-        print(json.dumps(summary, indent=2))
-        return 0
     if args.command == "dashboard-export":
         from .dashboard import dataset_documents, export
         if args.documents:
@@ -170,8 +128,6 @@ def main(argv: list[str] | None = None) -> int:
         for name, d in manifest["datasets"].items():
             print(f"{name:14} {d['rows']:>7} rows  {d['bytes'] // 1024:>6} KB")
         return 0
-    if args.command == "review":
-        return _review(args)
     if args.command == "load":
         return _load(args)
     if args.command == "upload":
@@ -310,48 +266,6 @@ def _load(args) -> int:
         sys.stderr.write(result.stderr)
         print("Load failed; the transaction was rolled back.", file=sys.stderr)
     return result.returncode
-
-def _review(args) -> int:
-    from . import review as rv
-    psql = args.psql or rv.default_psql()
-    root = Path(__file__).resolve().parents[2]
-    try:
-        if args.action == "add-reviewer":
-            sql = (f"INSERT INTO research.reviewers (name, added_by, care_reviewer, notes) VALUES "
-                   f"({rv.lit(args.name.strip())}, {rv.lit(args.added_by.strip())}, {str(args.care).lower()}, {rv.lit(args.notes)}) "
-                   f"ON CONFLICT (name) DO UPDATE SET active = TRUE, care_reviewer = EXCLUDED.care_reviewer "
-                   f"RETURNING name || ' can review' || CASE WHEN care_reviewer THEN ' (CARE)' ELSE '' END;")
-            print(rv.run_sql(sql, psql))
-        elif args.action == "seed":
-            print(rv.run_sql(rv.seed_sql(root / "research/backlog/seed_backlog.csv",
-                                         root / "research/backlog/backlog_documents.csv"), psql))
-        elif args.action == "queue":
-            print(rv.format_queue(json.loads(rv.run_sql(rv.queue_sql(args.all), psql) or "[]")))
-        elif args.action == "show":
-            packet = json.loads(rv.run_sql(rv.show_sql(args.item), psql))
-            print(json.dumps(packet, indent=2, ensure_ascii=False) if args.json else rv.format_packet(packet))
-        elif args.action == "web":
-            from .review_web import serve
-            serve(args.port, psql, args.as_reviewer.strip() if args.as_reviewer else None)
-        elif args.action in ("defer", "reopen"):
-            print(rv.run_sql(rv.item_action_sql(args.action, args.item, args.reviewer.strip(), args.reason), psql))
-        elif args.action == "record":
-            interp = None
-            if args.doc_function or args.effects or args.rationale:
-                interp = {"document_function": args.doc_function,
-                          "historical_effects": [e.strip() for e in args.effects.split(",") if e.strip()],
-                          "rationale": args.rationale}
-            sql = rv.record_sql(args.item, args.reviewer.strip(), args.decision,
-                                [l.strip() for l in args.languages.split(",") if l.strip()],
-                                rv.parse_tests(args.tests),
-                                [c.strip() for c in args.categories.split(",") if c.strip()],
-                                [s.strip() for s in args.source if s.strip()], args.notes, interp)
-            print(rv.run_sql(sql, psql))
-    except rv.ReviewError as exc:
-        print(f"refused: {exc}", file=sys.stderr)
-        return 2
-    return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

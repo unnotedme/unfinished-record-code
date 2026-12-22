@@ -36,11 +36,10 @@ It documents progress and regression alike: protections that were won, bills tha
 | Curated records (subjects with no bulk source): Constitution Acts 1867 and 1982 and Charter s. 15 as enacted, Persons Case citation; 6 entries waiting for hand-downloaded files | [curated.py](data-engineering/ssfa_ingest/connectors/curated.py), [records.json](research/curated/records.json), [ADR-015](docs/decisions/ADR-015-curated-records.md) | Tested and loaded |
 | Dashboard export (every dataset from one command) | [dashboard.py](data-engineering/ssfa_ingest/dashboard.py) | `make dashboard-export`; the files are then uploaded to the dashboard artifact |
 | Federal regulations (EN and FR) linked to their enabling Acts | [justice_regulations.py](data-engineering/ssfa_ingest/connectors/federal/justice_regulations.py), [ADR-016](docs/decisions/ADR-016-regulations.md) | Tested; Accessible Canada Act and Canada Disability Benefit Act regulations loaded, full set being fetched |
-| Review screen in a browser (`make review-web`) and defer/reopen for queue items | [review_web.py](data-engineering/ssfa_ingest/review_web.py), [0007_defer.sql](database/migrations/0007_defer.sql) | Tested; same database rules as the terminal command |
 | Website: bilingual static site built from the database, checked on every build (`make site`) | [apps/web](apps/web/README.md), [ADR-017](docs/decisions/ADR-017-static-website.md) | **Live at https://unnotedme.github.io/ssfa/** (published 2026-12-22; [how to update](docs/plans/github-pages.md)) |
-| Human review workflow (queue, review packet, rules in the database) | [review.py](data-engineering/ssfa_ingest/review.py), [0006](database/migrations/0006_review.sql), [ADR-014](docs/decisions/ADR-014-human-review-workflow.md) | Tested; first queue seeded; no reviewers registered and no reviews recorded yet |
 | Loader: silver records → Postgres, with version history | [load.py](data-engineering/ssfa_ingest/load.py), [0002](database/migrations/0002_silver_loader.sql), [0003](database/migrations/0003_version_history.sql), [0004](database/migrations/0004_point_in_time.sql) | Tested on throwaway Postgres 17: 212 versions back to 2003, no clashes, reload is a no-op, upgrade path and fresh load give identical timelines |
-| Architecture decision records | [docs/decisions/](docs/decisions/) | ADR-001 to ADR-017 |
+| Categories: AI-assisted suggestions for all 898 Acts, published once approved | [research/categories/acts.csv](research/categories/acts.csv), [ADR-018](docs/decisions/ADR-018-categories.md) | 195 Acts suggested; waiting for approval |
+| Architecture decision records | [docs/decisions/](docs/decisions/) | ADR-001 to ADR-018 |
 | AI governance | [AI_GOVERNANCE.md](AI_GOVERNANCE.md) | Draft |
 
 ## Quick start
@@ -71,25 +70,7 @@ When extraction improves, `python3 -m ssfa_ingest.cli justice-laws --reextract` 
 
 **Bills.** `make ingest-legisinfo` records every federal bill from 1994 onward, in English and French, with reading and Royal Assent dates. Bills that became law are linked to the Acts they enacted or amended, using only the citations in the Acts' own text ([ADR-013](docs/decisions/ADR-013-legisinfo-bills.md)). A bill's status is the last stage it reached: one from an ended session shown "at second reading" went no further. LEGISinfo content is under parliamentary copyright, so the originals are kept privately and the bucket must stay private.
 
-**Review.** Records become `human_verified` only through a person's review ([ADR-014](docs/decisions/ADR-014-human-review-workflow.md)). Someone registers each reviewer by name, then:
-
-```bash
-make review ARGS="add-reviewer 'Jane Doe' --added-by 'Project lead'"
-make review ARGS="queue"
-make review ARGS="show 19"
-make review ARGS="record 19 --reviewer 'Jane Doe' --decision verified --languages en,fr --tests yyyyy --categories DEI-03 --source https://laws-lois.justice.gc.ca/eng/acts/A-0.6/ --notes 'Checked title, enactment and commencement against the consolidated text.'"
-```
-
-`--tests` takes the five inclusion tests in order, `y` or `n` (methodology §2). The database refuses a verification without all five passed, a domain and a source; a rejection or correction request without notes; and anyone not registered. Add `--function`, `--effects` and `--rationale` to record an impact interpretation; others' interpretations are kept beside it, never replaced. `make review ARGS="seed"` reopens backlog subjects whose record has since been loaded.
-
-To set an item aside with a reason, and bring it back later (both are logged):
-
-```bash
-make review ARGS="defer 2 --reviewer 'Jane Doe' --reason 'Waiting for review with First Nations partners (CARE)'"
-make review ARGS="reopen 2 --reviewer 'Jane Doe' --reason 'Partners ready'"
-```
-
-**Review screen.** `make review-web` opens the same queue in a browser at http://127.0.0.1:8765/, with the record, defer and reopen forms. It calls the same database functions, so the rules are the same, and it never fills in an answer. It answers only on this computer and refuses form posts from other sites. Anyone who can open it can choose any registered name, so start it with `make review-web AS="Jane Doe"` to record under one name only. It is not for putting on a network.
+**Categories.** Laws are grouped into the 14 categories of the taxonomy. Categories were suggested with AI help and are published only once the project lead approves them in [research/categories/acts.csv](research/categories/acts.csv) (how: [research/categories/README.md](research/categories/README.md), decision: [ADR-018](docs/decisions/ADR-018-categories.md)). Regulations take their Act's categories. The earlier per-record review workflow was removed (ADR-018); its tables stay in the database.
 
 **Regulations.** `make ingest-regulations` fetches every consolidated federal regulation, and `python3 -m ssfa_ingest.cli regulations --acts A-0.6` fetches only those made under the Acts given. After `make db-load`, each one is linked to the Act it is made under ([ADR-016](docs/decisions/ADR-016-regulations.md)).
 

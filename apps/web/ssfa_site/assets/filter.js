@@ -2,10 +2,11 @@
 (function () {
   var box = document.querySelector(".filter");
   var input = document.getElementById("filter");
-  var table = document.querySelector("table[data-filterable]");
-  if (!box || !input || !table) return;
+  var tables = document.querySelectorAll("table[data-filterable]");
+  if (!box || !input || !tables.length) return;
   box.hidden = false;
-  var rows = Array.prototype.slice.call(table.tBodies[0].rows);
+  var rows = [];
+  Array.prototype.forEach.call(tables, function (t) { rows = rows.concat(Array.prototype.slice.call(t.tBodies[0].rows)); });
   var count = document.getElementById("filter-count");
   var template = input.getAttribute("data-count-template");
   var lang = input.getAttribute("data-lang");
