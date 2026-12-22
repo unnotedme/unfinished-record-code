@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+<Statutes>
+<Statute id="1153358e">
+<ChapterNumber>A-0.6</ChapterNumber>
+<OfficialNumber>2019, c. 10</OfficialNumber>
+<Language>en</Language>
+<ShortTitle>Accessible Canada Act</ShortTitle>
+<ReversedShortTitle>Accessible Canada Act</ReversedShortTitle>
+<LastConsolidationDate>20261130</LastConsolidationDate>
+<ConsolidateFlag>True</ConsolidateFlag>
+<Relationships><Relationship rid="1302353e" /><Relationship rid="1328976e" /><Relationship rid="1331492e" /><Relationship rid="1516797e" /></Relationships>
+</Statute>
+<Statute id="1139795f">
+<ChapterNumber>A-0.6</ChapterNumber>
+<OfficialNumber>2019, ch. 10</OfficialNumber>
+<Language>fr</Language>
+<ShortTitle>Loi canadienne sur l’accessibilité</ShortTitle>
+<ReversedShortTitle>Accessibilité, Loi canadienne sur l’</ReversedShortTitle>
+<LastConsolidationDate>20261130</LastConsolidationDate>
+<ConsolidateFlag>True</ConsolidateFlag>
+<Relationships><Relationship rid="1291466f" /><Relationship rid="1318026f" /><Relationship rid="1320541f" /><Relationship rid="1504620f" /></Relationships>
+</Statute>
+<Statute id="256781e">
+<ChapterNumber>H-6</ChapterNumber>
+<OfficialNumber>H-6</OfficialNumber>
+<Language>en</Language>
+<ShortTitle>Canadian Human Rights Act</ShortTitle>
+<ReversedShortTitle>Canadian Human Rights Act</ReversedShortTitle>
+<LastConsolidationDate>20261130</LastConsolidationDate>
+<ConsolidateFlag>True</ConsolidateFlag>
+<Relationships><Relationship rid="634132e" /><Relationship rid="869601e" /><Relationship rid="890121e" /><Relationship rid="1298279e" /></Relationships>
+</Statute>
+<Statute id="250616f">
+<ChapterNumber>H-6</ChapterNumber>
+<OfficialNumber>H-6</OfficialNumber>
+<Language>fr</Language>
+<ShortTitle>Loi canadienne sur les droits de la personne</ShortTitle>
+<ReversedShortTitle>Droits de la personne, Loi canadienne sur les</ReversedShortTitle>
+<LastConsolidationDate>20261130</LastConsolidationDate>
+<ConsolidateFlag>True</ConsolidateFlag>
+<Relationships><Relationship rid="622792f" /><Relationship rid="857964f" /><Relationship rid="878449f" /><Relationship rid="1287522f" /></Relationships>
+</Statute>
+</Statutes>
+<Regulations></Regulations>
+</Database>

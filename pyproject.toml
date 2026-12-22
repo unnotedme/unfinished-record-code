@@ -1,0 +1,18 @@
+[project]
+name = "ssfa-ingest"
+version = "0.1.0"
+description = "Still So Far Away: ingestion framework and source connectors"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["data-engineering"]
+include = ["ssfa_ingest*"]
+
+[tool.pytest.ini_options]
+testpaths = ["data-engineering/ssfa_ingest/tests"]
+pythonpath = ["data-engineering"]

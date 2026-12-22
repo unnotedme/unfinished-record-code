@@ -1,0 +1,54 @@
+name: ssfa
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ssfa}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-ssfa}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ssfa} -d ${POSTGRES_DB:-ssfa}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # S3-compatible object storage for bronze originals: SeaweedFS (Apache-2.0).
+  # Replaced MinIO, whose images stopped being published (ADR-012). Versions are pinned.
+  s3:
+    image: chrislusf/seaweedfs:4.59
+    command: server -s3 -dir=/data -ip.bind=0.0.0.0
+    environment:
+      # SeaweedFS reads its S3 admin credentials from these variables.
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY:-ssfa}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:?set S3_SECRET_KEY in .env}
+    ports:
+      - "127.0.0.1:${S3_PORT:-8333}:8333"
+    volumes:
+      - s3data:/data
+
+  # Creates the bucket from the charter and turns on versioning,
+  # so re-ingestion can never silently overwrite a bronze snapshot.
+  s3-init:
+    image: amazon/aws-cli:2.44.6
+    depends_on:
+      - s3
+    entrypoint: >
+      /bin/sh -c "
+      until aws --endpoint-url http://s3:8333 s3api list-buckets >/dev/null 2>&1; do sleep 2; done;
+      aws --endpoint-url http://s3:8333 s3api head-bucket --bucket ssfa-data 2>/dev/null || aws --endpoint-url http://s3:8333 s3api create-bucket --bucket ssfa-data;
+      aws --endpoint-url http://s3:8333 s3api put-bucket-versioning --bucket ssfa-data --versioning-configuration Status=Enabled;
+      aws --endpoint-url http://s3:8333 s3api get-bucket-versioning --bucket ssfa-data --output text;
+      "
+    environment:
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY:-ssfa}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:?set S3_SECRET_KEY in .env}
+      AWS_DEFAULT_REGION: us-east-1
+
+volumes:
+  pgdata:
+  s3data:

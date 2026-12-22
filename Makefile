@@ -1,0 +1,56 @@
+PY ?= python3
+COMPOSE ?= docker compose
+-include .env
+export
+
+.PHONY: up down test db-migrate db-check psql ingest ingest-history ingest-pit db-load upload ingest-legisinfo
+
+DATA ?= .data
+
+up:
+	$(COMPOSE) up -d
+
+down:
+	$(COMPOSE) down
+
+test:
+	PYTHONPATH=data-engineering $(PY) -m unittest discover -s data-engineering/ssfa_ingest/tests -t data-engineering -v
+
+# Applies only migrations not yet recorded in public.schema_migrations, then the seeds.
+db-migrate:
+	./database/migrate.sh
+
+# Applies the schema to a disposable container and runs SQL assertions.
+db-check:
+	./database/check.sh
+
+psql:
+	$(COMPOSE) exec postgres psql -U $(POSTGRES_USER) -d $(POSTGRES_DB)
+
+# Fetch the pilot Acts (EN + FR) from Justice Canada's XML repository.
+ingest:
+	PYTHONPATH=data-engineering $(PY) -m ssfa_ingest.cli justice-laws --out $(DATA)
+
+# Also fetch every earlier copy since the repository began (2021-02-26). One GitHub API
+# request per file: 60 an hour without GITHUB_TOKEN, so the pilot (24 files) fits.
+ingest-history:
+	PYTHONPATH=data-engineering $(PY) -m ssfa_ingest.cli justice-laws --history --out $(DATA)
+
+# Every version of each pilot Act since 2003, from Justice Canada's point-in-time XML (FTP).
+ingest-pit:
+	PYTHONPATH=data-engineering $(PY) -m ssfa_ingest.cli justice-laws-pit --out $(DATA)
+
+# Federal bills since 1994 from LEGISinfo (about 25 minutes at one request a second).
+ingest-legisinfo:
+	PYTHONPATH=data-engineering $(PY) -m ssfa_ingest.cli legisinfo --out $(DATA)
+
+# Load ingested records into the local database (after make up and make db-migrate).
+# Safe to repeat: files already loaded are left alone.
+db-load:
+	PYTHONPATH=data-engineering $(PY) -m ssfa_ingest.cli load --data $(DATA) \
+	  --psql "$(COMPOSE) exec -T postgres psql -X -q -v ON_ERROR_STOP=1 -U $(POSTGRES_USER) -d $(POSTGRES_DB)"
+
+# Copy bronze originals to the versioned S3 bucket (after make up). Safe to repeat;
+# never overwrites an object.
+upload:
+	PYTHONPATH=data-engineering $(PY) -m ssfa_ingest.cli upload --data $(DATA)

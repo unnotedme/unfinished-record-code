@@ -1,0 +1,16 @@
+code,name_en,name_fr,level,parent_code
+CA,Canada (federal),Canada (fédéral),federal,
+AB,Alberta,Alberta,provincial,CA
+BC,British Columbia,Colombie-Britannique,provincial,CA
+MB,Manitoba,Manitoba,provincial,CA
+NB,New Brunswick,Nouveau-Brunswick,provincial,CA
+NL,Newfoundland and Labrador,Terre-Neuve-et-Labrador,provincial,CA
+NS,Nova Scotia,Nouvelle-Écosse,provincial,CA
+ON,Ontario,Ontario,provincial,CA
+PE,Prince Edward Island,Île-du-Prince-Édouard,provincial,CA
+QC,Quebec,Québec,provincial,CA
+SK,Saskatchewan,Saskatchewan,provincial,CA
+NT,Northwest Territories,Territoires du Nord-Ouest,territorial,CA
+NU,Nunavut,Nunavut,territorial,CA
+YT,Yukon,Yukon,territorial,CA
+INTL,International,International,international,

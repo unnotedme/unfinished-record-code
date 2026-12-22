@@ -1,0 +1,13 @@
+{
+  "verification_status": ["discovered", "ingested", "extracted", "ai_classified", "pending_review", "human_verified", "published", "rejected", "needs_correction"],
+  "human_only_statuses": ["human_verified", "published"],
+  "record_family": ["legislative", "parliamentary_government", "judicial_rights", "historical_implementation"],
+  "legal_force": ["binding_law", "proposed_law", "judicial_authority", "policy", "international_commitment", "evidence_only"],
+  "document_type": ["act", "bill", "regulation", "constitutional_provision", "constitutional_amendment", "bylaw", "debate", "committee_report", "royal_commission", "government_report", "court_decision", "tribunal_decision", "treaty", "international_convention", "historical_policy", "implementation_report", "statistical_release", "secondary_source", "historical_event"],
+  "document_function": ["protective", "restrictive", "administrative", "declaratory", "remedial", "procedural", "mixed", "undetermined"],
+  "historical_effect": ["expanded_legal_recognition", "restricted_legal_recognition", "expanded_access_to_rights", "restricted_access_to_rights", "changed_enforcement_mechanisms", "established_government_responsibilities", "reproduced_structural_exclusion", "effect_not_established"],
+  "legal_relationship": ["amends", "repeals", "replaces", "implements", "regulates_under", "interprets", "challenges", "references", "extends_protection", "limits_protection", "derived_from"],
+  "legislative_event": ["introduced", "first_reading", "second_reading", "committee_referral", "committee_report", "third_reading", "passed_house", "passed_senate", "royal_assent", "coming_into_force", "died_on_order_paper", "defeated", "withdrawn", "repealed"],
+  "date_precision": ["day", "month", "year", "unknown", "on_or_before"],
+  "source_type": ["official_legislation", "official_parliamentary", "official_judicial", "government_archive", "academic", "journalism", "community_archive", "international_body"]
+}
