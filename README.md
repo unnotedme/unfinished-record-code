@@ -25,7 +25,7 @@ It documents progress and regression alike: protections that were won, bills tha
 | Controlled vocabularies | [research/taxonomy/vocabularies.json](research/taxonomy/vocabularies.json) | Draft |
 | Jurisdiction registry (federal + 13) | [research/taxonomy/jurisdictions.csv](research/taxonomy/jurisdictions.csv) | Complete for MVP |
 | Source register | [research/source-register/sources.csv](research/source-register/sources.csv) | P0–P2 sources |
-| Research backlog (first 20 subjects) | [research/backlog/seed_backlog.csv](research/backlog/seed_backlog.csv) | All `discovered`, none verified |
+| Research backlog (first 20 subjects) | [research/backlog/seed_backlog.csv](research/backlog/seed_backlog.csv) | Queued for review: 10 subjects mapped to a loaded record, 10 waiting for a source; none verified yet |
 | PostgreSQL schema incl. bitemporal legal versions | [database/migrations/](database/migrations/) | Applied and tested against Postgres 17 + pgvector |
 | Local infrastructure | [docker-compose.yml](docker-compose.yml) | Postgres + pgvector (pilot loaded) and SeaweedFS S3 storage with a versioned `ssfa-data` bucket holding every original (3,385 files), both running locally |
 | Upload of originals to S3 | [upload.py](data-engineering/ssfa_ingest/upload.py), [s3.py](data-engineering/ssfa_ingest/s3.py) | Tested; 6,770 files (originals and sidecars) uploaded and verified |
@@ -33,8 +33,9 @@ It documents progress and regression alike: protections that were won, bills tha
 | Justice Laws connector (consolidated federal Acts, EN/FR) | [justice_laws.py](data-engineering/ssfa_ingest/connectors/federal/justice_laws.py) | Tested; all 898 consolidated Acts × 2 languages (current files), plus repository history since 2021-02-26 for the 12 pilot Acts (104 files) |
 | Point-in-time connector (every version since 2003, FTP) | [justice_laws_pit.py](data-engineering/ssfa_ingest/connectors/federal/justice_laws_pit.py) | Tested; 226 versions of the 12 pilot Acts fetched. Full history for every Act (about 24,000 files, 3.9 GB, 4 hours) not fetched yet |
 | LEGISinfo connector (federal bills since 1994, EN/FR) | [legisinfo.py](data-engineering/ssfa_ingest/connectors/federal/legisinfo.py), [0005](database/migrations/0005_bills.sql) | Tested and loaded: 7,168 bills (1994–2026) × EN/FR, 14,009 dated stages per language, 10,321 bill-to-Act links (340 enactments and 4,820 amendments per language, across 869 of the 1,092 bills with a public statute chapter; most of the rest are supply Acts, which are not consolidated); list and bill-file dates agree for all 1,263 bills that have both |
+| Human review workflow (queue, review packet, rules in the database) | [review.py](data-engineering/ssfa_ingest/review.py), [0006](database/migrations/0006_review.sql), [ADR-014](docs/decisions/ADR-014-human-review-workflow.md) | Tested; first queue seeded; no reviewers registered and no reviews recorded yet |
 | Loader: silver records → Postgres, with version history | [load.py](data-engineering/ssfa_ingest/load.py), [0002](database/migrations/0002_silver_loader.sql), [0003](database/migrations/0003_version_history.sql), [0004](database/migrations/0004_point_in_time.sql) | Tested on throwaway Postgres 17: 212 versions back to 2003, no clashes, reload is a no-op, upgrade path and fresh load give identical timelines |
-| Architecture decision records | [docs/decisions/](docs/decisions/) | ADR-001 to ADR-013 |
+| Architecture decision records | [docs/decisions/](docs/decisions/) | ADR-001 to ADR-014 |
 | AI governance | [AI_GOVERNANCE.md](AI_GOVERNANCE.md) | Draft |
 
 ## Quick start
@@ -64,6 +65,17 @@ When extraction improves, `python3 -m ssfa_ingest.cli justice-laws --reextract` 
 **History coverage.** Two feeds are combined: Justice Canada's point-in-time XML (every version since 2003) and the repository's history (since 2021-02-26, which also confirms recent versions). A version in force on 2003-01-01 is shown as starting "on or before 2002-12-31": that is where Justice's data begins, and the text is older. Before that the database answers "unknown". Earlier wording needs the annual statutes, the Revised Statutes of 1985 and other primary sources.
 
 **Bills.** `make ingest-legisinfo` records every federal bill from 1994 onward, in English and French, with reading and Royal Assent dates. Bills that became law are linked to the Acts they enacted or amended, using only the citations in the Acts' own text ([ADR-013](docs/decisions/ADR-013-legisinfo-bills.md)). A bill's status is the last stage it reached: one from an ended session shown "at second reading" went no further. LEGISinfo content is under parliamentary copyright, so the originals are kept privately and the bucket must stay private.
+
+**Review.** Records become `human_verified` only through a person's review ([ADR-014](docs/decisions/ADR-014-human-review-workflow.md)). Someone registers each reviewer by name, then:
+
+```bash
+make review ARGS="add-reviewer 'Jane Doe' --added-by 'Project lead'"
+make review ARGS="queue"
+make review ARGS="show 19"
+make review ARGS="record 19 --reviewer 'Jane Doe' --decision verified --languages en,fr --tests yyyyy --categories DEI-03 --source https://laws-lois.justice.gc.ca/eng/acts/A-0.6/ --notes 'Checked title, enactment and commencement against the consolidated text.'"
+```
+
+`--tests` takes the five inclusion tests in order, `y` or `n` (methodology §2). The database refuses a verification without all five passed, a domain and a source; a rejection or correction request without notes; and anyone not registered. Add `--function`, `--effects` and `--rationale` to record an impact interpretation; others' interpretations are kept beside it, never replaced. `make review ARGS="seed"` reopens backlog subjects whose record has since been loaded.
 
 **Notes for local setup**
 

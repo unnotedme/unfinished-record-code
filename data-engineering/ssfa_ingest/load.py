@@ -112,6 +112,8 @@ def plan_load(data: str | Path, sources: list[str] | None = None) -> LoadPlan:
                 continue
             # One bilingual file can back an English and a French record (LEGISinfo).
             key = (source_id, record.source_identifier, record.language, record.checksum)
+            # Set before the duplicate check: a later copy replaces the earlier one whole.
+            raw["language_group_id"] = language_group_id(record.canonical_identifier)
             if key in latest:
                 plan.skipped_duplicates += 1
                 latest[key] = (raw, latest[key][1])
@@ -120,7 +122,6 @@ def plan_load(data: str | Path, sources: list[str] | None = None) -> LoadPlan:
             if err:
                 problems.append(f"{where}: {err}")
                 continue
-            raw["language_group_id"] = language_group_id(record.canonical_identifier)
             latest[key] = (raw, bronze)
 
         for run_path in sorted((silver / source_id / "runs").glob("*.json")):

@@ -59,6 +59,13 @@ class LoaderTests(unittest.TestCase):
         self.assertEqual(en["language_group_id"], fr["language_group_id"])
         self.assertNotEqual(en["language"], fr["language"])
 
+    def test_a_repeated_record_keeps_its_language_group(self):
+        # re-extraction appends the same record again; the later copy must still carry the group
+        self.write_records(self.lines + self.lines)
+        plan = plan_load(self.data)
+        self.assertEqual(plan.skipped_duplicates, 2)
+        self.assertTrue(all(raw["language_group_id"] for raw, _ in plan.records))
+
     def test_language_group_is_stable_and_per_law(self):
         self.assertEqual(language_group_id("CA/act/H-6"), language_group_id("CA/act/H-6"))
         self.assertNotEqual(language_group_id("CA/act/H-6"), language_group_id("CA/act/I-5"))

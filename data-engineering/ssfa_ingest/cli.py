@@ -80,8 +80,33 @@ def main(argv: list[str] | None = None) -> int:
     target.add_argument("--psql", default=os.environ.get("SSFA_PSQL", "psql -X -q -v ON_ERROR_STOP=1"),
                         help="psql command to pipe the script into")
     target.add_argument("--sql-out", help="write the SQL script here instead of running it")
+    rv = sub.add_parser("review", help="human review: queue, show, record (ADR-014)")
+    rv.add_argument("--psql", default=None, help="psql command (default: the Compose database)")
+    rvs = rv.add_subparsers(dest="action", required=True)
+    a = rvs.add_parser("add-reviewer", help="register a person who may review")
+    a.add_argument("name"); a.add_argument("--added-by", required=True)
+    a.add_argument("--care", action="store_true", help="recognised for CARE review of Indigenous records")
+    a.add_argument("--notes")
+    rvs.add_parser("seed", help="queue the research backlog's subjects")
+    q = rvs.add_parser("queue", help="what is waiting"); q.add_argument("--all", action="store_true")
+    sh = rvs.add_parser("show", help="the review packet for one item"); sh.add_argument("item", type=int)
+    sh.add_argument("--json", action="store_true")
+    rc = rvs.add_parser("record", help="record one review of one item")
+    rc.add_argument("item", type=int)
+    rc.add_argument("--reviewer", required=True)
+    rc.add_argument("--decision", required=True, choices=["verified", "rejected", "needs_correction"])
+    rc.add_argument("--languages", required=True, help="the languages you checked: en, fr or en,fr")
+    rc.add_argument("--tests", required=True, help="five y/n answers to the inclusion tests, in order")
+    rc.add_argument("--source", action="append", default=[], help="a source you checked the record against")
+    rc.add_argument("--categories", default="", help="taxonomy codes, comma-separated")
+    rc.add_argument("--notes")
+    rc.add_argument("--function", dest="doc_function", help="document function, for an impact interpretation")
+    rc.add_argument("--effects", default="", help="historical effects, comma-separated")
+    rc.add_argument("--rationale")
     args = p.parse_args(argv)
 
+    if args.command == "review":
+        return _review(args)
     if args.command == "load":
         return _load(args)
     if args.command == "upload":
@@ -204,6 +229,42 @@ def _load(args) -> int:
         sys.stderr.write(result.stderr)
         print("Load failed; the transaction was rolled back.", file=sys.stderr)
     return result.returncode
+
+def _review(args) -> int:
+    from . import review as rv
+    psql = args.psql or rv.default_psql()
+    root = Path(__file__).resolve().parents[2]
+    try:
+        if args.action == "add-reviewer":
+            sql = (f"INSERT INTO research.reviewers (name, added_by, care_reviewer, notes) VALUES "
+                   f"({rv.lit(args.name.strip())}, {rv.lit(args.added_by.strip())}, {str(args.care).lower()}, {rv.lit(args.notes)}) "
+                   f"ON CONFLICT (name) DO UPDATE SET active = TRUE, care_reviewer = EXCLUDED.care_reviewer "
+                   f"RETURNING name || ' can review' || CASE WHEN care_reviewer THEN ' (CARE)' ELSE '' END;")
+            print(rv.run_sql(sql, psql))
+        elif args.action == "seed":
+            print(rv.run_sql(rv.seed_sql(root / "research/backlog/seed_backlog.csv",
+                                         root / "research/backlog/backlog_documents.csv"), psql))
+        elif args.action == "queue":
+            print(rv.format_queue(json.loads(rv.run_sql(rv.queue_sql(args.all), psql) or "[]")))
+        elif args.action == "show":
+            packet = json.loads(rv.run_sql(rv.show_sql(args.item), psql))
+            print(json.dumps(packet, indent=2, ensure_ascii=False) if args.json else rv.format_packet(packet))
+        elif args.action == "record":
+            interp = None
+            if args.doc_function or args.effects or args.rationale:
+                interp = {"document_function": args.doc_function,
+                          "historical_effects": [e.strip() for e in args.effects.split(",") if e.strip()],
+                          "rationale": args.rationale}
+            sql = rv.record_sql(args.item, args.reviewer.strip(), args.decision,
+                                [l.strip() for l in args.languages.split(",") if l.strip()],
+                                rv.parse_tests(args.tests),
+                                [c.strip() for c in args.categories.split(",") if c.strip()],
+                                [s.strip() for s in args.source if s.strip()], args.notes, interp)
+            print(rv.run_sql(sql, psql))
+    except rv.ReviewError as exc:
+        print(f"refused: {exc}", file=sys.stderr)
+        return 2
+    return 0
 
 
 if __name__ == "__main__":

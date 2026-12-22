@@ -43,6 +43,7 @@ A record may carry several effects, and conflicting interpretations are stored s
 - AI classification can move a record at most to `ai_classified` / `pending_review`.
 - `human_verified` and `published` require a named reviewer and a timestamp (database-enforced).
 - KPIs report each status separately: discovered ≠ ingested ≠ classified ≠ verified.
+- How a review is recorded, and the rules the database applies, are in [ADR-014](../../docs/decisions/ADR-014-human-review-workflow.md).
 
 ## 5. Source hierarchy (evidentiary authority, not whose experience matters)
 

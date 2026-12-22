@@ -316,3 +316,73 @@ BEGIN
 
   RAISE NOTICE 'All bill checks passed';
 END $$;
+
+-- Review workflow (0006, ADR-014).
+DO $$
+DECLARE
+  g UUID := gen_random_uuid(); en UUID; fr UUID; item INTEGER; rid BIGINT;
+  yes JSONB := '{"canonical_connection":true}';
+  pass JSONB := '{"canadian_connection":true,"historical_relevance":true,"substantive_relevance":true,"research_relevance":true,"source_traceability":true}';
+  fail JSONB := '{"canadian_connection":true,"historical_relevance":true,"substantive_relevance":false,"research_relevance":true,"source_traceability":true}';
+  src TEXT[] := ARRAY['https://laws-lois.justice.gc.ca/eng/acts/R-1/'];
+  msg TEXT;
+BEGIN
+  INSERT INTO core.documents (canonical_identifier, title, record_family, document_type, legal_force, language, language_group_id, jurisdiction_code, verification_status)
+  VALUES ('TEST/review', 'Review Act', 'legislative', 'act', 'binding_law', 'en', g, 'CA', 'extracted') RETURNING id INTO en;
+  INSERT INTO core.documents (canonical_identifier, title, record_family, document_type, legal_force, language, language_group_id, jurisdiction_code, verification_status)
+  VALUES ('TEST/review', 'Loi d''examen', 'legislative', 'act', 'binding_law', 'fr', g, 'CA', 'extracted') RETURNING id INTO fr;
+  INSERT INTO research.review_items (queue, subject, language_group_id) VALUES ('check', 'Review Act', g) RETURNING id INTO item;
+
+  -- R1 only registered, active reviewers
+  BEGIN PERFORM research.record_review(en, 'nobody', 'verified', pass, ARRAY['DEI-03'], src, NULL, NULL, item);
+        RAISE EXCEPTION 'FAIL R1';
+  EXCEPTION WHEN raise_exception THEN GET STACKED DIAGNOSTICS msg = MESSAGE_TEXT;
+        IF msg LIKE 'FAIL%' THEN RAISE; END IF; END;
+  INSERT INTO research.reviewers (name, added_by) VALUES ('Reviewer A', 'check'), ('Reviewer B', 'check');
+
+  -- R2 every test needs an answer; R3 verified needs all five; R4 a source; R5 a domain; R6 notes for a rejection
+  BEGIN PERFORM research.record_review(en, 'Reviewer A', 'verified', yes, ARRAY['DEI-03'], src, NULL, NULL, item);
+        RAISE EXCEPTION 'FAIL R2';
+  EXCEPTION WHEN raise_exception THEN GET STACKED DIAGNOSTICS msg = MESSAGE_TEXT; IF msg LIKE 'FAIL%' THEN RAISE; END IF; END;
+  BEGIN PERFORM research.record_review(en, 'Reviewer A', 'verified', fail, ARRAY['DEI-03'], src, NULL, NULL, item);
+        RAISE EXCEPTION 'FAIL R3';
+  EXCEPTION WHEN raise_exception THEN GET STACKED DIAGNOSTICS msg = MESSAGE_TEXT; IF msg LIKE 'FAIL%' THEN RAISE; END IF; END;
+  BEGIN PERFORM research.record_review(en, 'Reviewer A', 'verified', pass, ARRAY['DEI-03'], '{}', NULL, NULL, item);
+        RAISE EXCEPTION 'FAIL R4';
+  EXCEPTION WHEN raise_exception THEN GET STACKED DIAGNOSTICS msg = MESSAGE_TEXT; IF msg LIKE 'FAIL%' THEN RAISE; END IF; END;
+  BEGIN PERFORM research.record_review(en, 'Reviewer A', 'verified', pass, '{}', src, NULL, NULL, item);
+        RAISE EXCEPTION 'FAIL R5';
+  EXCEPTION WHEN raise_exception THEN GET STACKED DIAGNOSTICS msg = MESSAGE_TEXT; IF msg LIKE 'FAIL%' THEN RAISE; END IF; END;
+  BEGIN PERFORM research.record_review(en, 'Reviewer A', 'rejected', fail, '{}', '{}', '  ', NULL, item);
+        RAISE EXCEPTION 'FAIL R6';
+  EXCEPTION WHEN raise_exception THEN GET STACKED DIAGNOSTICS msg = MESSAGE_TEXT; IF msg LIKE 'FAIL%' THEN RAISE; END IF; END;
+  ASSERT (SELECT verification_status FROM core.documents WHERE id = en) = 'extracted', 'R1-R6 refusals change nothing';
+  ASSERT NOT EXISTS (SELECT 1 FROM research.reviews WHERE document_id = en), 'R1-R6 no review rows';
+
+  -- R7 a valid verification: status, reviewer, audit, item stays open until FR is reviewed too
+  rid := research.record_review(en, 'Reviewer A', 'verified', pass, ARRAY['DEI-03'], src, 'Checked against the consolidated text.',
+         '{"document_function":"protective","historical_effects":["expanded_access_to_rights"],"rationale":"Creates duties."}', item);
+  ASSERT (SELECT verification_status = 'human_verified' AND verified_by = 'Reviewer A' FROM core.documents WHERE id = en), 'R7 verified';
+  ASSERT (SELECT changed_by FROM audit.status_changes WHERE document_id = en ORDER BY id DESC LIMIT 1) = 'Reviewer A', 'R7 audit names reviewer';
+  ASSERT (SELECT status FROM research.review_items WHERE id = item) = 'open', 'R7 item open until both languages';
+  ASSERT (SELECT count(*) FROM research.impact_interpretations WHERE document_id = en) = 1, 'R7 interpretation';
+  PERFORM research.record_review(fr, 'Reviewer A', 'verified', pass, ARRAY['DEI-03'], src, NULL, NULL, item);
+  ASSERT (SELECT status FROM research.review_items WHERE id = item) = 'done', 'R7 item done';
+
+  -- R8 a second reviewer disagrees: status falls back, interpretations coexist, the changed tests keep history
+  PERFORM research.record_review(en, 'Reviewer B', 'needs_correction', pass, '{}', src, 'Short title differs from the 2019 text.',
+         '{"document_function":"mixed","historical_effects":["effect_not_established"],"rationale":"Too early to tell."}', NULL);
+  ASSERT (SELECT verification_status = 'needs_correction' AND verified_by IS NULL FROM core.documents WHERE id = en), 'R8 status';
+  ASSERT (SELECT count(*) FROM research.impact_interpretations WHERE document_id = en) = 2, 'R8 interpretations side by side';
+  ASSERT (SELECT count(*) FROM audit.correction_history WHERE table_name = 'research.inclusion_assessments' AND row_id = en::text) = 1, 'R8 history';
+  ASSERT (SELECT count(*) FROM research.reviews WHERE document_id = en) = 2, 'R8 both reviews kept';
+
+  -- R9 verifying again works with the domain already recorded; an unknown code is refused
+  PERFORM research.record_review(en, 'Reviewer B', 'verified', pass, '{}', src, NULL, NULL, NULL);
+  BEGIN PERFORM research.record_review(en, 'Reviewer B', 'verified', pass, ARRAY['DEI-99'], src, NULL, NULL, NULL);
+        RAISE EXCEPTION 'FAIL R9';
+  EXCEPTION WHEN raise_exception THEN GET STACKED DIAGNOSTICS msg = MESSAGE_TEXT; IF msg LIKE 'FAIL%' THEN RAISE; END IF; END;
+  ASSERT (SELECT verified_by FROM core.documents WHERE id = en) = 'Reviewer B', 'R9';
+
+  RAISE NOTICE 'All review checks passed';
+END $$;

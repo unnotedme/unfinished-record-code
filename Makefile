@@ -3,7 +3,7 @@ COMPOSE ?= docker compose
 -include .env
 export
 
-.PHONY: up down test db-migrate db-check psql ingest ingest-history ingest-pit db-load upload ingest-legisinfo
+.PHONY: up down test db-migrate db-check psql ingest ingest-history ingest-pit db-load upload ingest-legisinfo review
 
 DATA ?= .data
 
@@ -54,3 +54,7 @@ db-load:
 # never overwrites an object.
 upload:
 	PYTHONPATH=data-engineering $(PY) -m ssfa_ingest.cli upload --data $(DATA)
+
+# Human review (ADR-014). Example: make review ARGS="show 19"
+review:
+	PYTHONPATH=data-engineering python3 -m ssfa_ingest.cli review $(ARGS)
