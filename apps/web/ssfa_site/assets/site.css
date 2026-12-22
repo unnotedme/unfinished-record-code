@@ -143,3 +143,45 @@ table.narrow td { text-align: right; }
 }
 .categories { padding-left: 1.2rem; }
 .categories li { margin: .35rem 0; }
+
+/* categories: one colour each, always shown with the category's name (never colour alone) */
+.cat-01 { --cat: #9c4246; }
+.cat-02 { --cat: #25753a; }
+.cat-03 { --cat: #535aa6; }
+.cat-04 { --cat: #99491f; }
+.cat-05 { --cat: #00785e; }
+.cat-06 { --cat: #71509b; }
+.cat-07 { --cat: #8d5500; }
+.cat-08 { --cat: #00767e; }
+.cat-09 { --cat: #874785; }
+.cat-10 { --cat: #776200; }
+.cat-11 { --cat: #006f97; }
+.cat-12 { --cat: #964268; }
+.cat-13 { --cat: #576d06; }
+.cat-14 { --cat: #2665a5; }
+@media (prefers-color-scheme: dark) {
+  .cat-01 { --cat: #f69a9a; }
+  .cat-02 { --cat: #84cb90; }
+  .cat-03 { --cat: #a6b1fd; }
+  .cat-04 { --cat: #f2a17b; }
+  .cat-05 { --cat: #60ceb2; }
+  .cat-06 { --cat: #c5a6f2; }
+  .cat-07 { --cat: #e3ab65; }
+  .cat-08 { --cat: #4eccd3; }
+  .cat-09 { --cat: #de9eda; }
+  .cat-10 { --cat: #cbb861; }
+  .cat-11 { --cat: #5fc6ed; }
+  .cat-12 { --cat: #ef99bc; }
+  .cat-13 { --cat: #aac372; }
+  .cat-14 { --cat: #82bcfc; }
+}
+.cat-grid { max-width: none; list-style: none; padding: 0; margin: 1rem 0 2.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .75rem; }
+.cat-grid li { background: var(--surface); border: 1px solid var(--rule); border-left: 8px solid var(--cat); padding: .75rem 1rem; display: flex; flex-direction: column; gap: .2rem; }
+.cat-grid a { color: var(--ink); font: 600 1.02rem/1.35 var(--serif); text-decoration-color: var(--cat); text-decoration-thickness: 2px; }
+.cat-grid a:hover { text-decoration-thickness: 3px; }
+.cat-grid .n { font: .9rem/1.4 var(--sans); color: var(--muted); }
+.cat-share { height: 6px; background: var(--green-soft); margin-top: .35rem; }
+.cat-share span { display: block; height: 100%; background: var(--cat); }
+h1.cat-title { border-left: 10px solid var(--cat); padding-left: .75rem; }
+.cat-chip { display: inline-block; white-space: nowrap; }
+.cat-chip::before { content: ""; display: inline-block; width: .7em; height: .7em; border-radius: 50%; background: var(--cat); margin-right: .35em; vertical-align: .05em; }

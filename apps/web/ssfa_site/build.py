@@ -100,9 +100,42 @@ class Site:
                 inherited.add(canonical)
         return cats, inherited
 
+    @staticmethod
+    def cat_class(code: str) -> str:
+        return "cat-" + code.rsplit("-", 1)[-1]
+
+    def category_members(self) -> dict[str, list[str]]:
+        members: dict[str, list[str]] = {c: [] for c in self.taxonomy}
+        for canonical, codes in self.cats.items():
+            for c in codes:
+                members.setdefault(c, []).append(canonical)
+        return members
+
+    def category_grid(self, lang: str) -> str:
+        """The categories as coloured tiles: name, counts, and a bar for the share of all categorized laws."""
+        t = T[lang]
+        members = self.category_members()
+        kind = lambda c: next(iter(self.groups[c].values()))["type"]
+        top = max((len(v) for v in members.values()), default=0) or 1
+        items = []
+        for code, names in self.taxonomy.items():
+            laws = members.get(code) or []
+            if not laws:
+                continue
+            acts = sum(kind(c) == "act" for c in laws)
+            regs = sum(kind(c) == "regulation" for c in laws)
+            words = t["count_words"]
+            plural = (lambda n: n != 1) if lang == "en" else (lambda n: n > 1)
+            count = t["categories_count"].format(acts=num(acts, lang), regs=num(regs, lang),
+                                                 acts_w=words["act"][plural(acts)], regs_w=words["reg"][plural(regs)])
+            items.append(f'<li class="{self.cat_class(code)}"><a href="{self.url(lang, "categories", code.lower())}">{esc(names[lang])}</a>'
+                         f'<span class="n">{esc(count)}</span>'
+                         f'<span class="cat-share" aria-hidden="true"><span style="width:{100 * len(laws) / top:.1f}%"></span></span></li>')
+        return f'<ul class="cat-grid">{"".join(items)}</ul>' if items else ""
+
     def category_links(self, canonical: str, lang: str) -> str:
         codes = self.cats.get(canonical) or []
-        links = ", ".join(f'<a href="{self.url(lang, "categories", c.lower())}">{esc(self.taxonomy[c][lang])}</a>'
+        links = ", ".join(f'<a class="cat-chip {self.cat_class(c)}" href="{self.url(lang, "categories", c.lower())}">{esc(self.taxonomy[c][lang])}</a>'
                           for c in codes if c in self.taxonomy)
         if links and canonical in self.cats_inherited:
             links += f' <span class="quiet">{esc(T[lang]["from_act"])}</span>'
@@ -427,22 +460,10 @@ class Site:
     def categories_pages(self, lang: str) -> None:
         t = T[lang]
         other = t["other_lang_code"]
-        members: dict[str, list[str]] = {c: [] for c in self.taxonomy}
-        for canonical, codes in self.cats.items():
-            for c in codes:
-                members.setdefault(c, []).append(canonical)
+        members = self.category_members()
         def kind(c):
             return next(iter(self.groups[c].values()))["type"]
-        items = []
-        for code, names in self.taxonomy.items():
-            laws = members.get(code) or []
-            acts = sum(kind(c) == "act" for c in laws)
-            regs = sum(kind(c) == "regulation" for c in laws)
-            if not laws:
-                continue
-            items.append(f'<li><a href="{self.url(lang, "categories", code.lower())}">{esc(names[lang])}</a> '
-                         f'<span class="quiet">{esc(t["categories_count"].format(acts=num(acts, lang), regs=num(regs, lang), acts_w=t["count_words"]["act"][acts != 1 if lang == "en" else acts > 1], regs_w=t["count_words"]["reg"][regs != 1 if lang == "en" else regs > 1]))}</span></li>')
-        listing = f'<ul class="categories">{"".join(items)}</ul>' if items else f'<p>{esc(t["categories_none"])}</p>'
+        listing = self.category_grid(lang) or f'<p>{esc(t["categories_none"])}</p>'
         body = (f'<h1>{esc(t["categories_title"])}</h1><p class="lede">{esc(t["categories_intro"])}</p>'
                 f'{listing}<p class="quiet">{esc(t["categories_note"])}</p>')
         self.write(self.url(lang, "categories"), self.page(lang, t["categories_title"], body,
@@ -461,7 +482,7 @@ class Site:
                 return f'<tr data-search="{esc(search)}"><td>{title}</td>' + "".join(f"<td>{x}</td>" for x in extra) + "</tr>"
             acts = sorted((c for c in laws if kind(c) == "act"), key=lambda c: (self.enacted_year(self.pick(c, lang)[0]) or 9999, sort_key(self.pick(c, lang)[0]["title"])))
             regs = sorted((c for c in laws if kind(c) == "regulation"), key=lambda c: sort_key(self.pick(c, lang)[0]["title"]))
-            body = [f'<h1>{esc(name)}</h1>', self.filter_box(lang, len(acts) + len(regs))]
+            body = [f'<h1 class="cat-title {self.cat_class(code)}">{esc(name)}</h1>', self.filter_box(lang, len(acts) + len(regs))]
             if acts:
                 body.append(table([row(c, [esc(c.rsplit("/", 1)[-1]), esc(self.enacted_year(self.pick(c, lang)[0]) or "")]) for c in acts],
                                   [t["col_title"], t["col_chapter"], t["col_enacted"]], name))
@@ -545,6 +566,7 @@ class Site:
 <p class="counts"><a href="{self.url(lang, "timeline")}">{esc(t["see_figures"])}</a></p>
 <p class="counts">{esc(t["home_counts"].format(acts=num(c["acts"], lang), regs=num(c["regs"], lang), versions=num(c["versions"], lang)))}</p>
 </div>
+{f'<h2>{esc(t["categories_title"])}</h2><p>{esc(t["categories_intro"])}</p>{grid}' if (grid := self.category_grid(lang)) else ""}
 <h2>{esc(t["start_here"])}</h2>
 <ul class="starts">{"".join(f'<li><a href="{h}">{esc(x)}</a></li>' for h, x in links)}</ul>
 """
