@@ -196,6 +196,8 @@ def build_sql(plan: LoadPlan) -> str:
             f"{fn}({lit(rec)}::jsonb, {lit(bronze)}::jsonb));")
     if newest_bill or any(rec["document_type"] == "act" for rec, _ in plan.records):
         out.append("SELECT 'bill-act links' AS step, legal.link_bills_to_acts() AS result;")
+    if any(rec["document_type"] in ("regulation", "act") for rec, _ in plan.records):
+        out.append("SELECT 'regulation-act links' AS step, legal.link_regulations_to_acts() AS result;")
     out += [
         "INSERT INTO audit.pipeline_events (level, message, context) "
         "SELECT 'info', 'silver load', jsonb_build_object('records', count(*), 'outcomes', "

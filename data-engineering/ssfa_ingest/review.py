@@ -197,8 +197,9 @@ def format_packet(p: dict) -> str:
 
 
 def queue_sql(show_all: bool) -> str:
-    where = "" if show_all else "WHERE status IN ('open', 'needs_source')"
-    return (f"SELECT COALESCE(jsonb_agg(to_jsonb(q) ORDER BY q.status = 'needs_source', q.priority), '[]') FROM "
+    where = "" if show_all else "WHERE status IN ('open', 'needs_source', 'deferred')"
+    order = "array_position(ARRAY['open','needs_source','deferred','done'], q.status), q.priority"
+    return (f"SELECT COALESCE(jsonb_agg(to_jsonb(q) ORDER BY {order}), '[]') FROM "
             f"(SELECT * FROM research.review_queue {where}) q;")
 
 
@@ -210,4 +211,15 @@ def format_queue(rows: list[dict]) -> str:
         out.append(f"{r['id']:>4}  p{r['priority']:<3} {r['status']:<12} {r['subject']}")
         if r.get("documents"):
             out.append(f"{'':>10}{r['documents']}")
+        if r.get("deferred_reason"):
+            out.append(f"{'':>10}deferred by {r['deferred_by']}: {r['deferred_reason']}")
     return "\n".join(out)
+
+
+def item_action_sql(action: str, item: int, reviewer: str, reason: str) -> str:
+    if action not in ("defer", "reopen"):
+        raise ReviewError(f"unknown action {action}")
+    if not (reason or "").strip():
+        raise ReviewError(f"--reason is required to {action} an item")
+    fn = "research.defer_item" if action == "defer" else "research.reopen_item"
+    return f"SELECT {fn}({int(item)}, {lit(reviewer)}, {lit(reason)});"

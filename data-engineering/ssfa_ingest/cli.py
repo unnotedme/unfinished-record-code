@@ -49,6 +49,15 @@ def main(argv: list[str] | None = None) -> int:
     jl.add_argument("--history", action="store_true",
                     help="also fetch every earlier copy from the repository history (uses GITHUB_TOKEN if set)")
     jl.add_argument("--out", default=os.environ.get("SSFA_DATA_ROOT", ".data"))
+    rg = sub.add_parser("regulations", help="consolidated federal regulations (XML, same repository as the Acts)")
+    rgroup = rg.add_mutually_exclusive_group()
+    rgroup.add_argument("--acts", help="only regulations made under these Act chapters, comma-separated")
+    rgroup.add_argument("--numbers", help="only these regulation numbers, comma-separated (e.g. SOR/2021-241)")
+    rgroup.add_argument("--all", action="store_true", help="every consolidated regulation (about 3,900 per language)")
+    rg.add_argument("--lang", default="en,fr")
+    rg.add_argument("--commit", help="pin a specific repository commit")
+    rg.add_argument("--reextract", action="store_true", help="rebuild every record from the stored originals")
+    rg.add_argument("--out", default=os.environ.get("SSFA_DATA_ROOT", ".data"))
     pit = sub.add_parser("justice-laws-pit", help="every version of each Act since 2003 (point-in-time XML, FTP)")
     pgroup = pit.add_mutually_exclusive_group()
     pgroup.add_argument("--chapters", help=f"comma-separated chapter numbers (default: pilot set of {len(PILOT_CHAPTERS)})")
@@ -99,6 +108,15 @@ def main(argv: list[str] | None = None) -> int:
     q = rvs.add_parser("queue", help="what is waiting"); q.add_argument("--all", action="store_true")
     sh = rvs.add_parser("show", help="the review packet for one item"); sh.add_argument("item", type=int)
     sh.add_argument("--json", action="store_true")
+    for action, text in (("defer", "take an item out of the open queue, with a reason"),
+                         ("reopen", "put a deferred item back in the queue, with a reason")):
+        ap = rvs.add_parser(action, help=text)
+        ap.add_argument("item", type=int)
+        ap.add_argument("--reviewer", required=True)
+        ap.add_argument("--reason", required=True)
+    rw = rvs.add_parser("web", help="open the review screen in a browser (this computer only)")
+    rw.add_argument("--port", type=int, default=8765)
+    rw.add_argument("--as", dest="as_reviewer", help="record every review under this registered name")
     rc = rvs.add_parser("record", help="record one review of one item")
     rc.add_argument("item", type=int)
     rc.add_argument("--reviewer", required=True)
@@ -158,6 +176,22 @@ def main(argv: list[str] | None = None) -> int:
         report = connector.run()
         return _write_run(connector, report, out, {"mode": f"detail={args.detail}",
                                                    "sessions": sorted(connector.lists)})
+    if args.command == "regulations":
+        from .connectors.federal.justice_regulations import JusticeRegulationsConnector
+        logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+        out = Path(args.out)
+        if not (args.acts or args.numbers or args.all or args.reextract):
+            print("choose --acts, --numbers or --all", file=sys.stderr)
+            return 2
+        connector = JusticeRegulationsConnector(
+            BronzeStore(out / "bronze"), languages=args.lang.split(","), commit=args.commit,
+            acts=args.acts.split(",") if args.acts else None,
+            numbers=args.numbers.split(",") if args.numbers else None)
+        if args.reextract:
+            return _reextract(connector, out / "silver" / connector.source_id)
+        report = connector.run()
+        return _write_run(connector, report, out, {"commit": connector.commit,
+                                                   "acts": args.acts, "numbers": args.numbers, "all": args.all})
     if args.command == "justice-laws-pit":
         logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
         out = Path(args.out)
@@ -286,6 +320,11 @@ def _review(args) -> int:
         elif args.action == "show":
             packet = json.loads(rv.run_sql(rv.show_sql(args.item), psql))
             print(json.dumps(packet, indent=2, ensure_ascii=False) if args.json else rv.format_packet(packet))
+        elif args.action == "web":
+            from .review_web import serve
+            serve(args.port, psql, args.as_reviewer.strip() if args.as_reviewer else None)
+        elif args.action in ("defer", "reopen"):
+            print(rv.run_sql(rv.item_action_sql(args.action, args.item, args.reviewer.strip(), args.reason), psql))
         elif args.action == "record":
             interp = None
             if args.doc_function or args.effects or args.rationale:

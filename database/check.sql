@@ -386,3 +386,75 @@ BEGIN
 
   RAISE NOTICE 'All review checks passed';
 END $$;
+
+-- Defer and reopen (0007).
+DO $$
+DECLARE g UUID := gen_random_uuid(); item INTEGER; waiting INTEGER; msg TEXT;
+BEGIN
+  INSERT INTO core.documents (canonical_identifier, title, record_family, document_type, legal_force, language, language_group_id, jurisdiction_code)
+  VALUES ('TEST/defer', 'Defer Act', 'legislative', 'act', 'binding_law', 'en', g, 'CA');
+  INSERT INTO research.review_items (queue, subject, language_group_id) VALUES ('check', 'Defer Act', g) RETURNING id INTO item;
+  INSERT INTO research.review_items (queue, subject, status) VALUES ('check', 'Waiting subject', 'needs_source') RETURNING id INTO waiting;
+
+  -- D1 a reason and a registered reviewer are required
+  BEGIN PERFORM research.defer_item(item, 'Reviewer A', ' '); RAISE EXCEPTION 'FAIL D1';
+  EXCEPTION WHEN raise_exception THEN GET STACKED DIAGNOSTICS msg = MESSAGE_TEXT; IF msg LIKE 'FAIL%' THEN RAISE; END IF; END;
+  BEGIN PERFORM research.defer_item(item, 'nobody', 'later'); RAISE EXCEPTION 'FAIL D1b';
+  EXCEPTION WHEN raise_exception THEN GET STACKED DIAGNOSTICS msg = MESSAGE_TEXT; IF msg LIKE 'FAIL%' THEN RAISE; END IF; END;
+
+  -- D2 deferring records who, why and when; reopening restores the right status
+  PERFORM research.defer_item(item, 'Reviewer A', 'Waiting for CARE review with partners');
+  ASSERT (SELECT status = 'deferred' AND deferred_by = 'Reviewer A' AND deferred_reason LIKE 'Waiting%' FROM research.review_items WHERE id = item), 'D2 deferred';
+  PERFORM research.reopen_item(item, 'Reviewer B', 'Partners agreed');
+  ASSERT (SELECT status = 'open' AND deferred_reason IS NULL FROM research.review_items WHERE id = item), 'D2 reopened open';
+  PERFORM research.defer_item(waiting, 'Reviewer A', 'Out of scope for now');
+  PERFORM research.reopen_item(waiting, 'Reviewer A', 'Back in scope');
+  ASSERT (SELECT status FROM research.review_items WHERE id = waiting) = 'needs_source', 'D2 reopened waiting';
+  ASSERT (SELECT count(*) FROM research.review_item_events WHERE review_item_id IN (item, waiting)) = 4, 'D2 events logged';
+
+  -- D3 a done item cannot be deferred; an open item cannot be reopened
+  UPDATE research.review_items SET status = 'done' WHERE id = item;
+  BEGIN PERFORM research.defer_item(item, 'Reviewer A', 'x'); RAISE EXCEPTION 'FAIL D3';
+  EXCEPTION WHEN raise_exception THEN GET STACKED DIAGNOSTICS msg = MESSAGE_TEXT; IF msg LIKE 'FAIL%' THEN RAISE; END IF; END;
+  BEGIN PERFORM research.reopen_item(waiting, 'Reviewer A', 'x'); RAISE EXCEPTION 'FAIL D3b';
+  EXCEPTION WHEN raise_exception THEN GET STACKED DIAGNOSTICS msg = MESSAGE_TEXT; IF msg LIKE 'FAIL%' THEN RAISE; END IF; END;
+
+  -- D4 the table itself refuses a deferred item without a reason
+  BEGIN UPDATE research.review_items SET status = 'deferred' WHERE id = waiting; RAISE EXCEPTION 'FAIL D4';
+  EXCEPTION WHEN check_violation THEN NULL; END;
+
+  RAISE NOTICE 'All defer checks passed';
+END $$;
+
+-- Regulation-to-Act links (0008).
+DO $$
+DECLARE a1 UUID; a2 UUID; rg UUID; ai1 UUID; ai2 UUID; ri UUID; ver UUID; r JSONB;
+BEGIN
+  INSERT INTO core.documents (canonical_identifier, title, record_family, document_type, legal_force, language, jurisdiction_code)
+  VALUES ('CA/act/TEST-R1', 'Act one', 'legislative', 'act', 'binding_law', 'en', 'CA') RETURNING id INTO a1;
+  INSERT INTO core.documents (canonical_identifier, title, record_family, document_type, legal_force, language, jurisdiction_code)
+  VALUES ('CA/act/TEST-R2', 'Act two', 'legislative', 'act', 'binding_law', 'en', 'CA') RETURNING id INTO a2;
+  INSERT INTO core.documents (canonical_identifier, title, record_family, document_type, legal_force, language, jurisdiction_code)
+  VALUES ('CA/regulation/TEST-REG', 'Regs', 'legislative', 'regulation', 'binding_law', 'en', 'CA') RETURNING id INTO rg;
+  INSERT INTO legal.instruments (document_id, instrument_type, jurisdiction_code) VALUES (a1, 'act', 'CA') RETURNING id INTO ai1;
+  INSERT INTO legal.instruments (document_id, instrument_type, jurisdiction_code) VALUES (a2, 'act', 'CA') RETURNING id INTO ai2;
+  INSERT INTO legal.instruments (document_id, instrument_type, jurisdiction_code) VALUES (rg, 'regulation', 'CA') RETURNING id INTO ri;
+  INSERT INTO core.document_versions (document_id, version_label, checksum, metadata)
+  VALUES (rg, 'v1', repeat('a', 64), '{"enabling_acts": ["TEST-R1", "TEST-GONE"], "registered_on": "2021-12-13", "current_to": "2025-01-01"}')
+  RETURNING id INTO ver;
+
+  -- G1 a link per named Act that is loaded; unmatched chapters are reported
+  r := legal.link_regulations_to_acts();
+  ASSERT (SELECT count(*) FROM legal.relationships WHERE source_instrument_id = ri AND target_instrument_id = ai1
+            AND relationship_type = 'regulates_under' AND effective_date = '2021-12-13' AND evidence_document_id = rg) = 1, 'G1 link';
+  ASSERT r->'unmatched_chapters_top20' ? 'TEST-GONE', 'G1 unmatched reported';
+  -- G2 relinking writes nothing
+  ASSERT (legal.link_regulations_to_acts()->>'links_written_or_redated')::int = 0, 'G2 idempotent';
+  -- G3 a newer file naming another Act moves the link
+  INSERT INTO core.document_versions (document_id, version_label, checksum, metadata)
+  VALUES (rg, 'v2', repeat('b', 64), '{"enabling_acts": ["TEST-R2"], "registered_on": "2021-12-13", "current_to": "2026-01-01"}');
+  r := legal.link_regulations_to_acts();
+  ASSERT (SELECT array_agg(target_instrument_id) FROM legal.relationships WHERE source_instrument_id = ri) = ARRAY[ai2], 'G3 moved';
+  ASSERT (r->>'links_removed')::int = 1, 'G3 removed count';
+  RAISE NOTICE 'All regulation link checks passed';
+END $$;

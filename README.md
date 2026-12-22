@@ -35,9 +35,11 @@ It documents progress and regression alike: protections that were won, bills tha
 | LEGISinfo connector (federal bills since 1994, EN/FR) | [legisinfo.py](data-engineering/ssfa_ingest/connectors/federal/legisinfo.py), [0005](database/migrations/0005_bills.sql) | Tested and loaded: 7,168 bills (1994–2026) × EN/FR, 14,009 dated stages per language, 10,321 bill-to-Act links (340 enactments and 4,820 amendments per language, across 869 of the 1,092 bills with a public statute chapter; most of the rest are supply Acts, which are not consolidated); list and bill-file dates agree for all 1,263 bills that have both |
 | Curated records (subjects with no bulk source): Constitution Acts 1867 and 1982 and Charter s. 15 as enacted, Persons Case citation; 6 entries waiting for hand-downloaded files | [curated.py](data-engineering/ssfa_ingest/connectors/curated.py), [records.json](research/curated/records.json), [ADR-015](docs/decisions/ADR-015-curated-records.md) | Tested and loaded |
 | Dashboard export (every dataset from one command) | [dashboard.py](data-engineering/ssfa_ingest/dashboard.py) | `make dashboard-export`; the files are then uploaded to the dashboard artifact |
+| Federal regulations (EN and FR) linked to their enabling Acts | [justice_regulations.py](data-engineering/ssfa_ingest/connectors/federal/justice_regulations.py), [ADR-016](docs/decisions/ADR-016-regulations.md) | Tested; Accessible Canada Act and Canada Disability Benefit Act regulations loaded, full set being fetched |
+| Review screen in a browser (`make review-web`) and defer/reopen for queue items | [review_web.py](data-engineering/ssfa_ingest/review_web.py), [0007_defer.sql](database/migrations/0007_defer.sql) | Tested; same database rules as the terminal command |
 | Human review workflow (queue, review packet, rules in the database) | [review.py](data-engineering/ssfa_ingest/review.py), [0006](database/migrations/0006_review.sql), [ADR-014](docs/decisions/ADR-014-human-review-workflow.md) | Tested; first queue seeded; no reviewers registered and no reviews recorded yet |
 | Loader: silver records → Postgres, with version history | [load.py](data-engineering/ssfa_ingest/load.py), [0002](database/migrations/0002_silver_loader.sql), [0003](database/migrations/0003_version_history.sql), [0004](database/migrations/0004_point_in_time.sql) | Tested on throwaway Postgres 17: 212 versions back to 2003, no clashes, reload is a no-op, upgrade path and fresh load give identical timelines |
-| Architecture decision records | [docs/decisions/](docs/decisions/) | ADR-001 to ADR-015 |
+| Architecture decision records | [docs/decisions/](docs/decisions/) | ADR-001 to ADR-016 |
 | AI governance | [AI_GOVERNANCE.md](AI_GOVERNANCE.md) | Draft |
 
 ## Quick start
@@ -78,6 +80,17 @@ make review ARGS="record 19 --reviewer 'Jane Doe' --decision verified --language
 ```
 
 `--tests` takes the five inclusion tests in order, `y` or `n` (methodology §2). The database refuses a verification without all five passed, a domain and a source; a rejection or correction request without notes; and anyone not registered. Add `--function`, `--effects` and `--rationale` to record an impact interpretation; others' interpretations are kept beside it, never replaced. `make review ARGS="seed"` reopens backlog subjects whose record has since been loaded.
+
+To set an item aside with a reason, and bring it back later (both are logged):
+
+```bash
+make review ARGS="defer 2 --reviewer 'Jane Doe' --reason 'Waiting for review with First Nations partners (CARE)'"
+make review ARGS="reopen 2 --reviewer 'Jane Doe' --reason 'Partners ready'"
+```
+
+**Review screen.** `make review-web` opens the same queue in a browser at http://127.0.0.1:8765/, with the record, defer and reopen forms. It calls the same database functions, so the rules are the same, and it never fills in an answer. It answers only on this computer and refuses form posts from other sites. Anyone who can open it can choose any registered name, so start it with `make review-web AS="Jane Doe"` to record under one name only. It is not for putting on a network.
+
+**Regulations.** `make ingest-regulations` fetches every consolidated federal regulation, and `python3 -m ssfa_ingest.cli regulations --acts A-0.6` fetches only those made under the Acts given. After `make db-load`, each one is linked to the Act it is made under ([ADR-016](docs/decisions/ADR-016-regulations.md)).
 
 **Notes for local setup**
 

@@ -40,6 +40,12 @@ class ReviewToolTests(unittest.TestCase):
         self.assertIn("'O''Brien'", sql)
         self.assertIn("'It''s out of scope'", sql)
 
+    def test_defer_and_reopen_need_a_reason(self):
+        with self.assertRaises(rv.ReviewError):
+            rv.item_action_sql("defer", 2, "A", "  ")
+        self.assertEqual(rv.item_action_sql("reopen", 2, "A", "It's time"),
+                         "SELECT research.reopen_item(2, 'A', 'It''s time');")
+
     def test_every_mapped_subject_is_in_the_backlog(self):
         backlog = {r["priority"] for r in csv.DictReader(open(ROOT / "research/backlog/seed_backlog.csv", encoding="utf-8"))}
         mapping = list(csv.DictReader(open(ROOT / "research/backlog/backlog_documents.csv", encoding="utf-8")))

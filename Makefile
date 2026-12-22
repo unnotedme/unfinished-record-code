@@ -3,7 +3,7 @@ COMPOSE ?= docker compose
 -include .env
 export
 
-.PHONY: up down test db-migrate db-check psql ingest ingest-history ingest-pit db-load upload ingest-legisinfo review ingest-curated dashboard-export
+.PHONY: up down test db-migrate db-check psql ingest ingest-history ingest-pit db-load upload ingest-legisinfo review ingest-curated dashboard-export review-web ingest-regulations
 
 DATA ?= .data
 
@@ -65,4 +65,12 @@ ingest-curated:
 
 # Export the dashboard's datasets from the database (then upload them to the dashboard artifact).
 dashboard-export:
-	PYTHONPATH=data-engineering python3 -m ssfa_ingest.cli dashboard-export
+	PYTHONPATH=data-engineering python3 -m ssfa_ingest.cli dashboard-export review-web ingest-regulations
+
+# The review screen in a browser: http://127.0.0.1:8765/ (add AS="Your Name" to record under one name only).
+review-web:
+	PYTHONPATH=data-engineering $(PY) -m ssfa_ingest.cli review web $(if $(AS),--as "$(AS)")
+
+# Every consolidated federal regulation, EN and FR (about 7,800 files, an hour at the polite rate).
+ingest-regulations:
+	PYTHONPATH=data-engineering $(PY) -m ssfa_ingest.cli regulations --all --out $(DATA)
