@@ -271,6 +271,8 @@ class Site:
 <meta property="og:description" content="{esc(t["meta_description"])}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{"fr_CA" if lang == "fr" else "en_CA"}">
+<link rel="icon" href="{self.base}assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{self.base}assets/apple-touch-icon.png">
 <link rel="stylesheet" href="{self.base}assets/site.css">
 <link rel="alternate" hreflang="{other}" href="{esc(alt)}">
 <link rel="alternate" type="application/atom+xml" title="{esc(t["feed_title"])} · {esc(t["site"])}" href="{self.base}{lang}/feed.xml">
@@ -1874,7 +1876,7 @@ class Site:
         html_ = f"""<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{robots}
-<title>{esc(en["site"])}</title><link rel="stylesheet" href="{self.base}assets/site.css"></head>
+<title>{esc(en["site"])}</title><link rel="icon" href="{self.base}assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{self.base}assets/apple-touch-icon.png"><link rel="stylesheet" href="{self.base}assets/site.css"></head>
 <body class="door"><main id="main">
 <h1>{esc(en["site"])}</h1>
 <div class="door-choices">

@@ -83,6 +83,15 @@ class SiteTests(unittest.TestCase):
                      "en/regulations/SOR-1", "fr/reglements/SOR-1", "en/timeline", "fr/chronologie", "en/about", "fr/a-propos"):
             self.assertTrue((out / path / "index.html").exists(), path)
 
+    def test_every_page_has_the_tab_icon(self):
+        out = self.build()
+        for page in (out / "index.html", out / "404.html", out / "en/index.html", out / "fr/lois/T-1/index.html"):
+            html = page.read_text(encoding="utf-8")
+            self.assertIn('<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">', html, page)
+            self.assertIn('<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">', html, page)
+        self.assertTrue((out / "assets/favicon.svg").exists())
+        self.assertTrue((out / "assets/apple-touch-icon.png").exists())
+
     def test_ruler_labels_never_share_a_row_when_they_would_touch(self):
         site = Site(self.data, data_root=self.root, out=Path(self.tmp.name) / "ruler", today=date(2026, 12, 22))
         html = site.ruler([(1900, 1)], "fr", "x", highlights=[(1867, "AANB"), (1982, "Charte"), (1985, "art. 15 en vigueur"),
