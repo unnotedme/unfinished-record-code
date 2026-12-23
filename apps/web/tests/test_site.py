@@ -1,3 +1,5 @@
+import re
+from html import unescape as html_unescape
 import tempfile
 import unittest
 from datetime import date
@@ -79,6 +81,16 @@ class SiteTests(unittest.TestCase):
         for path in ("en", "fr", "en/acts/T-1", "fr/lois/T-1", "en/acts/T-1/text", "fr/lois/T-1/texte",
                      "en/regulations/SOR-1", "fr/reglements/SOR-1", "en/timeline", "fr/chronologie", "en/about", "fr/a-propos"):
             self.assertTrue((out / path / "index.html").exists(), path)
+
+    def test_ruler_labels_never_share_a_row_when_they_would_touch(self):
+        site = Site(self.data, data_root=self.root, out=Path(self.tmp.name) / "ruler", today=date(2026, 12, 22))
+        html = site.ruler([(1900, 1)], "fr", "x", highlights=[(1867, "AANB"), (1982, "Charte"), (1985, "art. 15 en vigueur"),
+                                                              (2019, "Loi canadienne sur l'accessibilité")])
+        tops = {html_unescape(text): top for top, text in re.findall(r'class="hl-label" style="[^"]*;top:([\d.]+)rem">([^<]+)<', html)}
+        # the three late labels overlap in width, so each gets its own row; the 1867 label shares the first row
+        self.assertEqual(len({tops["Charte, 1982"], tops["art. 15 en vigueur, 1985"], tops["Loi canadienne sur l'accessibilité, 2019"]}), 3)
+        self.assertEqual(tops["AANB, 1867"], "0.00")
+        self.assertIn("--rows:3", html)
 
     def test_titles_and_law_text_are_escaped(self):
         out = self.build()

@@ -59,9 +59,8 @@ ul.cites { columns: 12rem; padding-left: 1.1rem; font-family: var(--sans); font-
 .ruler .tick { stroke: var(--green); stroke-width: 2.4; }
 .ruler .today { fill: var(--red); }
 .ruler .hl { stroke: var(--ink); stroke-width: 1.5; }
-.hl-row { position: relative; height: 2.9rem; margin-top: .1rem; }
+.hl-row { position: relative; height: calc(var(--rows, 2) * 1.35rem + .2rem); margin-top: .1rem; }
 .hl-label { position: absolute; font: .85rem/1.2 var(--sans); color: var(--ink); white-space: nowrap; }
-.hl-label.row0 { top: 0; } .hl-label.row1 { top: 1.35rem; }
 .ruler figcaption { display: flex; justify-content: space-between; gap: 1rem; font: .9rem/1.4 var(--sans); color: var(--muted); margin-top: .5rem; }
 .ruler .cap-mid { text-align: center; flex: 1; }
 .ruler .cap-end { color: var(--red); text-align: right; }

@@ -274,6 +274,10 @@ class Site:
         self.written += 1
 
     # -- shared pieces ------------------------------------------------------
+    # estimates for placing ruler labels: .85rem sans text, about 7.5px a character (rounded up), and the
+    # narrowest content width at which labels sit beside the ruler (the 40rem breakpoint less page margins)
+    LABEL_CHAR_PX, LABEL_GAP_PX, LABEL_MIN_WIDTH_PX = 8, 14, 600
+
     def ruler(self, marks: list[tuple[float, int]], lang: str, label: str, *, highlights: list[tuple[float, str]] = (),
               start: int = RULER_START) -> str:
         """The distance ruler: one tick per year with something in it, taller for more; the right end is today."""
@@ -286,17 +290,26 @@ class Site:
         for year, n in marks:
             h = 10 + 70 * (n / top) ** 0.5
             ticks.append(f'<line x1="{x(year):.1f}" x2="{x(year):.1f}" y1="{96 - h:.1f}" y2="96" class="tick"/>')
-        hl_lines, hl_labels = [], []
-        for i, (year, text) in enumerate(sorted(highlights)):
+        hl_lines, hl_labels, rows_end = [], [], []
+        for year, text in sorted(highlights):
             hx = x(year)
             pct = hx / width * 100
             hl_lines.append(f'<line x1="{hx:.1f}" x2="{hx:.1f}" y1="98" y2="108" class="hl"/>')
-            # labels are HTML so they never stretch; alternate rows keep neighbours apart
-            side = "left" if pct < 50 else "right"
-            pos = f"left:{pct:.2f}%" if side == "left" else f"right:{100 - pct:.2f}%"
-            hl_labels.append(f'<span class="hl-label row{i % 2}" style="{pos}">{esc(text)}, {int(year)}</span>')
+            # labels are HTML so they never stretch. Each goes on the first row where it does not touch a neighbour,
+            # judged by its estimated width on the narrowest screen that shows labels beside the ruler (narrower ones stack them)
+            content = f"{text}, {int(year)}"
+            extent = (len(content) * self.LABEL_CHAR_PX + self.LABEL_GAP_PX) / self.LABEL_MIN_WIDTH_PX * 100
+            left, right = (pct, pct + extent) if pct < 50 else (pct - extent, pct)
+            row = next((r for r, end in enumerate(rows_end) if left >= end), len(rows_end))
+            if row == len(rows_end):
+                rows_end.append(right)
+            else:
+                rows_end[row] = right
+            pos = f"left:{pct:.2f}%" if pct < 50 else f"right:{100 - pct:.2f}%"
+            hl_labels.append(f'<span class="hl-label" style="{pos};top:{row * 1.35:.2f}rem">{esc(content)}</span>')
         labels = hl_lines
-        label_row = f'<div class="hl-row" aria-hidden="true">{"".join(hl_labels)}</div>' if hl_labels else ""
+        label_row = (f'<div class="hl-row" style="--rows:{len(rows_end)}" aria-hidden="true">{"".join(hl_labels)}</div>'
+                     if hl_labels else "")
         return f"""<figure class="ruler">
 <svg viewBox="0 0 {width} {height}" role="img" aria-label="{esc(label)}" preserveAspectRatio="none">
 <line x1="{pad}" x2="{width - pad}" y1="96" y2="96" class="base"/>
