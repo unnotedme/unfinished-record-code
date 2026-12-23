@@ -124,6 +124,10 @@ class SiteTests(unittest.TestCase):
         self.assertIn("Interprétation gestuelle", self.read(out, "fr/chronologie"))
         cat = self.read(out, "en/categories/dei-05")
         self.assertIn("Historical laws and court decisions", cat)
+        self.assertIn("waiting for the project lead", cat)
+        hist["meta"]["categories_approved_on"] = "2026-12-23"
+        out = self.build(taxonomy={"DEI-03": {"en": "Disability", "fr": "Handicap"}, "DEI-05": {"en": "Race", "fr": "Race"}})
+        self.assertIn("approved by the project lead", self.read(out, "en/categories/dei-05"))
         self.assertIn(">Historical laws<", self.read(out, "en/explore"))
 
     def test_site_structure_groups_and_home_sections(self):

@@ -726,7 +726,8 @@ class Site:
                 body.append(f'<h2>{esc(t["categories_others"])}</h2>')
                 body.append(table([row(c, [esc(t["types"].get(kind(c), kind(c))), esc(self.canonical_year(c) or "")]) for c in others],
                                   [t["col_title"], t["col_type"], t["col_year"]], t["categories_others"]))
-                body.append(f'<p class="quiet">{esc(t["categories_others_note"])}</p>')
+                approved = all((self.pick(c, lang)[0].get("meta") or {}).get("categories_approved_on") for c in others)
+                body.append(f'<p class="quiet">{esc(t["categories_others_approved" if approved else "categories_others_note"])}</p>')
             body.append(f'<p class="quiet">{esc(t["categories_note"])}</p>')
             crumbs = [(t["nav"]["categories"], self.url(lang, "categories"))]
             self.write(self.url(lang, "categories", code.lower()),

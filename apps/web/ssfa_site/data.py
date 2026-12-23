@@ -24,7 +24,11 @@ SELECT jsonb_build_object(
                      'retrieved', s.retrieved_at::date) ORDER BY s.retrieved_at DESC), '[]')
                 FROM core.document_sources s WHERE s.document_id = d.id AND s.source_id <> 'legisinfo'),
   'meta', (SELECT v.metadata - 'sections' FROM core.document_versions v WHERE v.document_id = d.id
-            ORDER BY v.metadata->>'current_to' DESC NULLS LAST, v.published_at DESC NULLS LAST, v.id LIMIT 1),
+            ORDER BY v.metadata->>'current_to' DESC NULLS LAST, v.published_at DESC NULLS LAST,
+                     -- undated versions (records entered by hand): the one read most recently
+                     (SELECT max(ss.retrieved_at) FROM core.document_sources s JOIN audit.source_snapshots ss
+                        ON ss.source_id = s.source_id AND ss.source_identifier = s.source_identifier AND ss.checksum = v.checksum
+                       WHERE s.document_id = v.document_id) DESC NULLS LAST, v.id LIMIT 1),
   'versions', (SELECT COALESCE(jsonb_agg(jsonb_build_object('n', lv.version_number, 'from', lv.valid_from, 'to', lv.valid_to,
                       'precision', lv.valid_from_precision, 'file', f.file_uri) ORDER BY lv.valid_from, lv.version_number), '[]')
                  FROM legal.instruments i JOIN legal.legal_versions lv ON lv.instrument_id = i.id AND lv.superseded_at IS NULL

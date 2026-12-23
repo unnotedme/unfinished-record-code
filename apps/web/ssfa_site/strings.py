@@ -958,6 +958,7 @@ for _lang, _w in {
         "cited_source_hist": "Listed from",
         "categories_others": "Historical laws and court decisions",
         "categories_others_note": "Categories for these records are suggested from the cited pages and are waiting for the project lead's approval.",
+        "categories_others_approved": "Categories for these records were suggested from the cited pages and approved by the project lead.",
     },
     "fr": {
         "historical_title": "Lois historiques",
@@ -970,6 +971,7 @@ for _lang, _w in {
         "cited_source_hist": "Inscrite d'après",
         "categories_others": "Lois historiques et décisions judiciaires",
         "categories_others_note": "Les catégories de ces textes sont suggérées d'après les pages citées et attendent l'approbation du responsable du projet.",
+        "categories_others_approved": "Les catégories de ces textes ont été suggérées d'après les pages citées et approuvées par le responsable du projet.",
     },
 }.items():
     T[_lang].update(_w)
