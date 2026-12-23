@@ -267,6 +267,12 @@ class SiteTests(unittest.TestCase):
         out = self.build(coverage=coverage.load())
         self.assertEqual(check(out), [])
         page = self.read(out, "en/coverage")
+        # the same clickable map, opening on automated reading
+        self.assertEqual(page.count('<a class="tile '), 13)
+        self.assertIn('data-start="access"', page)
+        self.assertIn('<input type="radio" name="jmap-mode" value="access" checked>', page)
+        self.assertIn('<a class="tile st-warn" href="/en/jurisdictions/qc/"', page)   # Quebec refused automated reading
+        self.assertIn('src="/assets/jmap.js"', page)
         self.assertIn("<h1>Research coverage</h1>", page)
         self.assertIn('<a href="https://www.bclaws.gov.bc.ca/">BC Laws</a> <span class="quiet">(pilot)</span>', page)
         self.assertIn('<span class="cov cov-blocked">Refused</span>', page)            # LégisQuébec turned automated reading away

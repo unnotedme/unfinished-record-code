@@ -21,7 +21,7 @@
     });
     legends.forEach(function (l) { l.hidden = l.getAttribute("data-mode") !== mode; });
     var q = new URLSearchParams(location.search);
-    if (mode === "listed") q.delete("show"); else q.set("show", mode);
+    if (mode === (map.getAttribute("data-start") || "listed")) q.delete("show"); else q.set("show", mode);
     history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
   }
 
