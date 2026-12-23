@@ -44,7 +44,8 @@ It documents progress and regression alike: protections that were won, bills tha
 | History of rights: filterable timeline of Acts, changes, constitutional texts and court decisions, with openly licensed images | [research/history/](research/history/images.json), [ADR-020](docs/decisions/ADR-020-history-and-images.md) | Built; 11 images |
 | Law pages as research profiles: at a glance, the law's own purpose section, its parts, provenance; full sourced profile for the Accessible Canada Act | [research/profiles/](research/profiles/README.md), [ADR-019](docs/decisions/ADR-019-ai-research.md) | Built; 1 full profile (pilot) |
 | Research coverage: provincial, territorial and pilot city sources registered, with what was checked and collected | [research/source-register/coverage.csv](research/source-register/coverage.csv), [ADR-021](docs/decisions/ADR-021-provincial-municipal-coverage.md) | Registered; nothing provincial collected yet |
-| Architecture decision records | [docs/decisions/](docs/decisions/) | ADR-001 to ADR-021 |
+| Jurisdiction pages for every province and territory; laws listed by link when their text cannot be copied; five access models | [research/external/records.csv](research/external/records.csv), [ADR-022](docs/decisions/ADR-022-access-models-and-linked-records.md) | Built; 6 laws and 5 agencies listed for the NS, ON and BC pilot |
+| Architecture decision records | [docs/decisions/](docs/decisions/) | ADR-001 to ADR-022 |
 | AI governance | [AI_GOVERNANCE.md](AI_GOVERNANCE.md) | Draft |
 
 ## Quick start

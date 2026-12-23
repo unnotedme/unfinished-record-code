@@ -8,11 +8,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 REGISTER = ROOT / "research" / "source-register" / "coverage.csv"
 JURISDICTIONS = ROOT / "research" / "taxonomy" / "jurisdictions.csv"
+EXTERNAL = ROOT / "research" / "external" / "records.csv"
 ALLOWED = {"level": {"provincial", "territorial", "municipal"}, "pilot": {"yes", "no"},
-           "access": {"ok", "blocked", "unavailable"}, "terms": {"read", "not_read"}, "collected": {"yes", "partial", "no"}}
+           "access": {"ok", "blocked", "unavailable"}, "terms": {"read", "not_read"}, "collected": {"yes", "partial", "no"},
+           "model": {"A", "B", "C", "D", "E"}}
+KINDS = {"act", "regulation", "bylaw", "policy", "commission", "tribunal"}
 
 
-def load(register: Path = REGISTER, jurisdictions: Path = JURISDICTIONS) -> dict:
+def load(register: Path = REGISTER, jurisdictions: Path = JURISDICTIONS, external: Path = EXTERNAL) -> dict:
     if not register.exists():
         return {}
     names = {r["code"]: r for r in csv.DictReader(jurisdictions.open(encoding="utf-8"))}
@@ -25,4 +28,12 @@ def load(register: Path = REGISTER, jurisdictions: Path = JURISDICTIONS) -> dict
             raise ValueError(f"coverage.csv {r['id']}: unknown jurisdiction {r['jurisdiction']}")
         if not r["url"].startswith("https://"):
             raise ValueError(f"coverage.csv {r['id']}: url must be https")
-    return {"rows": rows, "jurisdictions": names}
+    linked = []
+    if external.exists():
+        for r in csv.DictReader(external.open(encoding="utf-8")):
+            if r["kind"] not in KINDS:
+                raise ValueError(f"records.csv {r['id']}: kind must be one of {sorted(KINDS)}")
+            if r["jurisdiction"] not in names or not r["url"].startswith("https://") or not r["checked"]:
+                raise ValueError(f"records.csv {r['id']}: needs a known jurisdiction, an https url and a checked date")
+            linked.append(r)
+    return {"rows": rows, "jurisdictions": names, "linked": linked}

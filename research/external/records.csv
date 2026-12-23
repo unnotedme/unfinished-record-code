@@ -1,0 +1,12 @@
+id,jurisdiction,kind,title_en,title_fr,citation_en,citation_fr,url,current_to,checked,notes
+NS-human-rights-act,NS,act,Human Rights Act,,"R.S.N.S. 1989, c. 214",,https://nslegislature.ca/sites/default/files/legc/statutes/human%20rights.pdf,,2026-12-22,Title and chapter read from the Legislature's consolidated PDF.
+NS-accessibility-act,NS,act,Accessibility Act,,"S.N.S. 2017, c. 2",,https://nslegislature.ca/sites/default/files/legc/statutes/accessibility.pdf,,2026-12-22,Title and chapter read from the Legislature's consolidated PDF.
+ON-human-rights-code,ON,act,Human Rights Code,Code des droits de la personne,"R.S.O. 1990, c. H.19","L.R.O. 1990, chap. H.19",https://www.ontario.ca/laws/statute/90h19,2026-12-09,2026-12-22,e-Laws currency date as shown on the page.
+ON-aoda,ON,act,"Accessibility for Ontarians with Disabilities Act, 2005","Loi de 2005 sur l'accessibilité pour les personnes handicapées de l'Ontario","S.O. 2005, c. 11","L.O. 2005, chap. 11",https://www.ontario.ca/laws/statute/05a11,2026-12-09,2026-12-22,e-Laws currency date as shown on the page.
+BC-human-rights-code,BC,act,Human Rights Code,,"R.S.B.C. 1996, c. 210",,https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/00_96210_01,2026-12-15,2026-12-22,Currency date as shown by BC Laws.
+BC-accessible-bc-act,BC,act,Accessible British Columbia Act,,"S.B.C. 2021, c. 19",,https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/21019,2026-12-15,2026-12-22,Currency date as shown by BC Laws.
+NS-hrc,NS,commission,Nova Scotia Human Rights Commission,,,,https://humanrights.novascotia.ca/,,2026-12-22,
+ON-ohrc,ON,commission,Ontario Human Rights Commission,Commission ontarienne des droits de la personne,,,https://www.ohrc.on.ca/en,,2026-12-22,
+ON-hrto,ON,tribunal,Human Rights Tribunal of Ontario,Tribunal des droits de la personne de l'Ontario,,,https://tribunalsontario.ca/hrto/,,2026-12-22,
+BC-bchrt,BC,tribunal,BC Human Rights Tribunal,,,,https://www.bchrt.bc.ca/,,2026-12-22,
+BC-ohrc,BC,commission,BC's Office of the Human Rights Commissioner,,,,https://bchumanrights.ca/,,2026-12-22,

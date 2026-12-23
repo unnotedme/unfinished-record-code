@@ -276,10 +276,27 @@ class SiteTests(unittest.TestCase):
         self.assertIn("<h1>Couverture de la recherche</h1>", fr)
         self.assertIn("Colombie-Britannique", fr)
 
+    def test_jurisdiction_pages_list_laws_by_link_without_copying_them(self):
+        from ssfa_site import coverage
+        out = self.build(coverage=coverage.load())
+        self.assertEqual(check(out), [])
+        index = self.read(out, "en/jurisdictions")
+        self.assertIn('<a href="/en/jurisdictions/ns/">Nova Scotia</a>', index)
+        self.assertIn("<dt>D. Link only</dt>", index)
+        ns = self.read(out, "en/jurisdictions/ns")
+        self.assertIn('<a href="https://nslegislature.ca/sites/default/files/legc/statutes/accessibility.pdf">Accessibility Act</a>', ns)
+        self.assertIn("S.N.S. 2017, c. 2", ns)
+        self.assertIn("Nova Scotia Human Rights Commission", ns)
+        self.assertIn("Halifax Regional Municipality", ns)
+        self.assertIn("have not been researched yet", self.read(out, "en/jurisdictions/sk"))
+        on = self.read(out, "fr/competences/on")
+        self.assertIn("Code des droits de la personne", on)                       # official French title
+        self.assertIn('lang="en">Human Rights Code</a>', self.read(out, "fr/competences/bc"))   # no official French title
+
     def test_coverage_register_rejects_unknown_values(self):
         from ssfa_site import coverage
         bad = self.root / "bad.csv"
-        bad.write_text(coverage.REGISTER.read_text(encoding="utf-8").replace(",ok,not_read,no,Pilot jurisdiction.", ",maybe,not_read,no,Pilot jurisdiction.", 1), encoding="utf-8")
+        bad.write_text(coverage.REGISTER.read_text(encoding="utf-8").replace(",ok,not_read,no,D,", ",maybe,not_read,no,D,", 1), encoding="utf-8")
         with self.assertRaises(ValueError):
             coverage.load(bad)
 

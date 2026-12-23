@@ -271,3 +271,7 @@ table.coverage td, table.coverage th { vertical-align: top; }
 .cov::before { content: ""; display: inline-block; width: .7em; height: .7em; margin-right: .35em; border-radius: 50%; border: 2px solid currentColor; vertical-align: -.05em; }
 .cov-yes::before, .cov-ok::before, .cov-read::before { background: currentColor; }
 .cov-partial::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+dl.models { max-width: var(--measure); }
+dl.models dt { font: 600 1rem var(--sans); margin-top: .75rem; }
+dl.models dd { margin: .2rem 0 0; }
+td.nowrap { white-space: nowrap; }
