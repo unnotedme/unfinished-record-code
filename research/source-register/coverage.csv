@@ -1,0 +1,17 @@
+id,jurisdiction,level,municipality,name_en,name_fr,url,records,pilot,access,terms,collected,notes
+AB-laws,AB,provincial,,Alberta King's Printer,Imprimeur du Roi de l'Alberta,https://kings-printer.alberta.ca/,acts regulations,no,unavailable,not_read,no,Returned 503 (temporarily unavailable) on 2026-12-22.
+BC-laws,BC,provincial,,BC Laws,BC Laws,https://www.bclaws.gov.bc.ca/,acts regulations,yes,ok,not_read,no,Pilot jurisdiction.
+MB-laws,MB,provincial,,Manitoba Laws,Lois du Manitoba,https://web2.gov.mb.ca/laws/,acts regulations,no,ok,not_read,no,Statutes are enacted in English and French.
+NB-laws,NB,provincial,,Acts and Regulations of New Brunswick,Lois et règlements du Nouveau-Brunswick,https://laws.gnb.ca/,acts regulations,no,ok,not_read,no,Statutes are enacted in English and French.
+NL-laws,NL,provincial,,House of Assembly of Newfoundland and Labrador: Legislation,Assemblée législative de Terre-Neuve-et-Labrador : lois,https://www.assembly.nl.ca/Legislation/,acts regulations,no,ok,not_read,no,
+NS-laws,NS,provincial,,Nova Scotia Legislature: consolidated public statutes,Assemblée législative de la Nouvelle-Écosse : lois publiques codifiées,https://nslegislature.ca/legislative-business/consolidated-public-statutes,acts regulations bills,yes,ok,read,no,"Pilot jurisdiction. Crown copyright terms read 2026-12-22 (see sources.csv, ns-legislature). The Legislature also publishes an index of private and local Acts."
+ON-laws,ON,provincial,,Ontario e-Laws,Lois-en-ligne de l'Ontario,https://www.ontario.ca/laws,acts regulations,yes,ok,not_read,no,Pilot jurisdiction.
+PE-laws,PE,provincial,,Prince Edward Island legislation,Lois de l'Île-du-Prince-Édouard,https://www.princeedwardisland.ca/en/legislation,acts regulations,no,ok,not_read,no,
+QC-laws,QC,provincial,,LégisQuébec,LégisQuébec,https://www.legisquebec.gouv.qc.ca/,acts regulations,no,blocked,not_read,no,Statutes are enacted in French and English. Not open to automated reading on 2026-12-22 (403).
+SK-laws,SK,provincial,,Publications Saskatchewan,Publications Saskatchewan,https://publications.saskatchewan.ca/,acts regulations,no,ok,not_read,no,
+NT-laws,NT,territorial,,Northwest Territories legislation,Lois des Territoires du Nord-Ouest,https://www.justice.gov.nt.ca/en/legislation/,acts regulations,no,unavailable,not_read,no,Timed out (504) on 2026-12-22.
+NU-laws,NU,territorial,,Nunavut Legislation,Lois du Nunavut,https://www.nunavutlegislation.ca/,acts regulations,no,blocked,not_read,no,Not open to automated reading on 2026-12-22 (403).
+YT-laws,YT,territorial,,Yukon laws,Lois du Yukon,https://laws.yukon.ca/,acts regulations,no,blocked,not_read,no,Not open to automated reading on 2026-12-22 (403).
+NS-halifax,NS,municipal,Halifax Regional Municipality,Halifax by-laws,Règlements municipaux d'Halifax,https://www.halifax.ca/city-hall/legislation-by-laws,bylaws,yes,ok,not_read,no,Pilot city.
+ON-toronto,ON,municipal,City of Toronto,Toronto by-laws and Municipal Code,Règlements et code municipal de Toronto,https://www.toronto.ca/city-government/by-laws-municipal-code/,bylaws,yes,ok,not_read,no,"Pilot city. The by-law status registry also covers former municipalities' by-laws, some from the 1800s."
+BC-vancouver,BC,municipal,City of Vancouver,Vancouver by-laws,Règlements municipaux de Vancouver,https://vancouver.ca/your-government/find-a-bylaw.aspx,bylaws,yes,blocked,not_read,no,Pilot city. Not open to automated reading on 2026-12-22 (403).

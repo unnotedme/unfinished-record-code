@@ -78,7 +78,8 @@ class Site:
                  site_url: str | None = None, issues_repo: str | None = None,
                  categories: dict[str, list[str]] | None = None, taxonomy: dict[str, dict[str, str]] | None = None,
                  no_inherit: set[str] | None = None, images: list[dict] | None = None, images_dir: Path | None = None,
-                 profiles: dict[str, dict] | None = None):
+                 profiles: dict[str, dict] | None = None, coverage: dict | None = None):
+        self.coverage = coverage or {}
         self.profiles = profiles or {}
         self._facts: dict[tuple[str, str], dict] = {}
         self.images = images or []
@@ -200,7 +201,7 @@ class Site:
         other = t["other_lang_code"]
         nav = "".join(
             f'<li><a href="{self.url(lang, key)}"{" aria-current=\"page\"" if section == key and not crumbs else ""}>{esc(label)}</a></li>'
-            for key, label in t["nav"].items())
+            for key, label in t["nav"].items() if key != "coverage" or self.coverage)
         crumb_html = ""
         if crumbs:
             items = [f'<li><a href="{self.url(lang)}">{esc(t["home"])}</a></li>']
@@ -990,6 +991,46 @@ class Site:
         other = t["other_lang_code"]
         self.write(self.url(lang, "methods"), self.page(lang, t["methods_title"], body, alt=self.url(other, "methods"), section="methods"))
 
+    def coverage_page(self, lang: str) -> None:
+        t = T[lang]
+        cov, c = self.coverage, self.counts()
+        J = cov["jurisdictions"]
+        name = lambda code: J[code]["name_" + lang]
+        status = lambda kind, v: f'<span class="cov cov-{v}">{esc(t[kind][v])}</span>'
+        laws = [r for r in cov["rows"] if r["level"] != "municipal"]
+        cities = [r for r in cov["rows"] if r["level"] == "municipal"]
+        src = lambda r: f'<a href="{esc(r["url"])}">{esc(r["name_" + lang])}</a>' + (f' <span class="quiet">({esc(t["cov_pilot"])})</span>' if r["pilot"] == "yes" and r["level"] != "municipal" else "")
+        fed = (f'<tr><th scope="row">{esc(t["cov_federal_row"])}</th><td><a href="https://laws-lois.justice.gc.ca/">{esc(t["cov_federal_src"])}</a></td>'
+               f'<td>{status("cov_access", "ok")}</td><td>{status("cov_terms", "read")}</td>'
+               f'<td>{status("cov_collected", "yes")} <span class="quiet">{esc(t["cov_federal_val"].format(acts=num(c["acts"], lang), regs=num(c["regs"], lang), versions=num(c["versions"], lang)))}</span></td></tr>')
+        rows = "".join(f'<tr><th scope="row">{esc(name(r["jurisdiction"]))}</th><td>{src(r)}</td><td>{status("cov_access", r["access"])}</td>'
+                       f'<td>{status("cov_terms", r["terms"])}</td><td>{status("cov_collected", r["collected"])}</td></tr>' for r in laws)
+        head = (f'<thead><tr><th scope="col">{{first}}</th><th scope="col">{esc(t["col_source"])}</th><th scope="col">{esc(t["col_access"])}</th>'
+                f'<th scope="col">{esc(t["col_terms"])}</th><th scope="col">{esc(t["col_collected"])}</th></tr></thead>')
+        city_rows = "".join(f'<tr><th scope="row">{esc(r["municipality"])} <span class="quiet">({esc(name(r["jurisdiction"]))})</span></th><td>{src(r)}</td>'
+                            f'<td>{status("cov_access", r["access"])}</td><td>{status("cov_terms", r["terms"])}</td><td>{status("cov_collected", r["collected"])}</td></tr>'
+                            for r in cities)
+        cell = lambda v: f'<td>{status("cov_collected", v)}</td>' if v in ("yes", "partial", "no") else '<td class="quiet">—</td>'
+        kinds = "".join(f'<tr><th scope="row">{esc(k[0])}</th>{cell(k[1])}{cell(k[2])}{cell(k[3])}</tr>' for k in t["cov_kinds"])
+        collected = 1 + sum(1 for code in J if J[code]["level"] in ("provincial", "territorial") and any(r["jurisdiction"] == code and r["collected"] != "no" for r in laws))
+        total = sum(1 for code in J if J[code]["level"] in ("federal", "provincial", "territorial"))
+        summary = t["cov_summary"].format(collected=num(collected, lang), total=num(total, lang), registered=num(len(laws), lang),
+                                          readable=num(sum(r["access"] == "ok" for r in laws), lang), terms=num(sum(r["terms"] == "read" for r in laws), lang),
+                                          cities=num(len(cities), lang))
+        body = (f'<h1>{esc(t["cov_title"])}</h1><p class="lede">{esc(t["cov_intro"])}</p><p class="cov-summary">{esc(summary)}</p>'
+                f'<h2>{esc(t["cov_juris_h"])}</h2><p>{esc(t["cov_juris_intro"])}</p>'
+                f'<div class="table-wrap"><table class="coverage"><caption class="sr">{esc(t["cov_juris_h"])}</caption>{head.format(first=esc(t["col_jurisdiction"]))}<tbody>{fed}{rows}</tbody></table></div>'
+                f'<p class="quiet">{esc(t["cov_checked"].format(date=fmt_date("2026-12-22", lang)))}</p>'
+                f'<h2>{esc(t["cov_cities_h"])}</h2><p>{esc(t["cov_cities_intro"])}</p>'
+                f'<div class="table-wrap"><table class="coverage"><caption class="sr">{esc(t["cov_cities_h"])}</caption>{head.format(first=esc(t["col_city"]))}<tbody>{city_rows}</tbody></table></div>'
+                f'<h2>{esc(t["cov_kinds_h"])}</h2><p>{esc(t["cov_kinds_intro"])}</p>'
+                f'<div class="table-wrap"><table class="coverage"><caption class="sr">{esc(t["cov_kinds_h"])}</caption><thead><tr><th scope="col">{esc(t["col_kind"])}</th>'
+                f'<th scope="col">{esc(t["col_federal"])}</th><th scope="col">{esc(t["col_prov"])}</th><th scope="col">{esc(t["col_muni"])}</th></tr></thead><tbody>{kinds}</tbody></table></div>'
+                f'<p class="quiet">{esc(t["cov_kinds_note"])}</p>'
+                f'<p>{esc(t["cov_methods"])} <a href="{self.url(lang, "methods")}">{esc(t["methods_title"])}</a>.</p>')
+        other = t["other_lang_code"]
+        self.write(self.url(lang, "coverage"), self.page(lang, t["cov_title"], body, alt=self.url(other, "coverage"), section="coverage"))
+
     def about(self, lang: str) -> None:
         t = T[lang]
         body = (f'<h1>{esc(t["about_title"])}</h1><p class="lede">{esc(t["about_methods"])} <a href="{self.url(lang, "methods")}">{esc(t["methods_title"])}</a></p>'
@@ -1067,6 +1108,8 @@ class Site:
             self.timeline(lang)
             self.sources_page(lang)
             self.methods(lang)
+            if self.coverage:
+                self.coverage_page(lang)
             self.about(lang)
             self.report(lang)
             for canonical in self.groups:

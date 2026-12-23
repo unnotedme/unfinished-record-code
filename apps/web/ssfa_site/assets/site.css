@@ -263,3 +263,11 @@ blockquote.purpose p { margin: 0; }
 .decade-strip li.none .track { border-bottom: 1px dashed var(--muted); }
 .history-filters label { max-width: 100%; min-width: 0; }
 .history-filters select, .history-filters input[type=search] { max-width: 100%; }
+
+/* research coverage */
+.cov-summary { font: 600 1.05rem/1.5 var(--sans); max-width: var(--measure); }
+table.coverage td, table.coverage th { vertical-align: top; }
+.cov { font: 600 .9rem/1.4 var(--sans); white-space: nowrap; }
+.cov::before { content: ""; display: inline-block; width: .7em; height: .7em; margin-right: .35em; border-radius: 50%; border: 2px solid currentColor; vertical-align: -.05em; }
+.cov-yes::before, .cov-ok::before, .cov-read::before { background: currentColor; }
+.cov-partial::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }

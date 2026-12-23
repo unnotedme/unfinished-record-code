@@ -262,6 +262,27 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(purpose(xml)[0], "2")
         self.assertIsNone(purpose(ACT_XML.format(lang="en").encode()))
 
+    def test_coverage_page_lists_sources_checks_and_gaps(self):
+        from ssfa_site import coverage
+        out = self.build(coverage=coverage.load())
+        self.assertEqual(check(out), [])
+        page = self.read(out, "en/coverage")
+        self.assertIn("<h1>Research coverage</h1>", page)
+        self.assertIn('<a href="https://www.bclaws.gov.bc.ca/">BC Laws</a> <span class="quiet">(pilot)</span>', page)
+        self.assertIn('<span class="cov cov-blocked">Refused</span>', page)            # LégisQuébec turned automated reading away
+        self.assertIn("Halifax Regional Municipality", page)
+        self.assertIn("1 of 14 jurisdictions collected. 13 provincial and territorial legislation sources registered, 8 of them open to automated reading when checked; terms of use read for 1 of them.", page)
+        fr = self.read(out, "fr/couverture")
+        self.assertIn("<h1>Couverture de la recherche</h1>", fr)
+        self.assertIn("Colombie-Britannique", fr)
+
+    def test_coverage_register_rejects_unknown_values(self):
+        from ssfa_site import coverage
+        bad = self.root / "bad.csv"
+        bad.write_text(coverage.REGISTER.read_text(encoding="utf-8").replace(",ok,not_read,no,Pilot jurisdiction.", ",maybe,not_read,no,Pilot jurisdiction.", 1), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            coverage.load(bad)
+
     def test_english_only_record_falls_back_with_a_note(self):
         out = self.build()
         page = self.read(out, "fr/constitution-et-tribunaux/constitution-1982-charter-s15")
