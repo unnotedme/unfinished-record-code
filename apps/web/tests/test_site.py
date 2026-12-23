@@ -289,6 +289,12 @@ class SiteTests(unittest.TestCase):
         self.assertIn("Nova Scotia Human Rights Commission", ns)
         self.assertIn("Halifax Regional Municipality", ns)
         self.assertIn("have not been researched yet", self.read(out, "en/jurisdictions/sk"))
+        # map: every province and territory is a tile linking to its page, labelled with its statuses, usable without the script
+        self.assertEqual(index.count('<a class="tile '), 13)
+        self.assertIn('<a class="tile st-strong" href="/en/jurisdictions/ns/" aria-label="Nova Scotia. Listed with a link: 3. Automated reading: Open. Terms of use: Read. Pilot jurisdiction."', index)
+        self.assertIn('data-st-access="warn"', index)                              # Quebec refused automated reading
+        self.assertIn('<fieldset class="jmap-modes" hidden>', index)
+        self.assertIn('src="/assets/jmap.js"', index)
         on = self.read(out, "fr/competences/on")
         self.assertIn("Code des droits de la personne", on)                       # official French title
         self.assertIn('lang="en">Human Rights Code</a>', self.read(out, "fr/competences/bc"))   # no official French title

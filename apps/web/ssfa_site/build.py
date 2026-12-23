@@ -1036,6 +1036,53 @@ class Site:
         hl = ' lang="en"' if lang == "fr" and not r["title_fr"] else ""
         return f'<a href="{esc(r["url"])}"{hl}>{esc(title)}</a>'
 
+    # (column, row) on an 8 x 3 grid, roughly west to east and north to south
+    MAP_GRID = {"YT": (1, 0), "NT": (2, 0), "NU": (3, 0), "NL": (7, 0),
+                "BC": (0, 1), "AB": (1, 1), "SK": (2, 1), "MB": (3, 1), "ON": (4, 1), "QC": (5, 1), "PE": (7, 1),
+                "NB": (6, 2), "NS": (7, 2)}
+
+    def jurisdiction_map(self, lang: str, codes: list[str], legis: dict, linked: list[dict], J: dict) -> str:
+        """A tile map: one square per province and territory, each a link to its page. Without the script it shows how many
+        laws and agencies are listed; the script lets the reader recolour it by another status and shows details."""
+        t = T[lang]
+        size, gap = 84, 8
+        tiles = []
+        for code in codes:
+            if code not in self.MAP_GRID:
+                continue
+            col, row = self.MAP_GRID[code]
+            x, y = col * (size + gap), row * (size + gap)
+            lr = legis.get(code) or {"access": "unavailable", "terms": "not_read", "pilot": "no"}
+            n = sum(1 for r in linked if r["jurisdiction"] == code)
+            st = {"listed": "strong" if n else "none",
+                  "access": {"ok": "strong", "unavailable": "mid", "blocked": "warn"}[lr["access"]],
+                  "terms": "strong" if lr["terms"] == "read" else "none",
+                  "pilot": "strong" if lr["pilot"] == "yes" else "none"}
+            val = {"listed": num(n, lang) if n else "—", "access": t["map_short"]["access"][lr["access"]],
+                   "terms": t["map_short"]["terms"][lr["terms"]], "pilot": t["map_short"]["pilot"][lr["pilot"]]}
+            name = J[code]["name_" + lang]
+            label = t["map_summary"].format(name=name, n=num(n, lang), access=t["cov_access"][lr["access"]], terms=t["cov_terms"][lr["terms"]])
+            if lr["pilot"] == "yes":
+                label += " " + t["map_pilot"]
+            data = " ".join(f'data-st-{k}="{v}" data-val-{k}="{esc(val[k])}"' for k, v in st.items())
+            tiles.append(f'<a class="tile st-{st["listed"]}" href="{self.url(lang, "jurisdictions", code.lower())}" aria-label="{esc(label)}" '
+                         f'data-name="{esc(name)}" data-summary="{esc(label)}" {data}>'
+                         f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="4"/>'
+                         f'<text class="t-code" x="{x + 10}" y="{y + 30}">{code}</text>'
+                         f'<text class="t-val" x="{x + 10}" y="{y + 66}">{esc(val["listed"])}</text></a>')
+        w, h = 8 * (size + gap) - gap, 3 * (size + gap) - gap
+        modes = "".join(f'<label><input type="radio" name="jmap-mode" value="{k}"{" checked" if k == "listed" else ""}> {esc(lbl)}</label>'
+                        for k, lbl in t["map_modes"].items())
+        legends = "".join(f'<ul class="jmap-legend" data-mode="{k}"{"" if k == "listed" else " hidden"}>'
+                          + "".join(f'<li><span class="sw st-{cls}" aria-hidden="true"></span>{esc(lbl)}</li>' for cls, lbl in items) + "</ul>"
+                          for k, items in t["map_legend"].items())
+        c = self.counts()
+        return (f'<section class="jmap" aria-labelledby="jmap-h"><h2 id="jmap-h">{esc(t["map_label"])}</h2><p>{esc(t["map_intro"])}</p>'
+                f'<fieldset class="jmap-modes" hidden><legend>{esc(t["map_show"])}</legend>{modes}</fieldset>'
+                f'<div class="jmap-wrap"><svg viewBox="0 0 {w} {h}" class="jmap-svg" role="group" aria-label="{esc(t["map_label"])}">{"".join(tiles)}</svg>'
+                f'<div class="jmap-detail" aria-hidden="true" hidden></div></div>{legends}'
+                f'<p class="quiet">{esc(t["map_federal"].format(acts=num(c["acts"], lang), regs=num(c["regs"], lang)))}</p></section>')
+
     def jurisdictions(self, lang: str) -> None:
         t = T[lang]
         cov = self.coverage
@@ -1056,13 +1103,14 @@ class Site:
                        f'<td>{esc(num(n, lang)) if n else "<span class=quiet>" + esc(t["j_none"]) + "</span>"}</td>'
                        f'<td>{esc(t["j_models"][lr["model"]]) if lr else ""}</td><td>{status("cov_collected", lr["collected"] if lr else "no")}</td></tr>')
         models = "".join(f'<dt>{k}. {esc(t["j_models"][k])}</dt><dd>{esc(t["j_models_desc"][k])}</dd>' for k in "ABCDE")
-        body = (f'<h1>{esc(t["j_title"])}</h1><p class="lede">{esc(t["j_intro"])}</p>'
+        jmap = self.jurisdiction_map(lang, codes, legis, linked, J)
+        body = (f'<h1>{esc(t["j_title"])}</h1><p class="lede">{esc(t["j_intro"])}</p>' + jmap +
                 f'<div class="table-wrap"><table class="coverage"><caption class="sr">{esc(t["j_title"])}</caption><thead><tr><th scope="col">{esc(t["j_col_name"])}</th>'
                 f'<th scope="col">{esc(t["j_col_listed"])}</th><th scope="col">{esc(t["j_col_model"])}</th><th scope="col">{esc(t["col_collected"])}</th></tr></thead>'
                 f'<tbody>{fed}{"".join(trs)}</tbody></table></div>'
                 f'<h2>{esc(t["j_models_h"])}</h2><p>{esc(t["j_models_intro"])}</p><dl class="models">{models}</dl>'
                 f'<p>{esc(t["j_see_coverage"])} <a href="{self.url(lang, "coverage")}">{esc(t["cov_title"])}</a>.</p>')
-        self.write(self.url(lang, "jurisdictions"), self.page(lang, t["j_title"], body, alt=self.url(other, "jurisdictions"), section="jurisdictions"))
+        self.write(self.url(lang, "jurisdictions"), self.page(lang, t["j_title"], body, alt=self.url(other, "jurisdictions"), section="jurisdictions", scripts="jmap.js"))
         # one page per province and territory
         for code in codes:
             name = J[code]["name_" + lang]
