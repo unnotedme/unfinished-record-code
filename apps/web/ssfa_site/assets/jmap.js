@@ -16,7 +16,8 @@
     var mode = modes.querySelector("input:checked").value;
     tiles.forEach(function (a) {
       a.setAttribute("class", "tile st-" + a.getAttribute("data-st-" + mode));
-      a.querySelector(".t-val").textContent = a.getAttribute("data-val-" + mode);
+      var val = a.querySelector(".t-val");   // tiles show a status word; the real map shows codes only
+      if (val) val.textContent = a.getAttribute("data-val-" + mode);
     });
     legends.forEach(function (l) { l.hidden = l.getAttribute("data-mode") !== mode; });
     var q = new URLSearchParams(location.search);

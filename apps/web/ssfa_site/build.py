@@ -953,9 +953,17 @@ class Site:
         body = (f'<h1>{esc(t["sources_title"])}</h1><p class="lede">{esc(t["sources_intro"])}</p>'
                 f'<div class="table-wrap"><table><caption class="sr">{esc(t["sources_title"])}</caption><thead><tr><th scope="col">{esc(t["col_title"])}</th>'
                 f'<th scope="col">{esc(t["institution"])}</th><th scope="col">{esc(t["licence"])}</th></tr></thead><tbody>{rows}</tbody></table></div>'
-                f'<p>{esc(t["not_shown"])}</p>' + self.image_credits(lang))
+                f'<p>{esc(t["not_shown"])}</p>' + self.image_credits(lang) + self.map_credit(lang))
         other = t["other_lang_code"]
         self.write(self.url(lang, "sources"), self.page(lang, t["sources_title"], body, alt=self.url(other, "sources"), section="sources"))
+
+    def map_credit(self, lang: str) -> str:
+        m = (self.coverage or {}).get("map")
+        if not m:
+            return ""
+        t = T[lang]
+        return (f'<h2 id="map">{esc(t["map_sources_h"])}</h2><p>{esc(t["map_sources"])} '
+                f'<a href="{esc(m["source_url"])}" lang="en">{esc(m["source"])}</a>.</p>')
 
     def image_credits(self, lang: str) -> str:
         if not self.images:
@@ -1041,16 +1049,22 @@ class Site:
                 "BC": (0, 1), "AB": (1, 1), "SK": (2, 1), "MB": (3, 1), "ON": (4, 1), "QC": (5, 1), "PE": (7, 1),
                 "NB": (6, 2), "NS": (7, 2)}
 
+    # real map: small provinces get a labelled box offshore, joined to the province by a line (SVG units of research/maps/canada.json)
+    MAP_CALLOUTS = {"PE": (770, 500), "NS": (772, 600), "NB": (640, 640)}
+    MAP_LABELS = {"NU": (335, 300)}
+
     def jurisdiction_map(self, lang: str, codes: list[str], legis: dict, linked: list[dict], J: dict) -> str:
         """A tile map: one square per province and territory, each a link to its page. Without the script it shows how many
         laws and agencies are listed; the script lets the reader recolour it by another status and shows details."""
         t = T[lang]
         size, gap = 84, 8
+        shapes = (self.coverage.get("map") or {}).get("provinces") or {}
+        real = all(code in shapes for code in codes)
         tiles = []
         for code in codes:
-            if code not in self.MAP_GRID:
+            if not real and code not in self.MAP_GRID:
                 continue
-            col, row = self.MAP_GRID[code]
+            col, row = self.MAP_GRID.get(code, (0, 0))
             x, y = col * (size + gap), row * (size + gap)
             lr = legis.get(code) or {"access": "unavailable", "terms": "not_read", "pilot": "no"}
             n = sum(1 for r in linked if r["jurisdiction"] == code)
@@ -1065,23 +1079,41 @@ class Site:
             if lr["pilot"] == "yes":
                 label += " " + t["map_pilot"]
             data = " ".join(f'data-st-{k}="{v}" data-val-{k}="{esc(val[k])}"' for k, v in st.items())
-            tiles.append(f'<a class="tile st-{st["listed"]}" href="{self.url(lang, "jurisdictions", code.lower())}" aria-label="{esc(label)}" '
-                         f'data-name="{esc(name)}" data-summary="{esc(label)}" {data}>'
-                         f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="4"/>'
-                         f'<text class="t-code" x="{x + 10}" y="{y + 30}">{code}</text>'
-                         f'<text class="t-val" x="{x + 10}" y="{y + 66}">{esc(val["listed"])}</text></a>')
-        w, h = 8 * (size + gap) - gap, 3 * (size + gap) - gap
+            head = (f'<a class="tile st-{st["listed"]}" href="{self.url(lang, "jurisdictions", code.lower())}" aria-label="{esc(label)}" '
+                    f'data-name="{esc(name)}" data-summary="{esc(label)}" {data}>')
+            if real:
+                shp = shapes[code]
+                cx, cy = shp["centroid"]
+                body = f'<path d="{shp["d"]}"/>'
+                if code in self.MAP_CALLOUTS:
+                    bx, by = self.MAP_CALLOUTS[code]
+                    body += (f'<line class="leader" x1="{cx}" y1="{cy}" x2="{bx}" y2="{by}"/>'
+                             f'<rect class="callout" x="{bx - 21}" y="{by - 13}" width="42" height="26" rx="3"/>'
+                             f'<text class="t-code t-small" x="{bx}" y="{by + 5}" text-anchor="middle">{code}</text>')
+                else:
+                    lx, ly = self.MAP_LABELS.get(code, (cx, cy))
+                    body += f'<text class="t-code t-map" x="{lx}" y="{ly}" text-anchor="middle">{code}</text>'
+                tiles.append(head + body + "</a>")
+            else:
+                tiles.append(head + f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="4"/>'
+                             f'<text class="t-code" x="{x + 10}" y="{y + 30}">{code}</text>'
+                             f'<text class="t-val" x="{x + 10}" y="{y + 66}">{esc(val["listed"])}</text></a>')
+        if real:
+            w, h = self.coverage["map"]["width"], self.coverage["map"]["height"]
+        else:
+            w, h = 8 * (size + gap) - gap, 3 * (size + gap) - gap
         modes = "".join(f'<label><input type="radio" name="jmap-mode" value="{k}"{" checked" if k == "listed" else ""}> {esc(lbl)}</label>'
                         for k, lbl in t["map_modes"].items())
         legends = "".join(f'<ul class="jmap-legend" data-mode="{k}"{"" if k == "listed" else " hidden"}>'
                           + "".join(f'<li><span class="sw st-{cls}" aria-hidden="true"></span>{esc(lbl)}</li>' for cls, lbl in items) + "</ul>"
                           for k, items in t["map_legend"].items())
         c = self.counts()
-        return (f'<section class="jmap" aria-labelledby="jmap-h"><h2 id="jmap-h">{esc(t["map_label"])}</h2><p>{esc(t["map_intro"])}</p>'
+        credit = f'<p class="quiet map-credit">{esc(t["map_credit"])}</p>' if real else ""
+        return (f'<section class="jmap{" jmap-real" if real else ""}" aria-labelledby="jmap-h"><h2 id="jmap-h">{esc(t["map_label"])}</h2><p>{esc(t["map_intro"])}</p>'
                 f'<fieldset class="jmap-modes" hidden><legend>{esc(t["map_show"])}</legend>{modes}</fieldset>'
                 f'<div class="jmap-wrap"><svg viewBox="0 0 {w} {h}" class="jmap-svg" role="group" aria-label="{esc(t["map_label"])}">{"".join(tiles)}</svg>'
                 f'<div class="jmap-detail" aria-hidden="true" hidden></div></div>{legends}'
-                f'<p class="quiet">{esc(t["map_federal"].format(acts=num(c["acts"], lang), regs=num(c["regs"], lang)))}</p></section>')
+                f'<p class="quiet">{esc(t["map_federal"].format(acts=num(c["acts"], lang), regs=num(c["regs"], lang)))}</p>{credit}</section>')
 
     def jurisdictions(self, lang: str) -> None:
         t = T[lang]

@@ -310,3 +310,24 @@ td.nowrap { white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .tile rect { transition: none; } }
 .jmap-legend[hidden], .jmap-detail[hidden], .jmap-modes[hidden] { display: none; }
 @media (max-width: 40rem) { .tile .t-val { display: none; } .tile .t-code { font-size: 30px; } }
+
+/* real map */
+.jmap-real .jmap-svg { max-width: 46rem; }
+.jmap-real .tile path { stroke: var(--paper); stroke-width: 1; stroke-linejoin: round; transition: fill .15s ease; }
+.jmap-real .tile.st-strong path, .jmap-real .tile.st-strong .callout { fill: var(--green); }
+.jmap-real .tile.st-none path, .jmap-real .tile.st-none .callout { fill: var(--green-soft); }
+.jmap-real .tile.st-mid path, .jmap-real .tile.st-mid .callout { fill: var(--green-soft); }
+.jmap-real .tile.st-mid path { stroke: var(--green); stroke-dasharray: 4 3; }
+.jmap-real .tile.st-warn path, .jmap-real .tile.st-warn .callout { fill: var(--surface); }
+.jmap-real .tile.st-warn path { stroke: var(--red); stroke-width: 2; }
+.jmap-real .tile .callout { stroke: var(--ink); stroke-width: 1; }
+.jmap-real .tile .leader { stroke: var(--ink); stroke-width: 1; }
+.jmap-real .tile .t-map { font-size: 17px; font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; fill: var(--ink); }
+.jmap-real .tile.st-strong .t-map { fill: var(--paper); stroke: var(--green); }
+.jmap-real .tile .t-small { font-size: 14px; font-weight: 700; fill: var(--ink); }
+.jmap-real .tile.st-strong .t-small { fill: var(--paper); }
+.jmap-real .tile.st-warn .t-map, .jmap-real .tile.st-warn .t-small { fill: var(--red); }
+.jmap-real .tile:hover path, .jmap-real .tile:focus-visible path, .jmap-real .tile:hover .callout, .jmap-real .tile:focus-visible .callout { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: none; }
+.jmap-real .jmap-detail { left: auto; right: 0; top: 0; bottom: auto; width: min(17rem, 38%); }
+.map-credit { font-size: .85rem; }
+@media (max-width: 40rem) { .jmap-real .tile .t-map { font-size: 24px; } .jmap-real .tile .t-small { font-size: 18px; } }

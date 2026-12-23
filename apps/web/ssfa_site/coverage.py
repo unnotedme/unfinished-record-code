@@ -3,19 +3,21 @@ and what has been collected (research/source-register/coverage.csv, research/tax
 from __future__ import annotations
 
 import csv
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 REGISTER = ROOT / "research" / "source-register" / "coverage.csv"
 JURISDICTIONS = ROOT / "research" / "taxonomy" / "jurisdictions.csv"
 EXTERNAL = ROOT / "research" / "external" / "records.csv"
+MAP = ROOT / "research" / "maps" / "canada.json"
 ALLOWED = {"level": {"provincial", "territorial", "municipal"}, "pilot": {"yes", "no"},
            "access": {"ok", "blocked", "unavailable"}, "terms": {"read", "not_read"}, "collected": {"yes", "partial", "no"},
            "model": {"A", "B", "C", "D", "E"}}
 KINDS = {"act", "regulation", "bylaw", "policy", "commission", "tribunal"}
 
 
-def load(register: Path = REGISTER, jurisdictions: Path = JURISDICTIONS, external: Path = EXTERNAL) -> dict:
+def load(register: Path = REGISTER, jurisdictions: Path = JURISDICTIONS, external: Path = EXTERNAL, map_file: Path = MAP) -> dict:
     if not register.exists():
         return {}
     names = {r["code"]: r for r in csv.DictReader(jurisdictions.open(encoding="utf-8"))}
@@ -36,4 +38,5 @@ def load(register: Path = REGISTER, jurisdictions: Path = JURISDICTIONS, externa
             if r["jurisdiction"] not in names or not r["url"].startswith("https://") or not r["checked"]:
                 raise ValueError(f"records.csv {r['id']}: needs a known jurisdiction, an https url and a checked date")
             linked.append(r)
-    return {"rows": rows, "jurisdictions": names, "linked": linked}
+    shapes = json.loads(map_file.read_text(encoding="utf-8")) if map_file.exists() else None
+    return {"rows": rows, "jurisdictions": names, "linked": linked, "map": shapes}

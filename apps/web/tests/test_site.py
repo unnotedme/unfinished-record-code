@@ -295,6 +295,10 @@ class SiteTests(unittest.TestCase):
         self.assertIn('data-st-access="warn"', index)                              # Quebec refused automated reading
         self.assertIn('<fieldset class="jmap-modes" hidden>', index)
         self.assertIn('src="/assets/jmap.js"', index)
+        self.assertIn('<section class="jmap jmap-real"', index)                    # real borders from research/maps/canada.json
+        self.assertIn("Natural Earth (public domain)", index)
+        self.assertIn('class="callout"', index)                                    # small provinces get a labelled box
+        self.assertIn("Natural Earth", self.read(out, "en/sources"))
         on = self.read(out, "fr/competences/on")
         self.assertIn("Code des droits de la personne", on)                       # official French title
         self.assertIn('lang="en">Human Rights Code</a>', self.read(out, "fr/competences/bc"))   # no official French title
