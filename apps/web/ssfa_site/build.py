@@ -29,7 +29,7 @@ RULER_START = 1867
 TEXT = {"en": "text", "fr": "texte"}
 CHANGES = {"en": "changes", "fr": "modifications"}
 # records entered one by one, with a summary and suggested categories in their entry (research/curated/records.json)
-CURATED_TYPES = ("court_decision", "historical_policy")
+CURATED_TYPES = ("court_decision", "tribunal_decision", "historical_policy", "international_convention")
 
 
 def esc(s) -> str:
@@ -106,6 +106,13 @@ class Site:
         self.problems: list[str] = []
         self.taxonomy = taxonomy or {}
         self.cats, self.cats_inherited = self.resolve_categories(categories or {}, no_inherit or set())
+        # curated entries name related records; show each link on both pages
+        self.related: dict[str, set[str]] = defaultdict(set)
+        for canonical, g in self.groups.items():
+            for other in (next(iter(g.values())).get("meta") or {}).get("related") or []:
+                if other in self.groups and other != canonical:
+                    self.related[canonical].add(other)
+                    self.related[other].add(canonical)
 
     def resolve_categories(self, approved: dict[str, list[str]], no_inherit: set[str]) -> tuple[dict[str, list[str]], set[str]]:
         """Approved categories by law; regulations take those of the Acts they are made under."""
@@ -266,6 +273,7 @@ class Site:
 <meta property="og:locale" content="{"fr_CA" if lang == "fr" else "en_CA"}">
 <link rel="stylesheet" href="{self.base}assets/site.css">
 <link rel="alternate" hreflang="{other}" href="{esc(alt)}">
+<link rel="alternate" type="application/atom+xml" title="{esc(t["feed_title"])} · {esc(t["site"])}" href="{self.base}{lang}/feed.xml">
 {script}
 </head>
 <body>
@@ -419,7 +427,7 @@ class Site:
                       (t["current_to"], esc(fmt_date(m.get("current_to"), lang)))]
         else:
             first = (d.get("versions") or [{}])[0]
-            facts += [(t["citation"], esc(m.get("citation"))),
+            facts += [(t["citation"], esc(self.citation(m, lang))),
                       (t["in_force_from"], esc(fmt_date(first.get("from"), lang)))]
             if not first.get("from") and (y := self.canonical_year(canonical)):
                 facts.append((t["year_fact"], esc(y)))
@@ -456,9 +464,15 @@ class Site:
             body.append(f'<p class="read"><a class="read-link" href="{text_url}">{esc(t["read_text"])}</a>{more}</p>')
         cited = m.get("cited_source")
         if cited:
-            label = t["cited_source_hist"] if d["type"] == "historical_policy" else t["cited_source"]
+            label = t["cited_source_hist"] if d["type"] in CURATED_TYPES else t["cited_source"]
             name = self.source_names.get(cited.get("source_id"))
             body.append(f'<p>{esc(label)} <a href="{esc(cited["url"])}">{esc(name or cited["url"])}</a></p>')
+        body.append(self.later_html(m, lang))
+        body.append(self.related_html(canonical, lang))
+        cite = t["cite_format_page"].format(title=d["title"], url=self.absolute(self.doc_url(canonical, lang)),
+                                            built=fmt_date(self.today.isoformat(), lang), accessed=t["cite_accessed"])
+        body.append(f'<details class="cite"><summary>{esc(t["cite_this"])}</summary><p>{esc(cite)}</p>'
+                    f'<p class="quiet"><a href="{self.url(lang, "cite")}">{esc(t["cite_title"])}</a></p></details>')
         if has_text:
             body.append(self.profile_html(canonical, d, lang, text_url))
 
@@ -525,6 +539,41 @@ class Site:
             self.text_page(canonical, d, lang, fallback, crumbs + [(d["title"], self.doc_url(canonical, lang))])
         for new_n in sorted(self.comparable(d)):
             self.changes_page(canonical, d, lang, fallback, new_n, crumbs + [(d["title"], self.doc_url(canonical, lang))])
+
+    @staticmethod
+    def citation(m: dict, lang: str) -> str | None:
+        """A record's citation; an entry may give one per language ({"en": "2016 CHRT 2", "fr": "2016 TCDP 2"})."""
+        c = m.get("citation")
+        return c.get(lang) or c.get("en") if isinstance(c, dict) else c
+
+    def later_html(self, m: dict, lang: str) -> str:
+        """What happened to a law or decision afterwards (repeal, replacement, apology, redress), each with its source."""
+        t = T[lang]
+        items = []
+        for e in sorted(m.get("later") or [], key=lambda e: e["year"]):
+            text = esc(e[lang])
+            if e.get("record") in self.groups:
+                d, fallback = self.pick(e["record"], lang)
+                text += (f' <a href="{self.doc_url(e["record"], lang)}"{" lang=\"" + d["lang"] + "\"" if fallback else ""}>'
+                         f'{esc(t["later_record"].format(title=d["title"]))}</a>')
+            src = f' <a class="quiet" href="{esc(e["evidence"])}">{esc(t["later_source"])}</a>' if e.get("evidence") else ""
+            items.append(f'<li><span class="later-year">{esc(e["year"])}</span> {text}{src}</li>')
+        if not items:
+            return ""
+        return f'<h2 id="later">{esc(t["later_heading"])}</h2><ol class="later">{"".join(items)}</ol>'
+
+    def related_html(self, canonical: str, lang: str) -> str:
+        t = T[lang]
+        rel = sorted(self.related.get(canonical) or (), key=lambda c: (self.record_year(self.pick(c, lang)[0]) or 9999, c))
+        if not rel:
+            return ""
+        items = []
+        for c in rel:
+            d, fallback = self.pick(c, lang)
+            y = self.record_year(d)
+            items.append(f'<li><a href="{self.doc_url(c, lang)}"{" lang=\"" + d["lang"] + "\"" if fallback else ""}>{esc(d["title"])}</a>'
+                         + (f' <span class="quiet">({esc(t["kind_names"].get(d["type"], d["type"]))}{", " + esc(y) if y else ""})</span>' if d["type"] else "") + "</li>")
+        return f'<h2 id="related">{esc(t["related_heading"])}</h2><ul class="related">{"".join(items)}</ul>'
 
     def comparable(self, d: dict) -> dict[int, tuple[dict, dict]]:
         """{version number: (previous version, this version)} for consecutive versions that both have a Justice Canada file."""
@@ -758,7 +807,7 @@ class Site:
             elif section == "historical":
                 chips = "".join(f'<li><a class="cat-chip {self.cat_class(x)}" href="{self.url(lang, "categories", x.lower())}">{esc(self.taxonomy[x][lang])}</a></li>'
                                 for x in codes)
-                cells = [title_cell, esc(self.canonical_year(c) or ""), esc(m.get("citation")), f'<ul class="cat-list">{chips}</ul>' if chips else ""]
+                cells = [title_cell, esc(self.canonical_year(c) or ""), esc(self.citation(m, lang)), f'<ul class="cat-list">{chips}</ul>' if chips else ""]
             else:
                 first = (d.get("versions") or [{}])[0]
                 cells = [title_cell, esc(t["types"].get(d["type"], d["type"])),
@@ -915,7 +964,7 @@ class Site:
 
     def research_page(self, lang: str) -> None:
         t = T[lang]
-        cards = [(self.url(lang, k), t["nav"][k], t["research_desc"][k], "") for k in ("sources", "coverage", "methods", "data") if self.nav_available(k)]
+        cards = [(self.url(lang, k), t["nav"][k], t["research_desc"][k], "") for k in ("sources", "coverage", "methods", "data", "cite", "feed") if self.nav_available(k)]
         body = f'<h1>{esc(t["research_title"])}</h1><p class="lede">{esc(t["research_intro"])}</p>{self.card_list(cards)}'
         other = t["other_lang_code"]
         self.write(self.url(lang, "research"), self.page(lang, t["research_title"], body, alt=self.url(other, "research"), section="research"))
@@ -972,23 +1021,63 @@ class Site:
         first = next((v.get("from") for v in d.get("versions") or [] if v.get("from")), None)
         return int(str(first)[:4]) if first else self.canonical_year(d["canonical"])
 
+    RECORDS_PER_PAGE = 500
+
     def records_page(self, lang: str) -> None:
+        """Every record, alphabetically, split into pages of up to RECORDS_PER_PAGE. Without JavaScript each page lists
+        its own rows; with it, the filter searches every page through a small index (data/records-<lang>.json)."""
         t = T[lang]
-        rows = []
+        other = t["other_lang_code"]
+        items, index = [], []
         for c in sorted(self.groups, key=lambda c: sort_key(self.pick(c, lang)[0]["title"])):
             d, fallback = self.pick(c, lang)
             kind = t["kind_names"].get(d["type"], d["type"])
             codes = [x for x in self.cats.get(c) or [] if x in self.taxonomy]
             topics = ", ".join(self.taxonomy[x][lang] for x in codes)
-            title = f'<a href="{self.doc_url(c, lang)}"{" lang=\"" + d["lang"] + "\"" if fallback else ""}>{esc(d["title"])}</a>'
+            url = self.doc_url(c, lang)
+            title = f'<a href="{url}"{" lang=\"" + d["lang"] + "\"" if fallback else ""}>{esc(d["title"])}</a>'
             search = sort_key(f'{d["title"]} {c.rsplit("/", 1)[-1]} {kind} {topics}')
-            rows.append(f'<tr data-search="{esc(search)}"><td>{title}</td><td>{esc(kind)}</td><td>{esc(self.record_year(d) or "")}</td><td>{esc(topics)}</td></tr>')
+            year = self.record_year(d) or ""
+            items.append((d["title"], f'<tr data-search="{esc(search)}"><td>{title}</td><td>{esc(kind)}</td><td>{esc(year)}</td><td>{esc(topics)}</td></tr>'))
+            index.append([d["title"], url, kind, year, topics] + ([d["lang"]] if fallback else []))
+        (self.out / "data").mkdir(parents=True, exist_ok=True)
+        (self.out / "data" / f"records-{lang}.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        n = self.RECORDS_PER_PAGE
+        chunks = [items[i:i + n] for i in range(0, len(items), n)] or [[]]
+        def label(title, neighbour):
+            """Enough leading words of a title to tell it from the neighbouring page's title at the same boundary."""
+            words, other = title.split(), (neighbour or "").split()
+            k = 2
+            while k < min(len(words), 8) and words[:k] == other[:k]:
+                k += 1
+            return " ".join(words[:k]) + ("…" if len(words) > k else "")
+        def page_url(lng, i):
+            return self.url(lng, "records") + ("" if i == 0 else f"{i + 1}/")
+        ranges = [(label(ch[0][0], chunks[i - 1][-1][0] if i else None),
+                   label(ch[-1][0], chunks[i + 1][0][0] if i + 1 < len(chunks) else None)) if ch else ("", "")
+                  for i, ch in enumerate(chunks)]
         heads = [t["col_title"], t["col_rkind"], t["col_year"], t["col_topics"]]
-        body = (f'<h1>{esc(t["records_title"])}</h1><p class="lede">{esc(t["records_intro"])}</p>' + self.filter_box(lang, len(rows))
-                + f'<div class="table-wrap"><table class="list" data-filterable><caption class="sr">{esc(t["records_title"])}</caption><thead><tr>'
-                + "".join(f'<th scope="col">{esc(h)}</th>' for h in heads) + f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
-        other = t["other_lang_code"]
-        self.write(self.url(lang, "records"), self.page(lang, t["records_title"], body, alt=self.url(other, "records"), section="records", scripts=True))
+        for i, ch in enumerate(chunks):
+            pager = ""
+            if len(chunks) > 1:
+                lis = "".join((f'<li><a href="{page_url(lang, j)}"' + (' aria-current="page"' if j == i else "")
+                               + f'>{esc(a)} – {esc(b)}</a></li>') for j, (a, b) in enumerate(ranges))
+                pager = f'<nav class="pager" aria-label="{esc(t["records_pages"])}"><ol>{lis}</ol></nav>'
+            where = (f'<p class="quiet pager">{esc(t["records_page_of"].format(i=i + 1, n=len(chunks), total=num(len(items), lang)))}</p>'
+                     if len(chunks) > 1 else "")
+            box = (f'<div class="filter" hidden><label for="filter">{esc(t["records_filter_all"])}</label>'
+                   f'<input id="filter" type="search" autocomplete="off" data-count-template="{esc(t["filter_count"])}" '
+                   f'data-lang="{lang}" data-index="{self.base}data/records-{lang}.json" data-limit="300" '
+                   f'data-more="{esc(t["records_more"])}"><p id="filter-count" class="quiet" aria-live="polite">'
+                   f'{esc(t["filter_count"].format(n=num(len(ch), lang)))}</p></div>')
+            body = (f'<h1>{esc(t["records_title"])}</h1><p class="lede">{esc(t["records_intro"])}</p>' + box + where + pager
+                    + f'<div class="table-wrap"><table class="list" data-filterable><caption class="sr">{esc(t["records_title"])}</caption><thead><tr>'
+                    + "".join(f'<th scope="col">{esc(h)}</th>' for h in heads) + f'</tr></thead><tbody>{"".join(r for _, r in ch)}</tbody></table></div>'
+                    + pager)
+            title = t["records_title"] if i == 0 else f'{t["records_title"]} ({i + 1}/{len(chunks)})'
+            crumbs = [(t["records_title"], self.url(lang, "records"))] if i else None
+            self.write(page_url(lang, i), self.page(lang, title, body, alt=page_url(other, min(i, len(chunks) - 1)), section="records",
+                                                    scripts=True, crumbs=crumbs))
 
     def legislation_page(self, lang: str) -> None:
         t = T[lang]
@@ -1183,6 +1272,24 @@ class Site:
                         len(d.get("versions") or []), ";".join(x for x in self.cats.get(c) or [] if x in self.taxonomy),
                         self.doc_url(c, "en"), self.doc_url(c, "fr")])
         files["records.csv"] = buf.getvalue()
+        recs = []
+        for c in sorted(self.groups):
+            g = self.groups[c]
+            d = next(iter(g.values()))
+            m = d.get("meta") or {}
+            r = {"id": c, "kind": d["type"], "title": {l: g[l]["title"] for l in LANGS if l in g}, "year": self.record_year(d),
+                 "categories": [x for x in self.cats.get(c) or [] if x in self.taxonomy], "versions": len(d.get("versions") or []),
+                 "page": {l: self.absolute(self.doc_url(c, l)) for l in LANGS}}
+            for k in ("citation", "summary", "later", "summary_checked_on", "categories_approved_on"):
+                if m.get(k):
+                    r[k] = m[k]
+            if m.get("cited_source"):
+                r["cited_source"] = m["cited_source"].get("url")
+            if self.related.get(c):
+                r["related"] = sorted(self.related[c])
+            recs.append(r)
+        files["records.json"] = json.dumps({"built": self.today.isoformat(), "licence": "Project data: CC BY 4.0. Each law keeps its source's terms (TERMS.md).",
+                                            "records": recs}, ensure_ascii=False, indent=1) + "\n"
         buf = io.StringIO()
         w = csv.writer(buf, lineterminator="\n")
         w.writerow(["code", "name_en", "name_fr", "records"])
@@ -1212,6 +1319,78 @@ class Site:
                 f'<p class="quiet">{esc(t["data_note"])}</p>')
         other = t["other_lang_code"]
         self.write(self.url(lang, "data"), self.page(lang, t["data_title"], body, alt=self.url(other, "data"), section="data"))
+
+    def cite_page(self, lang: str) -> None:
+        t = T[lang]
+        other = t["other_lang_code"]
+        built = fmt_date(self.today.isoformat(), lang)
+        home = self.absolute(self.url(lang))
+        sample = next((c for c in ("CA/act/H-6", "CA/act/A-0.6") if c in self.groups), next(iter(self.groups), None))
+        page_ex = ""
+        if sample:
+            d, _ = self.pick(sample, lang)
+            page_ex = t["cite_format_page"].format(title=d["title"], url=self.absolute(self.doc_url(sample, lang)), built=built, accessed=t["cite_accessed"])
+        data_ex = t["cite_format_data"].format(file="records.csv", url=self.absolute(self.base + "data/records.csv"), built=built)
+        body = (f'<h1>{esc(t["cite_title"])}</h1><p class="lede">{esc(t["cite_intro"])}</p>'
+                f'<h2>{esc(t["cite_site_h"])}</h2><p class="cite-example">{esc(t["cite_format_site"].format(url=home, accessed=t["cite_accessed"]))}</p>'
+                f'<h2>{esc(t["cite_page_h"])}</h2>' + (f'<p class="cite-example">{esc(page_ex)}</p>' if page_ex else "") + f'<p>{esc(t["cite_page_p"])}</p>'
+                f'<h2>{esc(t["cite_law_h"])}</h2><p>{esc(t["cite_law_p"])}</p>'
+                f'<h2>{esc(t["cite_data_h"])}</h2><p class="cite-example">{esc(data_ex)}</p><p>{esc(t["cite_data_p"])} '
+                f'<a href="{self.url(lang, "data")}">{esc(t["nav"]["data"])}</a></p>'
+                f'<p class="quiet">{esc(t["cite_changes"])}</p>')
+        self.write(self.url(lang, "cite"), self.page(lang, t["cite_title"], body, alt=self.url(other, "cite"), section="cite"))
+
+    FEED_SIZE = 60
+
+    def feed_items(self, lang: str, entries: list[dict]) -> list[dict]:
+        """Newest first: curated records (dated when first read), research profiles, and new versions of laws with a topic."""
+        t = T[lang]
+        today = self.today.isoformat()
+        items = []
+        for c, g in self.groups.items():
+            d, _ = self.pick(c, lang)
+            m = d.get("meta") or {}
+            if d["type"] in CURATED_TYPES and m.get("evidence"):
+                day = min(str(e.get("read_on") or today) for e in m["evidence"])
+                items.append({"date": day, "url": self.doc_url(c, lang), "title": t["feed_new_record"].format(title=d["title"]),
+                              "summary": (m.get("summary") or {}).get(lang) or "", "key": f"record:{c}"})
+        for c, prof in self.profiles.items():
+            if c in self.groups and self.text:
+                d, _ = self.pick(c, lang)
+                items.append({"date": str(prof["written"]), "url": self.doc_url(c, lang) + "#profile",
+                              "title": t["feed_profile"].format(title=d["title"]), "summary": "", "key": f"profile:{c}"})
+        for e in entries:
+            if e["kind"] == "amended" and e["date"] <= today:
+                d, _ = self.pick(e["canonical"], lang)
+                items.append({"date": e["date"], "url": self.doc_url(e["canonical"], lang),
+                              "title": t["feed_version"].format(title=d["title"]), "summary": "", "key": f"version:{e['canonical']}:{e['n']}"})
+        items.sort(key=lambda x: (x["date"], x["key"]), reverse=True)
+        return items[:self.FEED_SIZE]
+
+    def feed(self, lang: str, entries: list[dict]) -> None:
+        t = T[lang]
+        other = t["other_lang_code"]
+        items = self.feed_items(lang, entries)
+        lis = "".join(f'<li><time datetime="{esc(i["date"][:10])}">{esc(fmt_date(i["date"][:10], lang))}</time> '
+                      f'<a href="{i["url"]}">{esc(i["title"])}</a>' + (f'<br><span class="quiet">{esc(i["summary"])}</span>' if i["summary"] else "") + "</li>"
+                      for i in items)
+        body = (f'<h1>{esc(t["feed_title"])}</h1><p class="lede">{esc(t["feed_intro"])}</p>'
+                f'<p><a href="{self.base}{lang}/feed.xml">{esc(t["feed_link"])}</a></p><ul class="latest">{lis}</ul>')
+        self.write(self.url(lang, "feed"), self.page(lang, t["feed_title"], body, alt=self.url(other, "feed"), section="feed"))
+        x = lambda v: html.escape(str(v), quote=True)
+        self_url = self.absolute(f"{self.base}{lang}/feed.xml")
+        updated = (items[0]["date"][:10] if items else self.today.isoformat()) + "T00:00:00Z"
+        atom = [f'<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{lang}">',
+                f'<title>{x(t["site"])}: {x(t["feed_title"])}</title>', f'<id>{x(self_url)}</id>',
+                f'<link rel="self" href="{x(self_url)}"/>', f'<link href="{x(self.absolute(self.url(lang, "feed")))}"/>',
+                f'<updated>{updated}</updated>', f'<author><name>{x(t["site"])}</name></author>']
+        for i in items:
+            link = self.absolute(i["url"])
+            atom.append(f'<entry><title>{x(i["title"])}</title><link href="{x(link)}"/><id>{x(self_url)}#{x(i["key"])}</id>'
+                        f'<updated>{i["date"][:10]}T00:00:00Z</updated>' + (f'<summary>{x(i["summary"])}</summary>' if i["summary"] else "") + '</entry>')
+        atom.append("</feed>\n")
+        (self.out / lang).mkdir(parents=True, exist_ok=True)
+        (self.out / lang / "feed.xml").write_text("\n".join(atom), encoding="utf-8")
 
     def principles_page(self, lang: str) -> None:
         t = T[lang]
@@ -1277,7 +1456,7 @@ class Site:
         for canonical, g in self.groups.items():
             d = next(iter(g.values()))
             kind = {"act": "act", "constitutional_provision": "constitution", "constitutional_amendment": "constitution",
-                    "court_decision": "decision", "international_convention": "convention",
+                    "court_decision": "decision", "tribunal_decision": "decision", "international_convention": "convention",
                     "historical_policy": "historical"}.get(d["type"])
             if not kind:
                 continue
@@ -1366,7 +1545,7 @@ class Site:
                         text += f' <a href="{self.doc_url(e["canonical"], lang, CHANGES[lang] + "/" + str(e["n"]))}">{esc(t["ev_see_changes"])}</a>'
                     parts.append(f"<p>{text}</p>")
                 else:
-                    long = m.get("long_title") or m.get("citation")
+                    long = m.get("long_title") or self.citation(m, lang)
                     if long and long != d["title"] and long not in d["title"]:
                         parts.append(f'<p class="ev-long" lang="{d["lang"]}">{esc(long)}</p>')
                     if summary := (m.get("summary") or {}).get(lang):
@@ -1739,6 +1918,8 @@ class Site:
             self.federal_page(lang)
             self.research_page(lang)
             self.data_page(lang, data_files)
+            self.cite_page(lang)
+            self.feed(lang, self.history_entries()[0])
             self.principles_page(lang)
             self.gaps_page(lang)
             self.categories_pages(lang)
@@ -1746,7 +1927,7 @@ class Site:
             self.list_page(lang, "regulations", ("regulation",))
             self.list_page(lang, "historical", ("historical_policy",))
             self.list_page(lang, "constitution", ("constitutional_provision", "constitutional_amendment", "court_decision",
-                                                  "international_convention"))
+                                                  "tribunal_decision", "international_convention"))
             self.timeline(lang)
             self.sources_page(lang)
             self.methods(lang)

@@ -13,7 +13,7 @@ import shlex
 import subprocess
 
 TYPES = ("act", "regulation", "constitutional_provision", "constitutional_amendment", "court_decision",
-         "international_convention", "historical_policy")
+         "international_convention", "tribunal_decision", "historical_policy")
 
 DOCUMENTS_SQL = f"""
 SELECT jsonb_build_object(

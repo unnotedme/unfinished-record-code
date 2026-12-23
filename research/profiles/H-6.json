@@ -1,0 +1,299 @@
+{
+ "canonical": "CA/act/H-6",
+ "written": "2026-12-23",
+ "based_on_version": 19,
+ "method": "Written with AI from the Act's current consolidated text (ADR-019). Every point cites the sections it summarizes; the site build fails if a cited section is no longer in the current text.",
+ "sections": [
+  {
+   "heading": {
+    "en": "Purpose and principles",
+    "fr": "Objet et principes"
+   },
+   "items": [
+    {
+     "en": "The Act gives effect, within federal jurisdiction, to the principle that every individual should have an equal opportunity to make the life they are able and wish to have, and to have their needs accommodated, without being held back by discriminatory practices.",
+     "fr": "La loi donne effet, dans le champ de compétence fédérale, au principe selon lequel tous les individus ont droit à l'égalité des chances d'épanouissement et à la prise de mesures visant à satisfaire leurs besoins, sans être freinés par des actes discriminatoires.",
+     "cite": [
+      "2"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": {
+    "en": "Key definitions and areas",
+    "fr": "Définitions et domaines clés"
+   },
+   "items": [
+    {
+     "en": "The prohibited grounds are race, national or ethnic origin, colour, religion, age, sex, sexual orientation, gender identity or expression, marital status, family status, genetic characteristics, disability, and a conviction for which a pardon was granted or a record suspension ordered.",
+     "fr": "Les motifs de distinction illicite sont la race, l'origine nationale ou ethnique, la couleur, la religion, l'âge, le sexe, l'orientation sexuelle, l'identité ou l'expression de genre, l'état matrimonial, la situation de famille, les caractéristiques génétiques, la déficience et l'état de personne graciée.",
+     "cite": [
+      "3"
+     ]
+    },
+    {
+     "en": "Discrimination because of pregnancy or childbirth counts as discrimination because of sex.",
+     "fr": "Une distinction fondée sur la grossesse ou l'accouchement est réputée fondée sur le sexe.",
+     "cite": [
+      "3"
+     ]
+    },
+    {
+     "en": "A practice can be discriminatory because of one ground, several grounds, or the effect of a combination of grounds.",
+     "fr": "Un acte peut être discriminatoire en raison d'un motif, de plusieurs motifs ou de l'effet combiné de plusieurs motifs.",
+     "cite": [
+      "3.1"
+     ]
+    },
+    {
+     "en": "Disability includes any previous or existing mental or physical disability, disfigurement, and previous or existing dependence on alcohol or a drug.",
+     "fr": "La déficience comprend toute déficience physique ou mentale, présente ou passée, le défigurement et la dépendance, présente ou passée, envers l'alcool ou la drogue.",
+     "cite": [
+      "25"
+     ]
+    },
+    {
+     "en": "The areas covered are goods, services, facilities and accommodation offered to the public; commercial premises and housing; employment, job applications and advertising; employee organizations; and discriminatory employment policies.",
+     "fr": "Les domaines visés sont les biens, services, installations et moyens d'hébergement destinés au public; les locaux commerciaux et les logements; l'emploi, les demandes d'emploi et les annonces; les organisations syndicales; et les lignes de conduite discriminatoires en matière d'emploi.",
+     "cite": [
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": {
+    "en": "Who is covered and who is excluded",
+    "fr": "Qui est visé et qui est exclu"
+   },
+   "items": [
+    {
+     "en": "The Act binds the federal Crown, except in matters concerning the governments of Yukon, the Northwest Territories and Nunavut.",
+     "fr": "La loi lie Sa Majesté du chef du Canada, sauf en ce qui concerne les gouvernements du Yukon, des Territoires du Nord-Ouest et du Nunavut.",
+     "cite": [
+      "66"
+     ]
+    },
+    {
+     "en": "Members of the Canadian Forces and the RCMP are treated as employed by the Crown.",
+     "fr": "Les membres des Forces canadiennes et de la GRC sont réputés être employés par la Couronne.",
+     "cite": [
+      "64"
+     ]
+    },
+    {
+     "en": "A complaint about something that happened in Yukon, the Northwest Territories or Nunavut can be dealt with only if it could have been the subject of a complaint had it happened in a province.",
+     "fr": "Une plainte portant sur des faits survenus au Yukon, dans les Territoires du Nord-Ouest ou au Nunavut n'est recevable que si elle l'aurait été dans une province.",
+     "cite": [
+      "63"
+     ]
+    },
+    {
+     "en": "Pension and superannuation plans created by an Act of Parliament before March 1, 1978 are outside these parts of the Act.",
+     "fr": "Les régimes de pension ou de retraite établis par une loi fédérale avant le 1er mars 1978 échappent à ces parties de la loi.",
+     "cite": [
+      "62"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": {
+    "en": "Obligations it creates",
+    "fr": "Obligations qu'elle crée"
+   },
+   "items": [
+    {
+     "en": "It is discriminatory to deny goods, services, facilities, accommodation, housing or commercial premises, or to treat someone adversely in providing them, on a prohibited ground.",
+     "fr": "Constitue un acte discriminatoire le fait de priver un individu de biens, de services, d'installations, de moyens d'hébergement, de logements ou de locaux commerciaux, ou de le défavoriser à l'occasion de leur fourniture, pour un motif de distinction illicite.",
+     "cite": [
+      "5",
+      "6"
+     ]
+    },
+    {
+     "en": "It is discriminatory, directly or indirectly, to refuse to employ or keep employing someone, or to treat an employee adversely, on a prohibited ground.",
+     "fr": "Constitue un acte discriminatoire le fait, par des moyens directs ou indirects, de refuser d'employer ou de continuer d'employer un individu, ou de le défavoriser en cours d'emploi, pour un motif de distinction illicite.",
+     "cite": [
+      "7"
+     ]
+    },
+    {
+     "en": "Employers may not pay men and women in the same establishment differently for work of equal value, judged by skill, effort, responsibility and working conditions; sex is never a reasonable factor for a difference.",
+     "fr": "L'employeur ne peut pratiquer la disparité salariale entre les hommes et les femmes qui exécutent, dans le même établissement, des fonctions équivalentes, appréciées selon les qualifications, les efforts, les responsabilités et les conditions de travail; le sexe ne justifie jamais une différence.",
+     "cite": [
+      "11"
+     ]
+    },
+    {
+     "en": "Harassment on a prohibited ground, including sexual harassment, is discriminatory in services, housing and employment, and so is retaliating against someone who filed a complaint.",
+     "fr": "Le harcèlement fondé sur un motif de distinction illicite, y compris le harcèlement sexuel, est un acte discriminatoire en matière de services, de logement et d'emploi, tout comme les représailles contre une personne qui a déposé une plainte.",
+     "cite": [
+      "14",
+      "14.1"
+     ]
+    },
+    {
+     "en": "A requirement or justification can stand only if accommodating the people affected would cause undue hardship, considering health, safety and cost. This applies to direct and adverse-effect discrimination alike.",
+     "fr": "Une exigence ou une justification n'est admise que si les mesures destinées à répondre aux besoins des personnes touchées imposeraient une contrainte excessive en matière de santé, de sécurité et de coûts. Cela vaut pour la discrimination directe comme pour la discrimination par suite d'un effet préjudiciable.",
+     "cite": [
+      "15"
+     ]
+    },
+    {
+     "en": "Special programs that prevent or reduce disadvantage linked to a prohibited ground are not discriminatory.",
+     "fr": "Les programmes spéciaux destinés à prévenir ou à réduire les désavantages liés à un motif de distinction illicite ne sont pas discriminatoires.",
+     "cite": [
+      "16"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": {
+    "en": "Responsible institutions",
+    "fr": "Institutions responsables"
+   },
+   "items": [
+    {
+     "en": "It creates the Canadian Human Rights Commission, which includes an Accessibility Commissioner and a Pay Equity Commissioner.",
+     "fr": "Elle constitue la Commission canadienne des droits de la personne, qui comprend un commissaire à l'accessibilité et un Commissaire à l'équité salariale.",
+     "cite": [
+      "26"
+     ]
+    },
+    {
+     "en": "The Commission runs public information and research programs, works with provincial bodies, can review federal regulations for consistency with the Act's principle, and can issue binding guidelines.",
+     "fr": "La Commission mène des programmes d'information et de recherche, collabore avec les organismes provinciaux, peut examiner les règlements fédéraux au regard du principe de la loi et peut donner des lignes directrices qui la lient.",
+     "cite": [
+      "27"
+     ]
+    },
+    {
+     "en": "The Commission is designated to monitor how the Government of Canada implements the Convention on the Rights of Persons with Disabilities.",
+     "fr": "La Commission est désignée pour suivre la mise en œuvre, par le gouvernement du Canada, de la Convention relative aux droits des personnes handicapées.",
+     "cite": [
+      "28.1"
+     ]
+    },
+    {
+     "en": "It creates the Canadian Human Rights Tribunal, of up to 18 members.",
+     "fr": "Elle constitue le Tribunal canadien des droits de la personne, composé d'au plus dix-huit membres.",
+     "cite": [
+      "48.1"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": {
+    "en": "Enforcement and remedies",
+    "fr": "Application et recours"
+   },
+   "items": [
+    {
+     "en": "Any individual or group with reasonable grounds can file a complaint with the Commission, and the Commission can start one itself.",
+     "fr": "Tout individu ou groupe ayant des motifs raisonnables peut déposer une plainte devant la Commission, et celle-ci peut se saisir elle-même d'une plainte.",
+     "cite": [
+      "40"
+     ]
+    },
+    {
+     "en": "The Commission may decline a complaint if other procedures should be used first, if it is outside its jurisdiction, trivial or in bad faith, or if it comes more than a year after the events, unless the Commission allows longer.",
+     "fr": "La Commission peut juger une plainte irrecevable s'il faut d'abord épuiser d'autres recours, si elle échappe à sa compétence, est futile ou de mauvaise foi, ou si elle est déposée plus d'un an après les faits, à moins que la Commission n'accorde un délai plus long.",
+     "cite": [
+      "41"
+     ]
+    },
+    {
+     "en": "After an investigation, the Commission either refers the complaint to the Tribunal for an inquiry or dismisses it.",
+     "fr": "Après enquête, la Commission demande au Tribunal d'instruire la plainte ou la rejette.",
+     "cite": [
+      "44",
+      "49"
+     ]
+    },
+    {
+     "en": "If a complaint is substantiated, the Tribunal can order the practice to stop, special programs, restoring what was denied, lost wages and expenses, up to $20,000 for pain and suffering, and up to $20,000 more for wilful or reckless discrimination.",
+     "fr": "Si la plainte est fondée, le Tribunal peut ordonner la fin de l'acte, des programmes spéciaux, le rétablissement des droits refusés, l'indemnisation des salaires perdus et des dépenses, jusqu'à 20 000 $ pour préjudice moral et jusqu'à 20 000 $ de plus en cas d'acte délibéré ou inconsidéré.",
+     "cite": [
+      "53"
+     ]
+    },
+    {
+     "en": "Tribunal orders can be enforced as orders of the Federal Court.",
+     "fr": "Les ordonnances du Tribunal peuvent être exécutées comme des ordonnances de la Cour fédérale.",
+     "cite": [
+      "57"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": {
+    "en": "Reporting and review",
+    "fr": "Rapports et examen"
+   },
+   "items": [
+    {
+     "en": "The Commission and the Tribunal each report to Parliament every year, and the Commission can make special reports on urgent matters at any time.",
+     "fr": "La Commission et le Tribunal présentent chacun un rapport annuel au Parlement, et la Commission peut présenter à tout moment des rapports spéciaux sur des questions urgentes.",
+     "cite": [
+      "61"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": {
+    "en": "Limits set by the text itself",
+    "fr": "Limites fixées par le texte lui-même"
+   },
+   "items": [
+    {
+     "en": "Bona fide occupational requirements and bona fide justifications are not discriminatory, subject to the duty to accommodate up to undue hardship; for the Canadian Forces this is subject to the principle of universality of service.",
+     "fr": "Les exigences professionnelles justifiées et les motifs justifiables ne sont pas discriminatoires, sous réserve de l'obligation d'accommodement jusqu'à la contrainte excessive; pour les Forces canadiennes, cela est assujetti au principe de l'universalité du service.",
+     "cite": [
+      "15"
+     ]
+    },
+    {
+     "en": "Meeting accessibility standards set by regulation, or an accommodation plan the Commission has approved, shields those matters from disability complaints.",
+     "fr": "Le respect des normes d'accès établies par règlement, ou d'un plan d'adaptation approuvé par la Commission, met ces questions à l'abri des plaintes fondées sur la déficience.",
+     "cite": [
+      "17",
+      "24"
+     ]
+    },
+    {
+     "en": "A Tribunal order cannot require removing someone who accepted a job in good faith, or evicting a good-faith occupant.",
+     "fr": "Une ordonnance du Tribunal ne peut exiger le retrait d'un employé qui a accepté son poste de bonne foi, ni l'expulsion d'un occupant de bonne foi.",
+     "cite": [
+      "54"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": {
+    "en": "Implementation evidence, court decisions and criticism",
+    "fr": "Preuves de mise en œuvre, décisions judiciaires et critiques"
+   },
+   "items": [
+    {
+     "en": "One decision under the Act is in the collection: the Canadian Human Rights Tribunal's 2016 CHRT 2, on a complaint filed in 2007 under section 5, found that Canada's First Nations child and family services and its narrow definition of Jordan's Principle were discriminatory. No reports, audits or published criticism are in the collection yet.",
+     "fr": "Une décision rendue en vertu de la loi figure dans la collection : la décision 2016 TCDP 2 du Tribunal canadien des droits de la personne, sur une plainte déposée en 2007 en vertu de l'article 5, a conclu que les services à l'enfance et à la famille des Premières Nations et la définition étroite du principe de Jordan appliquée par le Canada étaient discriminatoires. Aucun rapport, aucune vérification ni aucune critique publiée ne figure encore dans la collection.",
+     "cite": [
+      "5"
+     ]
+    }
+   ]
+  }
+ ]
+}

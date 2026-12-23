@@ -166,28 +166,6 @@
       "notes": "Citation-only: BAILII's terms forbid storing its copy, and its site refused automated reading. A person should confirm the page, date and report citation and add them here."
     },
     {
-      "id": "INTL/convention/crpd",
-      "backlog_priority": 17,
-      "document_type": "international_convention",
-      "record_family": "judicial_rights",
-      "legal_force": "international_commitment",
-      "jurisdiction_code": "INTL",
-      "candidate_domains": [
-        "DEI-03"
-      ],
-      "languages": {
-        "en": {
-          "title": "Convention on the Rights of Persons with Disabilities"
-        }
-      },
-      "original": {
-        "source_id": "canada-treaties",
-        "inbox": "crpd/canada-treaty-series.pdf"
-      },
-      "entered_by": "Claude (title from the research backlog; no fact checked yet)",
-      "notes": "Waiting for Canada's publication of the treaty (Canada Treaty Series, treaty-accord.gc.ca), saved as .data/inbox/crpd/canada-treaty-series.pdf. Signature, ratification, any reservation and the Optional Protocol are separate events to enter from Canada's treaty record, not from memory."
-    },
-    {
       "id": "CA/act/historical/1946/canadian-citizenship",
       "backlog_priority": 6,
       "document_type": "act",
@@ -1211,13 +1189,42 @@
             "citation",
             "summary"
           ]
+        },
+        {
+          "url": "https://pier21.ca/research/immigration-history/chinese-immigration-act-1923",
+          "read_on": "2026-12-23",
+          "facts": [
+            "what came after"
+          ]
+        },
+        {
+          "url": "https://pier21.ca/before-and-after-1923-chinese-exclusion-context",
+          "read_on": "2026-12-23",
+          "facts": [
+            "what came after"
+          ]
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
-      "summary_checked_against": "cited page"
+      "summary_checked_against": "cited page",
+      "later": [
+        {
+          "year": 1923,
+          "record": "CA/historical/1923/chinese-immigration-act",
+          "evidence": "https://pier21.ca/research/immigration-history/chinese-immigration-act-1923",
+          "en": "Repealed, with all other legislation on Chinese immigration and the entrance duty, by the Chinese Immigration Act, 1923.",
+          "fr": "Abrogée, avec toutes les autres lois sur l'immigration chinoise et le droit d'entrée, par la Chinese Immigration Act de 1923."
+        },
+        {
+          "year": 2006,
+          "evidence": "https://pier21.ca/before-and-after-1923-chinese-exclusion-context",
+          "en": "In 2006 Prime Minister Stephen Harper issued a formal apology for the head tax and the exclusion era. Redress included payments of $20,000 to people who paid the head tax, or to their spouses if they had died.",
+          "fr": "En 2006, le premier ministre Stephen Harper a présenté des excuses officielles pour la taxe d'entrée et la période d'exclusion. La réparation comprenait des paiements de 20 000 $ aux personnes qui avaient payé la taxe, ou à leur conjoint si elles étaient décédées."
+        }
+      ]
     },
     {
       "id": "CA/historical/1885/electoral-franchise-act",
@@ -1345,13 +1352,28 @@
             "citation",
             "summary"
           ]
+        },
+        {
+          "url": "https://www.pm.gc.ca/en/news/news-releases/2016/05/18/prime-minister-delivers-formal-komagata-maru-apology-house-commons",
+          "read_on": "2026-12-23",
+          "facts": [
+            "what came after"
+          ]
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
-      "summary_checked_against": "cited page"
+      "summary_checked_against": "cited page",
+      "later": [
+        {
+          "year": 2016,
+          "evidence": "https://www.pm.gc.ca/en/news/news-releases/2016/05/18/prime-minister-delivers-formal-komagata-maru-apology-house-commons",
+          "en": "On May 18, 2016, Prime Minister Justin Trudeau apologized in the House of Commons for the laws in force at the time of the Komagata Maru incident of 1914, when most of the ship's 376 passengers were denied entry.",
+          "fr": "Le 18 mai 2016, le premier ministre Justin Trudeau a présenté à la Chambre des communes des excuses pour les lois en vigueur lors de l'incident du Komagata Maru en 1914, lorsque la plupart des 376 passagers du navire se sont vu refuser l'entrée."
+        }
+      ]
     },
     {
       "id": "CA/historical/1910/immigration-act",
@@ -1526,7 +1548,8 @@
           "url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap3&document=index&lang=e",
           "read_on": "2026-12-23",
           "facts": [
-            "governed only the 1917 election"
+            "governed only the 1917 election",
+            "what came after"
           ]
         }
       ],
@@ -1534,7 +1557,16 @@
       "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
-      "summary_checked_against": "cited page"
+      "summary_checked_against": "cited page",
+      "later": [
+        {
+          "year": 1920,
+          "record": "CA/historical/1920/dominion-elections-act",
+          "evidence": "https://www.elections.ca/content.aspx?section=res&dir=his/chap3&document=index&lang=e",
+          "en": "Replaced by the Dominion Elections Act of 1920. The religious groups it had disenfranchised regained the vote when the 1920 Act superseded it.",
+          "fr": "Remplacée par la Dominion Elections Act de 1920. Les groupes religieux qu'elle avait privés du droit de vote l'ont retrouvé lorsque la loi de 1920 l'a remplacée."
+        }
+      ]
     },
     {
       "id": "CA/historical/1920/dominion-elections-act",
@@ -1623,13 +1655,34 @@
             "citation",
             "summary"
           ]
+        },
+        {
+          "url": "https://pier21.ca/before-and-after-1923-chinese-exclusion-context",
+          "read_on": "2026-12-23",
+          "facts": [
+            "what came after"
+          ]
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
-      "summary_checked_against": "cited page"
+      "summary_checked_against": "cited page",
+      "later": [
+        {
+          "year": 1947,
+          "evidence": "https://pier21.ca/before-and-after-1923-chinese-exclusion-context",
+          "en": "Repealed. Pier 21's essay on Chinese exclusion dates the repeal to 1947 and notes that significant barriers remained; its page on the Act itself says the law was repealed in 1946.",
+          "fr": "Abrogée. L'essai de Pier 21 sur l'exclusion des Chinois situe l'abrogation en 1947 et souligne que d'importants obstacles subsistaient; sa page sur la loi elle-même indique qu'elle a été abrogée en 1946."
+        },
+        {
+          "year": 2006,
+          "evidence": "https://pier21.ca/before-and-after-1923-chinese-exclusion-context",
+          "en": "In 2006 Prime Minister Stephen Harper issued a formal apology for the head tax and other immigration restrictions, including the exclusion era of 1923 to 1947.",
+          "fr": "En 2006, le premier ministre Stephen Harper a présenté des excuses officielles pour la taxe d'entrée et d'autres restrictions à l'immigration, dont la période d'exclusion de 1923 à 1947."
+        }
+      ]
     },
     {
       "id": "CA/historical/1934/dominion-franchise-act",
@@ -1760,6 +1813,619 @@
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
+    },
+    {
+      "id": "CA/historical/1985/indian-act-amendment-c-31",
+      "document_type": "historical_policy",
+      "record_family": "legislative",
+      "legal_force": "evidence_only",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-01",
+        "DEI-02"
+      ],
+      "languages": {
+        "en": {
+          "title": "Bill C-31, An Act to amend the Indian Act (1985)",
+          "page_url": "https://www.rcaanc-cirnac.gc.ca/eng/1540405608208/1568898474141"
+        },
+        "fr": {
+          "title": "Projet de loi C-31, Loi modifiant la Loi sur les Indiens (1985)",
+          "page_url": "https://www.rcaanc-cirnac.gc.ca/fra/1540405608208/1568898474141"
+        }
+      },
+      "original": {
+        "source_id": "cirnac-registration",
+        "page_url": "https://www.rcaanc-cirnac.gc.ca/eng/1540405608208/1568898474141"
+      },
+      "related": [
+        "CA/act/I-5"
+      ],
+      "later": [
+        {
+          "year": 2010,
+          "record": "CA/historical/2010/gender-equity-in-indian-registration-act",
+          "evidence": "https://www.rcaanc-cirnac.gc.ca/eng/1540405608208/1568898474141",
+          "en": "Residual sex-based inequities it carried forward were challenged in McIvor v. Canada, which led to Bill C-3.",
+          "fr": "Les iniquités résiduelles qu'elle a reportées ont été contestées dans l'affaire McIvor c. Canada, ce qui a mené au projet de loi C-3."
+        }
+      ],
+      "valid_from_basis": "Year from the cited page; assent and in-force dates are still to be entered from the enacted text.",
+      "summary": {
+        "en": "The government's first attempt to remove sex-based inequities from the Indian Act, made in 1985 in response to the Charter and to international pressure from the Lovelace case heard by the United Nations Human Rights Committee. It let people who had lost status, especially women, be reinstated; removed all enfranchisement provisions; ended the acquisition of status by non-Indian women through marriage; and let bands set their own membership rules. It also created the section 6(1) and 6(2) categories, which carried residual sex-based inequities forward and introduced the second-generation cut-off.",
+        "fr": "Première tentative du gouvernement pour éliminer les iniquités fondées sur le sexe de la Loi sur les Indiens, faite en 1985 en réponse à la Charte et aux pressions internationales découlant de l'affaire Lovelace entendue par le Comité des droits de l'homme des Nations Unies. Elle permettait la réinscription des personnes qui avaient perdu leur statut, surtout des femmes; supprimait toutes les dispositions sur l'émancipation; mettait fin à l'acquisition du statut par mariage pour les femmes non indiennes; et permettait aux bandes de fixer leurs propres règles d'appartenance. Elle créait aussi les catégories des paragraphes 6(1) et 6(2), qui ont reporté des iniquités résiduelles fondées sur le sexe et introduit la règle de la deuxième génération."
+      },
+      "categories": [
+        "DEI-01",
+        "DEI-02"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.rcaanc-cirnac.gc.ca/eng/1540405608208/1568898474141",
+          "read_on": "2026-12-23",
+          "facts": [
+            "title",
+            "summary"
+          ]
+        },
+        {
+          "url": "https://www.rcaanc-cirnac.gc.ca/fra/1540405608208/1568898474141",
+          "read_on": "2026-12-23",
+          "facts": [
+            "French title"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: listed from Crown-Indigenous Relations and Northern Affairs Canada's background page on Indian registration until the enacted text is added. The statute citation is not entered, because the page does not give it.",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
+    },
+    {
+      "id": "CA/historical/2010/gender-equity-in-indian-registration-act",
+      "document_type": "historical_policy",
+      "record_family": "legislative",
+      "legal_force": "evidence_only",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-01",
+        "DEI-02"
+      ],
+      "languages": {
+        "en": {
+          "title": "Gender Equity in Indian Registration Act (Bill C-3), 2010",
+          "page_url": "https://www.rcaanc-cirnac.gc.ca/eng/1540405608208/1568898474141"
+        },
+        "fr": {
+          "title": "Loi sur l'équité entre les sexes relativement à l'inscription au Registre des Indiens (projet de loi C-3), 2010",
+          "page_url": "https://www.rcaanc-cirnac.gc.ca/fra/1540405608208/1568898474141"
+        }
+      },
+      "original": {
+        "source_id": "cirnac-registration",
+        "page_url": "https://www.rcaanc-cirnac.gc.ca/eng/1540405608208/1568898474141"
+      },
+      "related": [
+        "CA/act/I-5",
+        "CA/historical/1985/indian-act-amendment-c-31"
+      ],
+      "later": [
+        {
+          "year": 2017,
+          "record": "CA/historical/2017/indian-act-amendment-s-3",
+          "evidence": "https://www.rcaanc-cirnac.gc.ca/eng/1540405608208/1568898474141",
+          "en": "The inequity it left in place led to further litigation, including Descheneaux, and then to Bill S-3.",
+          "fr": "L'iniquité qu'elle a laissée a entraîné d'autres poursuites, dont l'affaire Descheneaux, puis le projet de loi S-3."
+        }
+      ],
+      "valid_from_basis": "Years of royal assent and coming into effect from the cited page; exact dates are still to be entered from the enacted text.",
+      "summary": {
+        "en": "Received royal assent in 2010 and came into effect in January 2011, in response to McIvor v. Canada. Grandchildren of women who lost status by marrying a non-Indian man became entitled to registration. It did not address a further inequity affecting those women's great-grandchildren.",
+        "fr": "A reçu la sanction royale en 2010 et est entrée en vigueur en janvier 2011, en réponse à l'affaire McIvor c. Canada. Les petits-enfants des femmes qui avaient perdu leur statut en épousant un non-Indien sont devenus admissibles à l'inscription. Elle n'a pas réglé une autre iniquité touchant les arrière-petits-enfants de ces femmes."
+      },
+      "categories": [
+        "DEI-01",
+        "DEI-02"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.rcaanc-cirnac.gc.ca/eng/1540405608208/1568898474141",
+          "read_on": "2026-12-23",
+          "facts": [
+            "title",
+            "summary"
+          ]
+        },
+        {
+          "url": "https://www.rcaanc-cirnac.gc.ca/fra/1540405608208/1568898474141",
+          "read_on": "2026-12-23",
+          "facts": [
+            "French title",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: listed from Crown-Indigenous Relations and Northern Affairs Canada's background page on Indian registration until the enacted text is added. The statute citation is not entered, because the page does not give it.",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
+    },
+    {
+      "id": "CA/historical/2017/indian-act-amendment-s-3",
+      "document_type": "historical_policy",
+      "record_family": "legislative",
+      "legal_force": "evidence_only",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-01",
+        "DEI-02"
+      ],
+      "languages": {
+        "en": {
+          "title": "An Act to amend the Indian Act in response to the Superior Court of Quebec decision in Descheneaux c. Canada (Procureur général) (Bill S-3), 2017",
+          "page_url": "https://www.rcaanc-cirnac.gc.ca/eng/1540405608208/1568898474141"
+        },
+        "fr": {
+          "title": "Loi modifiant la Loi sur les Indiens pour donner suite à la décision de la Cour supérieure du Québec dans l'affaire Descheneaux c. Canada (Procureur général) (projet de loi S-3), 2017",
+          "page_url": "https://www.rcaanc-cirnac.gc.ca/fra/1540405608208/1568898474141"
+        }
+      },
+      "original": {
+        "source_id": "cirnac-registration",
+        "page_url": "https://www.rcaanc-cirnac.gc.ca/eng/1540405608208/1568898474141"
+      },
+      "related": [
+        "CA/act/I-5",
+        "CA/historical/2010/gender-equity-in-indian-registration-act"
+      ],
+      "valid_from_basis": "Year from the cited page; the page gives royal assent on December 12, 2017, and parts in force on December 22, 2017.",
+      "summary": {
+        "en": "Received royal assent on December 12, 2017, after the Superior Court of Quebec found in Descheneaux that the registration provisions breached the Charter's equality guarantee. Parts took effect on December 22, 2017. Provisions removing the 1951 cut-off had a delayed coming into force, after consultation.",
+        "fr": "A reçu la sanction royale le 12 décembre 2017, après que la Cour supérieure du Québec eut conclu dans l'affaire Descheneaux que les dispositions sur l'inscription violaient la garantie d'égalité de la Charte. Certaines parties sont entrées en vigueur le 22 décembre 2017. Les dispositions éliminant la date limite de 1951 avaient une entrée en vigueur différée, après consultation."
+      },
+      "categories": [
+        "DEI-01",
+        "DEI-02"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.rcaanc-cirnac.gc.ca/eng/1540405608208/1568898474141",
+          "read_on": "2026-12-23",
+          "facts": [
+            "title",
+            "summary"
+          ]
+        },
+        {
+          "url": "https://www.rcaanc-cirnac.gc.ca/fra/1540405608208/1568898474141",
+          "read_on": "2026-12-23",
+          "facts": [
+            "French title",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: listed from Crown-Indigenous Relations and Northern Affairs Canada's background page on Indian registration until the enacted text is added. The statute citation is not entered, because the page does not give it. The cited page describes the delayed provisions as still to come; whether they are now in force is not entered.",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
+    },
+    {
+      "id": "CA/decision/chrt/2016/first-nations-child-family-services",
+      "document_type": "tribunal_decision",
+      "record_family": "judicial_rights",
+      "legal_force": "judicial_authority",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-01",
+        "DEI-05"
+      ],
+      "languages": {
+        "en": {
+          "title": "First Nations child and family services decision, 2016 CHRT 2",
+          "page_url": "https://www.sac-isc.gc.ca/eng/1500661556435/1533316366163"
+        },
+        "fr": {
+          "title": "Décision sur les services à l'enfance et à la famille des Premières Nations, 2016 TCDP 2",
+          "page_url": "https://www.sac-isc.gc.ca/fra/1500661556435/1533316366163"
+        }
+      },
+      "original": {
+        "source_id": "isc-jordans-principle",
+        "page_url": "https://www.sac-isc.gc.ca/eng/1500661556435/1533316366163"
+      },
+      "citation": {
+        "en": "2016 CHRT 2",
+        "fr": "2016 TCDP 2"
+      },
+      "related": [
+        "CA/act/H-6"
+      ],
+      "later": [
+        {
+          "year": 2021,
+          "evidence": "https://www.sac-isc.gc.ca/eng/1500661556435/1533316366163",
+          "en": "In February 2021 the Tribunal released 2021 CHRT 6 and 2021 CHRT 7, awarding compensation to First Nations children and certain family members.",
+          "fr": "En février 2021, le Tribunal a rendu les décisions 2021 TCDP 6 et 2021 TCDP 7, accordant une indemnisation à des enfants des Premières Nations et à certains membres de leur famille."
+        }
+      ],
+      "valid_from_basis": "Year from the neutral citation; the cited page dates the orders to January 2016.",
+      "summary": {
+        "en": "Decided a complaint the Assembly of First Nations and the First Nations Child and Family Caring Society filed in February 2007 under section 5 of the Canadian Human Rights Act, alleging that inequitable and insufficient funding of child and family services for First Nations on reserve and in Yukon was discriminatory on the basis of race and national or ethnic origin. In January 2016 the Tribunal ordered Canada to stop its discriminatory practices, reform the program and the 1965 Canada–Ontario agreement, and stop applying its narrow definition of Jordan's Principle.",
+        "fr": "Tranchait une plainte déposée en février 2007 par l'Assemblée des Premières Nations et la Société de soutien à l'enfance et à la famille des Premières Nations en vertu de l'article 5 de la Loi canadienne sur les droits de la personne, selon laquelle le financement inéquitable et insuffisant des services à l'enfance et à la famille des Premières Nations dans les réserves et au Yukon était discriminatoire en raison de la race et de l'origine nationale ou ethnique. En janvier 2016, le Tribunal a ordonné au Canada de cesser ses pratiques discriminatoires, de réformer le programme et l'accord Canada-Ontario de 1965, et de cesser d'appliquer sa définition étroite du principe de Jordan."
+      },
+      "categories": [
+        "DEI-01",
+        "DEI-05"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.sac-isc.gc.ca/eng/1500661556435/1533316366163",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        },
+        {
+          "url": "https://www.sac-isc.gc.ca/fra/1500661556435/1533316366163",
+          "read_on": "2026-12-23",
+          "facts": [
+            "French citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: listed from Indigenous Services Canada's timeline on Jordan's Principle and First Nations child and family services until the decision text is added. The party names in the title are not entered, because the cited page does not give the style of cause.",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
+    },
+    {
+      "id": "INTL/convention/1970/icerd",
+      "document_type": "international_convention",
+      "record_family": "judicial_rights",
+      "legal_force": "international_commitment",
+      "jurisdiction_code": "INTL",
+      "candidate_domains": [
+        "DEI-05"
+      ],
+      "languages": {
+        "en": {
+          "title": "International Convention on the Elimination of All Forms of Racial Discrimination",
+          "page_url": "https://www.justice.gc.ca/eng/abt-apd/icg-gci/ihrl-didp/tcp.html"
+        },
+        "fr": {
+          "title": "Convention internationale sur l’élimination de toutes les formes de discrimination raciale",
+          "page_url": "https://www.justice.gc.ca/fra/apd-abt/gci-icg/didp-ihrl/tcp.html"
+        }
+      },
+      "original": {
+        "source_id": "justice-treaties",
+        "page_url": "https://www.justice.gc.ca/eng/abt-apd/icg-gci/ihrl-didp/tcp.html"
+      },
+      "valid_from_basis": "Year of Canada's ratification or accession, from the cited page.",
+      "summary": {
+        "en": "Canada ratified or acceded to it in 1970, according to Justice Canada's list of the main United Nations human rights treaties to which Canada is a party.",
+        "fr": "Le Canada a ratifié ce traité ou y a adhéré en 1970, selon la liste de Justice Canada des principaux traités des Nations Unies en matière de droits de la personne auxquels le Canada est partie."
+      },
+      "categories": [
+        "DEI-05"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.justice.gc.ca/eng/abt-apd/icg-gci/ihrl-didp/tcp.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "title",
+            "year of ratification or accession"
+          ]
+        },
+        {
+          "url": "https://www.justice.gc.ca/fra/apd-abt/gci-icg/didp-ihrl/tcp.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "French title"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: listed from Justice Canada's treaty list until Canada's treaty record (Canada Treaty Series) is added. Signature, ratification dates and any reservations are to be entered from that record, not from memory.",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
+    },
+    {
+      "id": "INTL/convention/1976/iccpr",
+      "document_type": "international_convention",
+      "record_family": "judicial_rights",
+      "legal_force": "international_commitment",
+      "jurisdiction_code": "INTL",
+      "candidate_domains": [
+        "DEI-14"
+      ],
+      "languages": {
+        "en": {
+          "title": "International Covenant on Civil and Political Rights",
+          "page_url": "https://www.justice.gc.ca/eng/abt-apd/icg-gci/ihrl-didp/tcp.html"
+        },
+        "fr": {
+          "title": "Pacte international relatif aux droits civils et politiques",
+          "page_url": "https://www.justice.gc.ca/fra/apd-abt/gci-icg/didp-ihrl/tcp.html"
+        }
+      },
+      "original": {
+        "source_id": "justice-treaties",
+        "page_url": "https://www.justice.gc.ca/eng/abt-apd/icg-gci/ihrl-didp/tcp.html"
+      },
+      "valid_from_basis": "Year of Canada's ratification or accession, from the cited page.",
+      "summary": {
+        "en": "Canada ratified or acceded to it in 1976, according to Justice Canada's list of the main United Nations human rights treaties to which Canada is a party.",
+        "fr": "Le Canada a ratifié ce traité ou y a adhéré en 1976, selon la liste de Justice Canada des principaux traités des Nations Unies en matière de droits de la personne auxquels le Canada est partie."
+      },
+      "categories": [
+        "DEI-14"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.justice.gc.ca/eng/abt-apd/icg-gci/ihrl-didp/tcp.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "title",
+            "year of ratification or accession"
+          ]
+        },
+        {
+          "url": "https://www.justice.gc.ca/fra/apd-abt/gci-icg/didp-ihrl/tcp.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "French title"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: listed from Justice Canada's treaty list until Canada's treaty record (Canada Treaty Series) is added. Signature, ratification dates and any reservations are to be entered from that record, not from memory.",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page",
+      "later": [
+        {
+          "year": 1976,
+          "evidence": "https://www.justice.gc.ca/eng/abt-apd/icg-gci/ihrl-didp/tcp.html",
+          "en": "Canada adhered to the first Optional Protocol, a complaint mechanism in 1976.",
+          "fr": "Le Canada a adhéré à le premier protocole facultatif, un mécanisme de plainte en 1976."
+        }
+      ]
+    },
+    {
+      "id": "INTL/convention/1976/icescr",
+      "document_type": "international_convention",
+      "record_family": "judicial_rights",
+      "legal_force": "international_commitment",
+      "jurisdiction_code": "INTL",
+      "candidate_domains": [
+        "DEI-07"
+      ],
+      "languages": {
+        "en": {
+          "title": "International Covenant on Economic, Social and Cultural Rights",
+          "page_url": "https://www.justice.gc.ca/eng/abt-apd/icg-gci/ihrl-didp/tcp.html"
+        },
+        "fr": {
+          "title": "Pacte international relatif aux droits économiques, sociaux et culturels",
+          "page_url": "https://www.justice.gc.ca/fra/apd-abt/gci-icg/didp-ihrl/tcp.html"
+        }
+      },
+      "original": {
+        "source_id": "justice-treaties",
+        "page_url": "https://www.justice.gc.ca/eng/abt-apd/icg-gci/ihrl-didp/tcp.html"
+      },
+      "valid_from_basis": "Year of Canada's ratification or accession, from the cited page.",
+      "summary": {
+        "en": "Canada ratified or acceded to it in 1976, according to Justice Canada's list of the main United Nations human rights treaties to which Canada is a party.",
+        "fr": "Le Canada a ratifié ce traité ou y a adhéré en 1976, selon la liste de Justice Canada des principaux traités des Nations Unies en matière de droits de la personne auxquels le Canada est partie."
+      },
+      "categories": [
+        "DEI-07"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.justice.gc.ca/eng/abt-apd/icg-gci/ihrl-didp/tcp.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "title",
+            "year of ratification or accession"
+          ]
+        },
+        {
+          "url": "https://www.justice.gc.ca/fra/apd-abt/gci-icg/didp-ihrl/tcp.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "French title"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: listed from Justice Canada's treaty list until Canada's treaty record (Canada Treaty Series) is added. Signature, ratification dates and any reservations are to be entered from that record, not from memory.",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
+    },
+    {
+      "id": "INTL/convention/1981/cedaw",
+      "document_type": "international_convention",
+      "record_family": "judicial_rights",
+      "legal_force": "international_commitment",
+      "jurisdiction_code": "INTL",
+      "candidate_domains": [
+        "DEI-02"
+      ],
+      "languages": {
+        "en": {
+          "title": "Convention on the Elimination of All Forms of Discrimination Against Women",
+          "page_url": "https://www.justice.gc.ca/eng/abt-apd/icg-gci/ihrl-didp/tcp.html"
+        },
+        "fr": {
+          "title": "Convention sur l’élimination de toutes les formes de discrimination à l’égard des femmes",
+          "page_url": "https://www.justice.gc.ca/fra/apd-abt/gci-icg/didp-ihrl/tcp.html"
+        }
+      },
+      "original": {
+        "source_id": "justice-treaties",
+        "page_url": "https://www.justice.gc.ca/eng/abt-apd/icg-gci/ihrl-didp/tcp.html"
+      },
+      "valid_from_basis": "Year of Canada's ratification or accession, from the cited page.",
+      "summary": {
+        "en": "Canada ratified or acceded to it in 1981, according to Justice Canada's list of the main United Nations human rights treaties to which Canada is a party.",
+        "fr": "Le Canada a ratifié ce traité ou y a adhéré en 1981, selon la liste de Justice Canada des principaux traités des Nations Unies en matière de droits de la personne auxquels le Canada est partie."
+      },
+      "categories": [
+        "DEI-02"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.justice.gc.ca/eng/abt-apd/icg-gci/ihrl-didp/tcp.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "title",
+            "year of ratification or accession"
+          ]
+        },
+        {
+          "url": "https://www.justice.gc.ca/fra/apd-abt/gci-icg/didp-ihrl/tcp.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "French title"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: listed from Justice Canada's treaty list until Canada's treaty record (Canada Treaty Series) is added. Signature, ratification dates and any reservations are to be entered from that record, not from memory.",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page",
+      "later": [
+        {
+          "year": 2002,
+          "evidence": "https://www.justice.gc.ca/eng/abt-apd/icg-gci/ihrl-didp/tcp.html",
+          "en": "Canada adhered to its Optional Protocol, a complaint mechanism in 2002.",
+          "fr": "Le Canada a adhéré à son protocole facultatif, un mécanisme de plainte en 2002."
+        }
+      ]
+    },
+    {
+      "id": "INTL/convention/1991/crc",
+      "document_type": "international_convention",
+      "record_family": "judicial_rights",
+      "legal_force": "international_commitment",
+      "jurisdiction_code": "INTL",
+      "candidate_domains": [
+        "DEI-10"
+      ],
+      "languages": {
+        "en": {
+          "title": "Convention on the Rights of the Child",
+          "page_url": "https://www.justice.gc.ca/eng/abt-apd/icg-gci/ihrl-didp/tcp.html"
+        },
+        "fr": {
+          "title": "Convention relative aux droits de l’enfant",
+          "page_url": "https://www.justice.gc.ca/fra/apd-abt/gci-icg/didp-ihrl/tcp.html"
+        }
+      },
+      "original": {
+        "source_id": "justice-treaties",
+        "page_url": "https://www.justice.gc.ca/eng/abt-apd/icg-gci/ihrl-didp/tcp.html"
+      },
+      "valid_from_basis": "Year of Canada's ratification or accession, from the cited page.",
+      "summary": {
+        "en": "Canada ratified or acceded to it in 1991, according to Justice Canada's list of the main United Nations human rights treaties to which Canada is a party.",
+        "fr": "Le Canada a ratifié ce traité ou y a adhéré en 1991, selon la liste de Justice Canada des principaux traités des Nations Unies en matière de droits de la personne auxquels le Canada est partie."
+      },
+      "categories": [
+        "DEI-10"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.justice.gc.ca/eng/abt-apd/icg-gci/ihrl-didp/tcp.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "title",
+            "year of ratification or accession"
+          ]
+        },
+        {
+          "url": "https://www.justice.gc.ca/fra/apd-abt/gci-icg/didp-ihrl/tcp.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "French title"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: listed from Justice Canada's treaty list until Canada's treaty record (Canada Treaty Series) is added. Signature, ratification dates and any reservations are to be entered from that record, not from memory.",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
+    },
+    {
+      "id": "INTL/convention/2010/crpd",
+      "document_type": "international_convention",
+      "record_family": "judicial_rights",
+      "legal_force": "international_commitment",
+      "jurisdiction_code": "INTL",
+      "candidate_domains": [
+        "DEI-03"
+      ],
+      "languages": {
+        "en": {
+          "title": "Convention on the Rights of Persons with Disabilities",
+          "page_url": "https://www.justice.gc.ca/eng/abt-apd/icg-gci/ihrl-didp/tcp.html"
+        },
+        "fr": {
+          "title": "Convention relative aux droits des personnes handicapées",
+          "page_url": "https://www.justice.gc.ca/fra/apd-abt/gci-icg/didp-ihrl/tcp.html"
+        }
+      },
+      "original": {
+        "source_id": "justice-treaties",
+        "page_url": "https://www.justice.gc.ca/eng/abt-apd/icg-gci/ihrl-didp/tcp.html"
+      },
+      "valid_from_basis": "Year of Canada's ratification or accession, from the cited page.",
+      "summary": {
+        "en": "Canada ratified or acceded to it in 2010, according to Justice Canada's list of the main United Nations human rights treaties to which Canada is a party.",
+        "fr": "Le Canada a ratifié ce traité ou y a adhéré en 2010, selon la liste de Justice Canada des principaux traités des Nations Unies en matière de droits de la personne auxquels le Canada est partie."
+      },
+      "categories": [
+        "DEI-03"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.justice.gc.ca/eng/abt-apd/icg-gci/ihrl-didp/tcp.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "title",
+            "year of ratification or accession"
+          ]
+        },
+        {
+          "url": "https://www.justice.gc.ca/fra/apd-abt/gci-icg/didp-ihrl/tcp.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "French title"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: listed from Justice Canada's treaty list until Canada's treaty record (Canada Treaty Series) is added. Signature, ratification dates and any reservations are to be entered from that record, not from memory.",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page",
+      "later": [
+        {
+          "year": 2018,
+          "evidence": "https://www.justice.gc.ca/eng/abt-apd/icg-gci/ihrl-didp/tcp.html",
+          "en": "Canada adhered to its Optional Protocol in 2018.",
+          "fr": "Le Canada a adhéré à son protocole facultatif en 2018."
+        }
+      ],
+      "backlog_priority": 17,
+      "related": [
+        "CA/act/H-6"
+      ]
     }
   ]
 }

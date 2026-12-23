@@ -1,0 +1,251 @@
+{
+ "canonical": "CA/act/E-5.401",
+ "written": "2026-12-23",
+ "based_on_version": 10,
+ "method": "Written with AI from the Act's current consolidated text (ADR-019). Every point cites the sections it summarizes; the site build fails if a cited section is no longer in the current text.",
+ "sections": [
+  {
+   "heading": {
+    "en": "Purpose and principles",
+    "fr": "Objet et principes"
+   },
+   "items": [
+    {
+     "en": "The Act aims for equality in the workplace, so that no one is denied employment opportunities or benefits for reasons unrelated to ability.",
+     "fr": "La loi vise l'égalité en milieu de travail, de façon que nul ne se voie refuser d'avantages ou de chances en matière d'emploi pour des motifs étrangers à sa compétence.",
+     "cite": [
+      "2"
+     ]
+    },
+    {
+     "en": "It aims to correct the disadvantage in employment experienced by women, Aboriginal peoples, persons with disabilities and members of visible minorities, on the principle that employment equity means more than treating people the same way: it also requires special measures and accommodating differences.",
+     "fr": "Elle vise à corriger les désavantages subis dans l'emploi par les femmes, les autochtones, les personnes handicapées et les membres des minorités visibles, selon le principe que l'équité en matière d'emploi ne consiste pas seulement à traiter les personnes de la même façon, mais exige aussi des mesures spéciales et des aménagements adaptés aux différences.",
+     "cite": [
+      "2"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": {
+    "en": "Key definitions and areas",
+    "fr": "Définitions et domaines clés"
+   },
+   "items": [
+    {
+     "en": "The designated groups are women, Aboriginal peoples (Indians, Inuit and Métis), persons with disabilities and members of visible minorities.",
+     "fr": "Les groupes désignés sont les femmes, les autochtones (Indiens, Inuits et Métis), les personnes handicapées et les membres des minorités visibles.",
+     "cite": [
+      "3"
+     ]
+    },
+    {
+     "en": "Persons with disabilities are people with a long-term or recurring impairment who consider themselves, or believe an employer would consider them, disadvantaged in employment because of it, including people whose limitations are accommodated in their current job.",
+     "fr": "Les personnes handicapées sont celles qui ont une déficience durable ou récurrente et qui se considèrent désavantagées en emploi en raison de celle-ci, ou croient qu'un employeur les considérerait ainsi, y compris celles dont les limitations font l'objet de mesures d'adaptation dans leur emploi actuel.",
+     "cite": [
+      "3"
+     ]
+    },
+    {
+     "en": "The Act defines members of visible minorities as persons, other than Aboriginal peoples, who are non-Caucasian in race or non-white in colour.",
+     "fr": "La loi définit les minorités visibles comme les personnes, autres que les autochtones, qui ne sont pas de race blanche ou qui n'ont pas la peau blanche.",
+     "cite": [
+      "3"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": {
+    "en": "Who is covered and who is excluded",
+    "fr": "Qui est visé et qui est exclu"
+   },
+   "items": [
+    {
+     "en": "It applies to private sector employers with 100 or more employees in federal works, undertakings or businesses, and to Crown corporations of that size.",
+     "fr": "Elle s'applique aux employeurs du secteur privé comptant au moins cent salariés dans une entreprise fédérale, ainsi qu'aux sociétés d'État de cette taille.",
+     "cite": [
+      "3",
+      "4"
+     ]
+    },
+    {
+     "en": "It also applies to the core federal public administration, to separate agencies with 100 or more employees, and to other parts of the public sector, including the Canadian Forces and the RCMP, that the Governor in Council specifies.",
+     "fr": "Elle s'applique aussi à l'administration publique fédérale centrale, aux organismes distincts d'au moins cent salariés et à d'autres éléments du secteur public, y compris les Forces canadiennes et la GRC, désignés par le gouverneur en conseil.",
+     "cite": [
+      "4"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": {
+    "en": "Obligations it creates",
+    "fr": "Obligations qu'elle crée"
+   },
+   "items": [
+    {
+     "en": "Employers must identify and remove barriers in their employment systems, and adopt positive policies and reasonable accommodations so that designated groups are represented in each occupational group in line with the available workforce.",
+     "fr": "L'employeur doit déterminer et supprimer les obstacles découlant de ses systèmes d'emploi, et adopter des règles positives et des mesures d'adaptation raisonnables pour que les groupes désignés soient représentés dans chaque catégorie professionnelle en proportion de la population active disponible.",
+     "cite": [
+      "5"
+     ]
+    },
+    {
+     "en": "Employers must survey and analyze their workforce to measure under-representation, and review their employment systems, policies and practices for barriers. Only employees who identify themselves are counted.",
+     "fr": "L'employeur doit recueillir des renseignements sur son effectif et l'analyser pour mesurer la sous-représentation, et étudier ses systèmes, règles et usages d'emploi pour y déceler des obstacles. Seuls les salariés qui s'identifient sont comptés.",
+     "cite": [
+      "9"
+     ]
+    },
+    {
+     "en": "Employers must prepare an employment equity plan with short-term measures, a timetable and numerical goals, make all reasonable efforts to carry it out, monitor it, and revise it periodically.",
+     "fr": "L'employeur doit élaborer un plan d'équité en matière d'emploi comportant des mesures à court terme, un calendrier et des objectifs quantitatifs, faire tous les efforts raisonnables pour le mettre en œuvre, en assurer le suivi et le réviser périodiquement.",
+     "cite": [
+      "10",
+      "11",
+      "12",
+      "13"
+     ]
+    },
+    {
+     "en": "Employers must inform employees about employment equity, consult employee representatives (with bargaining agents taking part), and keep employment equity records.",
+     "fr": "L'employeur doit informer ses salariés sur l'équité en matière d'emploi, consulter leurs représentants (les agents négociateurs y participant) et tenir des dossiers sur l'équité en matière d'emploi.",
+     "cite": [
+      "14",
+      "15",
+      "17"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": {
+    "en": "Responsible institutions",
+    "fr": "Institutions responsables"
+   },
+   "items": [
+    {
+     "en": "The Canadian Human Rights Commission enforces employers' main obligations through compliance audits, and is to rely on persuasion and written undertakings, using directions and orders only as a last resort.",
+     "fr": "La Commission canadienne des droits de la personne contrôle l'observation des principales obligations des employeurs par des vérifications, en privilégiant la persuasion et les engagements écrits, et en ne recourant aux ordres et ordonnances qu'en dernier ressort.",
+     "cite": [
+      "22",
+      "23",
+      "25"
+     ]
+    },
+    {
+     "en": "Employment Equity Review Tribunals, drawn from members of the Canadian Human Rights Tribunal, review the Commission's directions.",
+     "fr": "Des tribunaux de l'équité en matière d'emploi, formés de membres du Tribunal canadien des droits de la personne, révisent les ordres de la Commission.",
+     "cite": [
+      "28"
+     ]
+    },
+    {
+     "en": "The Minister runs information and research programs, advises private sector employers, and recognizes outstanding achievement.",
+     "fr": "Le ministre mène des programmes d'information et de recherche, conseille les employeurs du secteur privé et souligne les réalisations exceptionnelles.",
+     "cite": [
+      "42"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": {
+    "en": "Enforcement and remedies",
+    "fr": "Application et recours"
+   },
+   "items": [
+    {
+     "en": "A review tribunal can confirm, vary or rescind the Commission's direction and make any other reasonable order to remedy non-compliance. Its orders can be enforced as Federal Court orders.",
+     "fr": "Le tribunal de révision peut confirmer, modifier ou annuler l'ordre de la Commission et prendre toute autre mesure corrective indiquée. Ses ordonnances peuvent être exécutées comme celles de la Cour fédérale.",
+     "cite": [
+      "30",
+      "31"
+     ]
+    },
+    {
+     "en": "A private sector employer that fails to file its annual report, leaves out required information, or knowingly gives false information commits a violation, with monetary penalties of up to $10,000, or $50,000 for repeated or continued violations.",
+     "fr": "L'employeur du secteur privé qui ne dépose pas son rapport annuel, omet des renseignements exigés ou fournit sciemment des données fausses commet une violation passible d'une sanction pécuniaire d'au plus 10 000 $, ou 50 000 $ en cas de récidive ou de violation continue.",
+     "cite": [
+      "35",
+      "36"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": {
+    "en": "Reporting and review",
+    "fr": "Rapports et examen"
+   },
+   "items": [
+    {
+     "en": "Private sector employers file a report every year by June 1 on the representation of designated groups, and the reports are open to public inspection.",
+     "fr": "Les employeurs du secteur privé déposent chaque année, au plus tard le 1er juin, un rapport sur la représentation des groupes désignés, que le public peut consulter.",
+     "cite": [
+      "18",
+      "19"
+     ]
+    },
+    {
+     "en": "The Minister tables a yearly consolidation and analysis of those reports, the President of the Treasury Board tables a yearly report on the federal public administration, and the Commission reports on its activities under this Act in its annual report.",
+     "fr": "Le ministre dépose chaque année une synthèse et une analyse de ces rapports, le président du Conseil du Trésor dépose un rapport annuel sur l'administration publique fédérale, et la Commission rend compte de ses activités au titre de la loi dans son rapport annuel.",
+     "cite": [
+      "20",
+      "21",
+      "32"
+     ]
+    },
+    {
+     "en": "A House of Commons committee is to review the Act's provisions and operation every five years.",
+     "fr": "Un comité de la Chambre des communes doit examiner les dispositions et l'application de la loi tous les cinq ans.",
+     "cite": [
+      "44"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": {
+    "en": "Limits set by the text itself",
+    "fr": "Limites fixées par le texte lui-même"
+   },
+   "items": [
+    {
+     "en": "Employers are not required to take measures causing undue hardship, to hire or promote people without the essential qualifications, to set aside merit where the Public Service Employment Act requires it, or to create new positions; directions and orders are limited in the same way.",
+     "fr": "L'employeur n'est pas tenu de prendre des mesures lui causant un préjudice injustifié, d'engager ou de promouvoir des personnes sans les qualifications essentielles, d'écarter le mérite lorsque la Loi sur l'emploi dans la fonction publique l'exige, ni de créer des postes; les ordres et ordonnances sont limités de la même façon.",
+     "cite": [
+      "6",
+      "33"
+     ]
+    },
+    {
+     "en": "Seniority rights for layoffs and recalls are not employment barriers under the Act.",
+     "fr": "Les droits d'ancienneté en matière de licenciement et de rappel ne constituent pas des obstacles au sens de la loi.",
+     "cite": [
+      "8"
+     ]
+    },
+    {
+     "en": "A private sector employer primarily serving Aboriginal peoples may prefer or hire only Aboriginal peoples, unless that would be discriminatory under the Canadian Human Rights Act.",
+     "fr": "L'employeur du secteur privé dont les activités sont principalement axées sur les intérêts des autochtones peut n'employer que des autochtones ou leur donner la préférence, sauf si cette pratique est discriminatoire au sens de la Loi canadienne sur les droits de la personne.",
+     "cite": [
+      "7"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": {
+    "en": "Implementation evidence, court decisions and criticism",
+    "fr": "Preuves de mise en œuvre, décisions judiciaires et critiques"
+   },
+   "items": [],
+   "empty": {
+    "en": "No reports, audits, court decisions or published criticism about this Act are in the collection yet, so none is summarized here. Their absence says nothing about how the Act has worked.",
+    "fr": "Aucun rapport, aucune vérification, aucune décision judiciaire ni aucune critique publiée sur cette loi ne figure encore dans la collection; rien n'est donc résumé ici. Leur absence ne dit rien sur l'efficacité de la loi."
+   }
+  }
+ ]
+}

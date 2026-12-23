@@ -1,6 +1,8 @@
 """Interface words in both official languages (ADR-008). Law text and titles come from the records."""
 
 SECTIONS = {
+    "cite": {"en": "research/how-to-cite", "fr": "recherche/comment-citer"},
+    "feed": {"en": "research/updates", "fr": "recherche/mises-a-jour"},
     "acts": {"en": "acts", "fr": "lois"},
     "regulations": {"en": "regulations", "fr": "reglements"},
     "categories": {"en": "categories", "fr": "categories"},
@@ -33,7 +35,7 @@ SECTIONS = {
 NAV_GROUPS = [("explore", "explore", ["records", "categories", "legislation", "historical", "constitution", "timeline"]),
               ("across", "jurisdictions", ["federal", "jurisdictions", "municipal", "comparison"]),
               ("gaps", "gaps", ["implementation", "commitments", "change", "unresolved"]),
-              ("research", "research", ["sources", "coverage", "methods", "data"]),
+              ("research", "research", ["sources", "coverage", "methods", "data", "cite", "feed"]),
               ("about", "about", ["about", "principles", "report"])]
 # pages that sit inside a group without their own entry in its list: the entry they belong under
 NAV_PARENT = {"acts": "legislation", "regulations": "legislation"}
@@ -1001,3 +1003,119 @@ T["fr"].update({
     "history_scope": "Tout ce qui figure ici est fédéral. Bien des lois historiques, les projets de loi et le droit provincial ne sont pas encore dans la collection : ce n'est donc pas encore une histoire complète. Pour en savoir plus :",
     "history_nocat": "Les textes constitutionnels, et certaines décisions judiciaires, n'ont pas encore de catégorie : ils n'apparaissent que lorsque toutes les catégories sont affichées.",
 })
+
+
+# Indian Act amendments, a tribunal decision, treaties, and what happened to each law afterwards (2026-12-23).
+for _lang, _w in {
+    "en": {
+        "historical_intro": "Laws from before Justice Canada's collection begins, including laws that excluded people from immigrating or voting because of who they were, and amending Acts whose history the current text of a law does not show.",
+        "historical_note": "Each is listed from the page cited on it, a museum or government history, until the enacted text is added. Dates are mostly years for now, and the summaries are paraphrased from those pages.",
+        "constitution_intro": "The Constitution Acts as the UK Parliament enacted them, the Charter's equality section, court and tribunal decisions we cite, and the main UN human rights treaties Canada has joined.",
+        "later_heading": "What came after",
+        "later_record": "See {title}",
+        "later_source": "(source)",
+        "related_heading": "Related records",
+        "categories_others": "Historical laws, decisions and treaties",
+    },
+    "fr": {
+        "historical_intro": "Des lois antérieures à la collection de Justice Canada, dont des lois qui excluaient des personnes de l'immigration ou du vote en raison de qui elles étaient, et des lois modificatives dont le texte actuel d'une loi ne montre pas l'histoire.",
+        "historical_note": "Chacune est inscrite d'après la page qui y est citée, l'histoire d'un musée ou d'un organisme public, jusqu'à ce que le texte édicté soit ajouté. Les dates ne sont pour la plupart que des années, et les résumés sont des paraphrases de ces pages.",
+        "constitution_intro": "Les lois constitutionnelles telles qu'édictées par le Parlement du Royaume-Uni, l'article de la Charte sur l'égalité, les décisions judiciaires et de tribunaux citées, et les principaux traités des Nations Unies sur les droits de la personne auxquels le Canada est partie.",
+        "later_heading": "Ce qui a suivi",
+        "later_record": "Voir {title}",
+        "later_source": "(source)",
+        "related_heading": "Textes liés",
+        "categories_others": "Lois historiques, décisions et traités",
+    },
+}.items():
+    T[_lang].update(_w)
+for _lang, _basis in {
+    "en": {"tribunal_decision": "The year of the neutral citation. The date of the decision is still to be entered from the decision.",
+           "international_convention": "The year Canada ratified or acceded to the treaty, from the cited page. The exact date is still to be entered from Canada's treaty record."},
+    "fr": {"tribunal_decision": "L'année de la référence neutre. La date de la décision reste à inscrire d'après la décision.",
+           "international_convention": "L'année où le Canada a ratifié le traité ou y a adhéré, selon la page citée. La date exacte reste à inscrire d'après le registre des traités du Canada."},
+}.items():
+    T[_lang]["year_basis"].update(_basis)
+T["en"]["types"]["tribunal_decision"] = T["en"]["kind_names"]["tribunal_decision"] = "Tribunal decision"
+T["fr"]["types"]["tribunal_decision"] = T["fr"]["kind_names"]["tribunal_decision"] = "Décision de tribunal"
+T["en"]["kind_names"].setdefault("historical_policy", "Historical law")
+T["fr"]["kind_names"].setdefault("historical_policy", "Loi historique")
+T["en"]["f_kinds"]["decision"] = "Court and tribunal decisions"
+T["fr"]["f_kinds"]["decision"] = "Décisions judiciaires et de tribunaux"
+T["en"]["ev_kinds"]["decision"] = "Court or tribunal decision"
+T["fr"]["ev_kinds"]["decision"] = "Décision judiciaire ou de tribunal"
+T["en"]["explore_desc"]["historical"] = "Laws that shaped who could immigrate, vote or be registered under the Indian Act, including laws that excluded people, and what came after them."
+T["fr"]["explore_desc"]["historical"] = "Des lois qui ont déterminé qui pouvait immigrer, voter ou être inscrit en vertu de la Loi sur les Indiens, y compris des lois d'exclusion, et ce qui a suivi."
+T["en"]["explore_desc"]["constitution"] = "The Constitution Acts, the Charter's equality rights, court and tribunal decisions, and UN human rights treaties, kept apart by kind."
+T["fr"]["explore_desc"]["constitution"] = "Les lois constitutionnelles, les droits à l'égalité de la Charte, des décisions judiciaires et de tribunaux, et des traités des Nations Unies, classés par type."
+
+
+# Paged "All records", how to cite, and the updates feed (2026-12-23).
+for _lang, _w in {
+    "en": {
+        "records_intro": "Every record the project holds, in alphabetical order, split into pages. The filter searches every page.",
+        "records_pages": "Pages of all records",
+        "records_page_of": "Page {i} of {n}, out of {total} records.",
+        "records_filter_all": "Search all records by title, number, kind or topic",
+        "records_more": "Showing the first {n}; add a word to narrow the list.",
+        "cite_title": "How to cite",
+        "cite_intro": "This site is a research collection, not an official publication. Cite it for what it adds (the summaries, profiles, categories and links between records) and cite the official text for the law itself.",
+        "cite_site_h": "The site as a whole",
+        "cite_page_h": "A page",
+        "cite_page_p": "Every record page has a \u201cCite this page\u201d box with this filled in.",
+        "cite_law_h": "The law itself",
+        "cite_law_p": "Laws, decisions and treaties should be cited from their official sources. Each record page links to the source it was read from; official texts are on Justice Laws, the courts' and tribunals' own sites, and Canada's treaty records.",
+        "cite_data_h": "The data files",
+        "cite_data_p": "The project's own data (summaries, profiles, categories, links) is under CC BY 4.0: credit \u201cCanada's Unfinished Record\u201d and link to the file. Each law keeps its source's terms.",
+        "cite_changes": "Pages change when the site is rebuilt, so give the date you read them. Corrections are made in public through the error-report page.",
+        "cite_format_site": "Canada's Unfinished Record. {url}. Accessed {accessed}.",
+        "cite_format_page": "\u201c{title}.\u201d Canada's Unfinished Record. {url}. Page built {built}. Accessed {accessed}.",
+        "cite_format_data": "Canada's Unfinished Record. {file}. {url}. Built {built}. CC BY 4.0.",
+        "cite_accessed": "[date you read it]",
+        "cite_this": "Cite this page",
+        "feed_title": "Updates",
+        "feed_intro": "What has changed in the collection, newest first: new records, research profiles, and new versions of laws. The same list is available as an Atom feed for feed readers.",
+        "feed_link": "Subscribe with a feed reader (Atom)",
+        "feed_new_record": "New record: {title}",
+        "feed_profile": "Research profile: {title}",
+        "feed_version": "New version of {title}",
+    },
+    "fr": {
+        "records_intro": "Tous les textes que conserve le projet, par ordre alphabétique, répartis sur plusieurs pages. Le filtre cherche dans toutes les pages.",
+        "records_pages": "Pages de tous les textes",
+        "records_page_of": "Page {i} de {n}, sur {total} textes.",
+        "records_filter_all": "Chercher dans tous les textes par titre, numéro, type ou thème",
+        "records_more": "Les {n} premiers sont affichés; ajoutez un mot pour réduire la liste.",
+        "cite_title": "Comment citer",
+        "cite_intro": "Ce site est une collection de recherche, non une publication officielle. Citez-le pour ce qu'il ajoute (résumés, profils, catégories et liens entre les textes) et citez le texte officiel pour la loi elle-même.",
+        "cite_site_h": "Le site dans son ensemble",
+        "cite_page_h": "Une page",
+        "cite_page_p": "Chaque page de texte comporte un encadré \u00ab Citer cette page \u00bb déjà rempli.",
+        "cite_law_h": "La loi elle-même",
+        "cite_law_p": "Les lois, décisions et traités doivent être cités d'après leurs sources officielles. Chaque page renvoie à la source d'où le texte a été lu; les textes officiels se trouvent sur le site Lois de Justice Canada, les sites des tribunaux et les registres des traités du Canada.",
+        "cite_data_h": "Les fichiers de données",
+        "cite_data_p": "Les données propres au projet (résumés, profils, catégories, liens) sont sous CC BY 4.0 : mentionnez \u00ab Canada's Unfinished Record \u00bb et donnez le lien vers le fichier. Chaque loi conserve les conditions de sa source.",
+        "cite_changes": "Les pages changent quand le site est régénéré : indiquez la date de consultation. Les corrections sont faites publiquement au moyen de la page de signalement d'erreurs.",
+        "cite_format_site": "Canada's Unfinished Record. {url}. Consulté le {accessed}.",
+        "cite_format_page": "\u00ab {title} \u00bb. Canada's Unfinished Record. {url}. Page générée le {built}. Consulté le {accessed}.",
+        "cite_format_data": "Canada's Unfinished Record. {file}. {url}. Généré le {built}. CC BY 4.0.",
+        "cite_accessed": "[date de consultation]",
+        "cite_this": "Citer cette page",
+        "feed_title": "Mises à jour",
+        "feed_intro": "Ce qui a changé dans la collection, du plus récent au plus ancien : nouveaux textes, profils de recherche et nouvelles versions de lois. La même liste est offerte en fil Atom pour les lecteurs de fils.",
+        "feed_link": "S'abonner avec un lecteur de fils (Atom)",
+        "feed_new_record": "Nouveau texte : {title}",
+        "feed_profile": "Profil de recherche : {title}",
+        "feed_version": "Nouvelle version de {title}",
+    },
+}.items():
+    T[_lang].update(_w)
+T["en"]["nav"].update({"cite": "How to cite", "feed": "Updates"})
+T["fr"]["nav"].update({"cite": "Comment citer", "feed": "Mises à jour"})
+T["en"]["research_desc"].update({"cite": "How to cite the site, a page or the data, and when to cite the official text instead.",
+                                 "feed": "New records, profiles and law versions, newest first, with an Atom feed."})
+T["fr"]["research_desc"].update({"cite": "Comment citer le site, une page ou les données, et quand citer plutôt le texte officiel.",
+                                 "feed": "Nouveaux textes, profils et versions de lois, du plus récent au plus ancien, avec un fil Atom."})
+T["en"]["data_files"].update({"records.json": "Every record with its titles, kind, year, categories, citation, summary, cited source, what came after and related records."})
+T["fr"]["data_files"].update({"records.json": "Chaque texte avec ses titres, son type, son année, ses catégories, sa référence, son résumé, sa source citée, ce qui a suivi et les textes liés."})
+T["fr"]["cited_source_hist"] = "Source citée :"

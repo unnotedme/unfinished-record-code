@@ -1,3 +1,4 @@
+import json
 import re
 from html import unescape as html_unescape
 import tempfile
@@ -114,7 +115,7 @@ class SiteTests(unittest.TestCase):
         page = self.read(out, "fr/lois-historiques/1911-order-x")
         self.assertIn("Interdisait tout un groupe.", page)          # the summary in the page's language
         self.assertIn("Pas encore comparée au texte original.", page)
-        self.assertIn("Inscrite d'après", html_unescape(page))
+        self.assertIn("Source citée :", html_unescape(page))
         self.assertNotIn("act-T-1", page)
         dpage = self.read(out, "en/constitution-and-courts/decision-scc-1997-eldridge")
         self.assertIn("Sign language in hospitals.", dpage)
@@ -125,7 +126,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('data-cats="DEI-03"', timeline)
         self.assertIn("Interprétation gestuelle", self.read(out, "fr/chronologie"))
         cat = self.read(out, "en/categories/dei-05")
-        self.assertIn("Historical laws and court decisions", cat)
+        self.assertIn("Historical laws, decisions and treaties", cat)
         self.assertIn("waiting for the project lead", cat)
         hist["meta"]["categories_approved_on"] = "2026-12-23"
         hist["meta"]["summary_checked_on"] = "2026-12-23"
@@ -133,6 +134,72 @@ class SiteTests(unittest.TestCase):
         self.assertIn("approved by the project lead", self.read(out, "en/categories/dei-05"))
         self.assertIn("checked against it on December 23, 2026. Not yet checked against the original decision", self.read(out, "en/historical-laws/1911-order-x"))
         self.assertIn(">Historical laws<", self.read(out, "en/explore"))
+
+    def test_what_came_after_related_records_citing_feed_and_paged_records(self):
+        def curated(canonical, type_, title, lang, **meta):
+            d = doc(canonical, lang, title, type_, status="discovered", **meta)
+            d["versions"] = []
+            return d
+        later = [{"year": 1947, "en": "Repealed.", "fr": "Abrogée.", "evidence": "https://pier21.ca/x"},
+                 {"year": 1930, "en": "Amended.", "fr": "Modifiée.", "record": "CA/historical/1930/order-y"}]
+        x = curated("CA/historical/1911/order-x", "historical_policy", "Order X", "en", later=later, related=["CA/act/T-1"],
+                    evidence=[{"url": "https://pier21.ca/x", "read_on": "2026-12-20", "facts": ["summary"]}],
+                    summary={"en": "Banned a group.", "fr": "Interdisait un groupe."})
+        y = curated("CA/historical/1930/order-y", "historical_policy", "Order Y", "en")
+        tri = [curated("CA/decision/chrt/2016/case", "tribunal_decision", t, lang, citation={"en": "2016 CHRT 2", "fr": "2016 TCDP 2"})
+               for t, lang in (("Case decision", "en"), ("Décision", "fr"))]
+        self.data["documents"] += [x, y, *tri]
+        out = self.build(indexable=True, site_url="https://me.github.io/site/", base="/site/")
+        self.assertEqual(check(out, base="/site/"), [])
+        page = self.read(out, "en/historical-laws/1911-order-x")
+        # what came after, oldest first, linking a record when there is one and its source when given
+        self.assertLess(page.index("Amended."), page.index("Repealed."))
+        self.assertIn('href="/site/en/historical-laws/1930-order-y/">See Order Y</a>', page)
+        self.assertIn('<a class="quiet" href="https://pier21.ca/x">(source)</a>', page)
+        # related records show on both pages
+        self.assertIn('<h2 id="related">Related records</h2>', page)
+        self.assertIn('href="/site/en/acts/T-1/"', page)
+        self.assertIn('href="/site/en/historical-laws/1911-order-x/"', self.read(out, "en/acts/T-1"))
+        # cite this page, with the absolute address
+        self.assertIn("“Order X.” Canada&#x27;s Unfinished Record. https://me.github.io/site/en/historical-laws/1911-order-x/.", page)
+        cite = self.read(out, "fr/recherche/comment-citer")
+        self.assertIn("Comment citer", cite)
+        self.assertIn("https://me.github.io/site/data/records.csv", cite)
+        # a tribunal decision, with the citation in the page's language
+        dec = self.read(out, "fr/constitution-et-tribunaux/decision-chrt-2016-case")
+        self.assertIn("2016 TCDP 2", dec)
+        self.assertIn("Décision de tribunal", self.read(out, "fr/constitution-et-tribunaux"))
+        # updates page and Atom feed, linked from every page
+        self.assertIn("Nouveau texte : Order X", self.read(out, "fr/recherche/mises-a-jour"))
+        feed = (out / "en" / "feed.xml").read_text(encoding="utf-8")
+        self.assertIn("<title>New record: Order X</title>", feed)
+        self.assertIn("<link href=\"https://me.github.io/site/en/historical-laws/1911-order-x/\"/>", feed)
+        self.assertIn('type="application/atom+xml"', self.read(out, "en"))
+        # records.json carries what came after and related records
+        data = json.loads((out / "data" / "records.json").read_text(encoding="utf-8"))
+        rec = next(r for r in data["records"] if r["id"] == "CA/historical/1911/order-x")
+        self.assertEqual(rec["related"], ["CA/act/T-1"])
+        self.assertEqual(rec["later"][0]["year"], 1947)
+        # all records: one page here, with the search-everything index
+        records = self.read(out, "en/all-records")
+        self.assertIn('data-index="/site/data/records-en.json"', records)
+        index = json.loads((out / "data" / "records-en.json").read_text(encoding="utf-8"))
+        self.assertIn("Order X", [r[0] for r in index])
+
+    def test_all_records_split_into_pages(self):
+        from ssfa_site.build import Site
+        old = Site.RECORDS_PER_PAGE
+        Site.RECORDS_PER_PAGE = 1
+        try:
+            out = self.build()
+        finally:
+            Site.RECORDS_PER_PAGE = old
+        self.assertEqual(check(out), [])
+        first = self.read(out, "en/all-records")
+        self.assertIn('<nav class="pager"', first)
+        self.assertIn('aria-current="page"', first)
+        self.assertTrue((out / "en" / "all-records" / "2" / "index.html").exists())
+        self.assertIn("Page 2 of", self.read(out, "en/all-records/2"))
 
     def test_site_structure_groups_and_home_sections(self):
         out = self.build()
@@ -379,7 +446,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('<a href="https://www.bclaws.gov.bc.ca/">BC Laws</a> <span class="quiet">(pilot)</span>', page)
         self.assertIn('<span class="cov cov-blocked">Refused</span>', page)            # LégisQuébec turned automated reading away
         self.assertIn("Halifax Regional Municipality", page)
-        self.assertIn("1 of 14 jurisdictions collected. 13 provincial and territorial legislation sources registered, 8 of them open to automated reading when checked; terms of use read for 1 of them.", page)
+        self.assertIn("1 of 14 jurisdictions collected. 13 provincial and territorial legislation sources registered, 7 of them open to automated reading when checked; terms of use read for 1 of them.", page)
         fr = self.read(out, "fr/couverture")
         self.assertIn("<h1>Couverture de la recherche</h1>", fr)
         self.assertIn("Colombie-Britannique", fr)

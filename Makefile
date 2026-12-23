@@ -3,7 +3,7 @@ COMPOSE ?= docker compose
 -include .env
 export
 
-.PHONY: up down test db-migrate db-check psql ingest ingest-history ingest-pit db-load upload ingest-legisinfo ingest-curated dashboard-export ingest-regulations site site-public deploy
+.PHONY: up down test db-migrate db-check psql ingest ingest-history ingest-pit db-load upload ingest-legisinfo ingest-curated dashboard-export ingest-regulations site site-public deploy refresh
 
 DATA ?= .data
 
@@ -86,3 +86,12 @@ site-public:
 # Checks the build, then publishes it (public): make deploy PUSH=1. Without PUSH it is a dry run.
 deploy:
 	PYTHONPATH=apps/web $(PY) -m ssfa_site.deploy --repo $(SITE_REPO) $(if $(PUSH),--push)
+
+# The weekly refresh: fetch the current consolidated Acts and regulations from Justice Canada, reload the
+# curated records, load everything new, then rebuild and check the public site in $(DATA)/site.
+# It does not publish: run make deploy PUSH=1 after the project lead has looked at the build.
+# Takes about an hour and a half (regulations are fetched at the polite rate). Needs make up first.
+refresh:
+	PYTHONPATH=data-engineering $(PY) -m ssfa_ingest.cli justice-laws --all --out $(DATA)
+	PYTHONPATH=data-engineering $(PY) -m ssfa_ingest.cli regulations --all --out $(DATA)
+	$(MAKE) ingest-curated db-load site-public

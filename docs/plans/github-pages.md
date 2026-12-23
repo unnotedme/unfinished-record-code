@@ -84,3 +84,7 @@ If deployments time out, the fallback is to leave out the regulation text pages 
 
 - **Search across the texts** needs the later API, or a static search index (a possible next step).
 - **The review screen stays on reviewers' own computers.** Recording reviews online needs accounts and a server, not static pages.
+
+## Refreshing the data (added 2026-12-23)
+
+`make refresh` fetches the current consolidated Acts and regulations, reloads the curated records, loads everything new and rebuilds and checks the public site (about an hour and a half). It does not publish: look at the build, then run `make deploy PUSH=1`. A weekly schedule can run it, but each publish still waits for the project lead.

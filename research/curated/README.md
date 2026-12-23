@@ -15,6 +15,9 @@ Subjects that no bulk connector covers are listed one by one in [`records.json`]
 - `entered_by`, `notes`
 - `summary` (optional): one or two sentences per language, paraphrased from the cited page, shown on the record page and the timeline
 - `summary_checked_on`, `summary_checked_against` (optional): when the summary was last compared with a source, and which (`cited page`, or `original text` once the decision or enacted text has been read)
+- `later` (optional): what happened afterwards (repeal, replacement, apology, redress, a later decision), each item with `year`, `en`, `fr`, the `evidence` page it was read from, and optionally the `record` it points to; shown on the record page under “What came after”
+- `related` (optional): ids of related records; the link shows on both records' pages
+- `citation` may be a string, or one per language (`{"en": "2016 CHRT 2", "fr": "2016 TCDP 2"}`)
 - `categories` (optional): suggested category codes, shown on the site and marked as waiting for the project lead's approval until `categories_approved_on` records the date they approved them
 
 ## Rules
