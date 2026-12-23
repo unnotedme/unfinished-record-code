@@ -330,3 +330,49 @@ td.nowrap { white-space: nowrap; }
 .jmap-real .jmap-detail { left: auto; right: 0; top: 0; bottom: auto; width: min(17rem, 38%); }
 .map-credit { font-size: .85rem; }
 @media (max-width: 40rem) { .jmap-real .tile .t-map { font-size: 24px; } .jmap-real .tile .t-small { font-size: 18px; } }
+
+/* site structure: the current group's pages under the main bar */
+.subnav { border-top: 1px solid var(--rule); background: var(--paper); }
+.subnav ul { max-width: 68rem; margin: 0 auto; padding: .35rem 1.25rem .45rem; list-style: none; display: flex; flex-wrap: wrap; gap: .1rem 1.25rem; }
+.subnav a { font: .9rem/1.5 var(--sans); color: var(--muted); text-decoration: none; display: inline-block; padding: .3rem 0; min-height: 24px; }
+.subnav a:hover, .subnav a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: .3em; text-decoration-thickness: 2px; }
+.foot-name { font-family: var(--serif); color: var(--ink); }
+
+/* home page */
+.hero-q { font: italic 400 clamp(1.3rem, 1.05rem + 1vw, 1.75rem)/1.3 var(--serif); color: var(--ink); max-width: 30ch; margin: 0 0 1rem; }
+.hero .lede { color: var(--muted); max-width: 46ch; font-size: 1.15rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; margin: 1.25rem 0 .5rem; max-width: none; }
+.cta { font: 600 1rem/1.2 var(--sans); background: var(--green); color: var(--paper); padding: .8rem 1.2rem; border-radius: 3px; text-decoration: none; display: inline-block; }
+.cta:hover { background: var(--ink); color: var(--paper); }
+.cta:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.cta-quiet { background: none; color: var(--green); padding: .8rem 0; text-decoration: underline; text-underline-offset: .25em; }
+.cta-quiet:hover { background: none; color: var(--ink); }
+.home-sec { margin-top: 3.5rem; }
+.home-sec > h2 { margin-top: 0; }
+.unfinished p { font-size: 1.15rem; line-height: 1.6; max-width: 40rem; }
+.unfinished { border-left: 4px solid var(--red); padding-left: 1.25rem; }
+.cards { list-style: none; padding: 0; margin: 1rem 0; max-width: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 2rem; }
+.cards li { border-top: 1px solid var(--rule); padding: .9rem 0 1.1rem; }
+.cards li > a { font: 600 1.2rem/1.3 var(--serif); text-decoration: none; color: var(--ink); }
+.cards li > a:hover { text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: .2em; }
+.cards p { margin: .4rem 0 0; font-size: 1rem; color: var(--muted); }
+.cards.paths { grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: 0 1.5rem; }
+.cards.paths li { border-top: 3px solid var(--green); }
+.card-note { font: .9rem var(--sans); color: var(--muted); }
+.periods { list-style: none; padding: 0; margin: 1.25rem 0 1rem; max-width: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1.25rem 1.5rem; }
+.periods li { border-top: 2px solid var(--ink); padding-top: .6rem; }
+.p-years { font: 600 1.15rem/1.2 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.periods p { margin: .35rem 0 0; font-size: .98rem; }
+.gap-qs { list-style: none; counter-reset: q; padding: 0; margin: 1rem 0; max-width: 46rem; }
+.gap-qs li { counter-increment: q; display: grid; grid-template-columns: 2.25rem 1fr; column-gap: .5rem; border-top: 1px solid var(--rule); padding: .7rem 0; }
+.gap-qs li::before { content: counter(q); grid-row: span 2; font: 600 1.3rem/1.2 var(--serif); color: var(--green); }
+.gap-qs h3 { margin: 0; font-size: 1.05rem; }
+.gap-qs p { margin: .2rem 0 0; color: var(--muted); }
+.latest { list-style: none; padding: 0; margin: 1rem 0 .5rem; }
+.latest li { border-top: 1px solid var(--rule); padding: .55rem 0; }
+.latest time { display: inline-block; min-width: 10rem; font: .9rem var(--sans); color: var(--muted); }
+.transp { background: var(--surface); border: 1px solid var(--rule); padding: 1.25rem 1.5rem; }
+.transp ul { padding-left: 1.1rem; }
+.transp li { margin: .35rem 0; }
+.inline-links { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; font-family: var(--sans); max-width: none; }
+@media (max-width: 40rem) { .latest time { display: block; } .transp { padding: 1rem; } }

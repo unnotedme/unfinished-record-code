@@ -92,6 +92,35 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(tops["AANB, 1867"], "0.00")
         self.assertIn("--rows:3", html)
 
+    def test_site_structure_groups_and_home_sections(self):
+        out = self.build()
+        self.assertEqual(check(out), [])
+        home = self.read(out, "en")
+        # five groups in the main bar (Across Canada needs the coverage register, absent here)
+        for label in (">Explore<", ">Progress and gaps<", ">Research<", ">About<"):
+            self.assertIn(label, home)
+        self.assertNotIn(">Across Canada<", home)
+        self.assertIn('<meta name="description"', home)
+        self.assertIn('property="og:locale" content="en_CA"', home)
+        self.assertIn("How far have we come", home)
+        for h in ("What “unfinished” means", "Four ways in", "The gap between law and reality", "What the record holds, and what it doesn&#x27;t", "Help improve the record"):
+            self.assertIn(h, home)
+        self.assertIn("not all rights laws", home)                      # 898 Acts are not 898 rights laws
+        self.assertIn("Canada&#x27;s Unfinished Record: the evolving history", home)   # footer
+        # inside a group: the group is marked and its pages listed underneath
+        acts = self.read(out, "en/acts")
+        self.assertIn('<a href="/en/explore/" aria-current="true">Explore</a>', acts)
+        self.assertIn('<nav class="subnav" aria-label="In this section: Explore">', acts)
+        self.assertIn('<a href="/en/acts/" aria-current="page">Acts</a>', acts)
+        # landing pages in both languages
+        self.assertIn('<a href="/en/categories/">Topics and rights</a>', self.read(out, "en/explore"))
+        self.assertIn("<h1>Recherche</h1>", self.read(out, "fr/recherche"))
+        gaps = self.read(out, "fr/progres-et-ecarts")
+        self.assertIn("Pourquoi il n&#x27;y a pas de note", gaps)
+        self.assertIn("Aucune autre loi", gaps)
+        fr = self.read(out, "fr")
+        self.assertNotIn("vérifié", fr.lower())
+
     def test_titles_and_law_text_are_escaped(self):
         out = self.build()
         self.assertIn("Test Act &lt;script&gt;", self.read(out, "en/acts/T-1"))
@@ -154,9 +183,9 @@ class SiteTests(unittest.TestCase):
     def test_methods_page_in_both_languages_and_linked_from_about(self):
         out = self.build()
         en, fr = self.read(out, "en/methods"), self.read(out, "fr/methodes")
-        self.assertIn("Methods and limitations", en)
+        self.assertIn("Methodology and limitations", en)
         self.assertIn("Repealed and expired Acts", en)
-        self.assertIn("Méthodes et limites", fr)
+        self.assertIn("Méthodologie et limites", fr)
         self.assertIn('href="/en/methods/"', self.read(out, "en/about"))
         self.assertIn('href="/fr/methodes/"', self.read(out, "fr"))      # in the navigation
 
@@ -211,7 +240,7 @@ class SiteTests(unittest.TestCase):
         out = self.history_build()
         self.assertEqual(check(out), [])
         page = self.read(out, "en/timeline")
-        self.assertIn("<h1>History of rights</h1>", page)
+        self.assertIn("<h1>Timeline and historical milestones</h1>", page)
         self.assertIn('class="history-filters" hidden', page)                 # shown by the script only
         self.assertIn('<option value="DEI-03">Disability</option>', page)
         self.assertIn('data-decade="2010" data-cats="DEI-03" data-kind="act"', page)
@@ -225,7 +254,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('id="d2010"', page)
         self.assertIn('<input type="search" name="q"', page)
         fr = self.read(out, "fr/chronologie")
-        self.assertIn("<h1>Histoire des droits</h1>", fr)
+        self.assertIn("<h1>Chronologie et jalons historiques</h1>", fr)
         self.assertRegex(fr, r'aria-label="Années 2010 : \d+ entr')
 
     def test_images_carry_their_source_and_licence(self):
@@ -346,7 +375,8 @@ class SiteTests(unittest.TestCase):
 
     def test_base_path_for_a_project_site(self):
         out = self.build(base="/ssfa/")
-        self.assertIn('href="/ssfa/en/acts/"', self.read(out, "en"))
+        self.assertIn('href="/ssfa/en/explore/"', self.read(out, "en"))
+        self.assertIn('href="/ssfa/en/acts/"', self.read(out, "en/explore"))
         self.assertEqual(check(out, base="/ssfa/"), [])
 
 
