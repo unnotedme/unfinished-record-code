@@ -21,7 +21,8 @@ from pathlib import Path
 
 from .check import check
 
-CODE_REPO = "unnotedme/still-so-far-away"
+CODE_REPO = "unnotedme/unfinished-record-code"   # renamed from unnotedme/still-so-far-away on 2026-12-23
+OLD_CODE_REPOS = {"unnotedme/still-so-far-away"}  # GitHub forwards the old name to the code repository
 SIZE_LIMIT = 1_000_000_000          # GitHub Pages: published sites may be no larger than 1 GB
 SIZE_MARGIN = 0.95
 
@@ -35,7 +36,7 @@ def expected_base(repo: str, custom_domain: bool) -> str:
 
 def preflight(site: Path, repo: str, *, custom_domain: bool = False) -> tuple[list[str], dict]:
     problems: list[str] = []
-    if repo.lower() == CODE_REPO:
+    if repo.lower() == CODE_REPO or repo.lower() in OLD_CODE_REPOS:
         problems.append("refusing to publish into the code repository; use a separate site repository")
     try:
         manifest = json.loads((site / "build.json").read_text(encoding="utf-8"))

@@ -5,6 +5,7 @@
 ## Decisions taken (2026-12-22)
 
 - TERMS.md reviewed before release. Its corrections section now points to the website's error-report page instead of an email address the project does not have.
+- Code repository: `unnotedme/unfinished-record-code` (private; renamed from `unnotedme/still-so-far-away` on 2026-12-23). The steps below keep the names used when they were carried out.
 - Site repository: `unnotedme/unfinished-record`, served at `/unfinished-record/`. (Renamed from `unnotedme/ssfa` on 2026-12-23; GitHub forwards the old repository links, but the old Pages address `/ssfa/` no longer serves the site.)
 - Listed by search engines from launch (`--indexable`, with a sitemap).
 - Error reports: a "Report an error" page in both languages, a link on every law's page that opens a GitHub issue form with the page filled in, and the form itself (`apps/web/ssfa_site/repo/.github/ISSUE_TEMPLATE/report-error.yml`). Reporting needs a GitHub account, and reports are public.
