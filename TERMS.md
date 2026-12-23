@@ -27,14 +27,14 @@ Checked against each source's own published terms on 2026-12-22. The register is
 
 Sources not listed here (provincial portals, CanLII, Library and Archives Canada) are used only after their terms are checked and recorded.
 
-## 3. Rules for anyone reusing SSFA outputs
+## 3. Rules for anyone reusing Canada's Unfinished Record outputs
 
 1. **Not an official version of any law.** For legal purposes, consult the official publications. Reproductions here may contain errors despite our care.
 2. **Keep each record's attribution and licence.** Exports carry them per record; do not strip them.
 3. **Status means what it says.** Only `human_verified` records were checked by a named reviewer. `extracted` and `ai_classified` records have not been checked by a person. AI output is never verified fact ([AI_GOVERNANCE.md](AI_GOVERNANCE.md)).
 4. **Interpretations are attributed, and several may coexist.** An interpretation is its reviewer's reading, not the project's verdict.
 5. **Indigenous data.** Records concerning Indigenous peoples are handled under the CARE Principles. Reuse must respect any restrictions recorded on them.
-6. **No inference about individuals.** Do not use SSFA data to infer anyone's identity attributes.
+6. **No inference about individuals.** Do not use the project's data to infer anyone's identity attributes.
 7. **No endorsement.** No source institution endorses this project or your use of it.
 8. **No warranty.** Everything is provided as is.
 

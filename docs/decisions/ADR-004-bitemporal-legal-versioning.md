@@ -5,7 +5,7 @@
 
 ## Context
 
-We must answer both 'what did the law say on date X?' and 'what did SSFA believe about it on date Y?'. Royal Assent and coming into force are often different events, and individual sections can commence separately.
+We must answer both 'what did the law say on date X?' and 'what did the project believe about it on date Y?'. Royal Assent and coming into force are often different events, and individual sections can commence separately.
 
 ## Decision
 

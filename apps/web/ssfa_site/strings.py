@@ -15,8 +15,8 @@ SECTIONS = {
 
 T = {
     "en": {
-        "site": "Still So Far Away",
-        "tagline": "Canadian laws on human rights, equality and accessibility, 1867 to today, and how each one changed.",
+        "site": "Canada's Unfinished Record",
+        "tagline": "The evolving history of rights, equality, and justice in Canada.",
         "other_lang": "Français", "other_lang_code": "fr",
         "skip": "Skip to main content",
         "nav_label": "Main",
@@ -167,8 +167,8 @@ T = {
         "report_link": "Report an error",
     },
     "fr": {
-        "site": "Still So Far Away",
-        "tagline": "Les lois canadiennes sur les droits de la personne, l'égalité et l'accessibilité, de 1867 à aujourd'hui, et leur évolution.",
+        "site": "Canada's Unfinished Record",
+        "tagline": "L'histoire en évolution des droits, de l'égalité et de la justice au Canada.",
         "other_lang": "English", "other_lang_code": "en",
         "skip": "Passer au contenu principal",
         "nav_label": "Principal",
@@ -322,7 +322,7 @@ T = {
 
 ABOUT = {
     "en": """
-<p>Still So Far Away gathers Canadian laws on human rights, equality, diversity, inclusion and accessibility from 1867 to today, with every version of each text and where it came from. It is an open research project.</p>
+<p>Canada's Unfinished Record gathers Canadian laws on human rights, equality, diversity, inclusion and accessibility from 1867 to today, with every version of each text and where it came from. It is an open research project.</p>
 <h2>Not the official version</h2>
 <p>The texts here are unofficial reproductions. Federal laws are reproduced under the Reproduction of Federal Law Order, which asks that they be accurate and not presented as official. For any legal purpose, use the official version linked on each page.</p>
 <h2>Licences</h2>
@@ -339,7 +339,7 @@ ABOUT = {
 <p>This site aims to meet WCAG 2.2 level AA. It works without JavaScript, every chart has a table with the same figures, and the text follows your browser's size and colour settings.</p>
 """,
     "fr": """
-<p>Still So Far Away rassemble les lois canadiennes sur les droits de la personne, l'égalité, la diversité, l'inclusion et l'accessibilité, de 1867 à aujourd'hui, avec chaque version de chaque texte et sa provenance. C'est un projet de recherche ouvert.</p>
+<p>Canada's Unfinished Record rassemble les lois canadiennes sur les droits de la personne, l'égalité, la diversité, l'inclusion et l'accessibilité, de 1867 à aujourd'hui, avec chaque version de chaque texte et sa provenance. C'est un projet de recherche ouvert.</p>
 <h2>Pas la version officielle</h2>
 <p>Les textes présentés ici sont des reproductions non officielles. Les lois fédérales sont reproduites en vertu du Décret sur la reproduction de la législation fédérale, qui exige leur exactitude et interdit de les présenter comme officielles. À toute fin juridique, consultez la version officielle indiquée sur chaque page.</p>
 <h2>Licences</h2>

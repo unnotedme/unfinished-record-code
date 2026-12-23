@@ -5,7 +5,7 @@
 
 ## Context
 
-SSFA documents what was proposed as well as what became law, including bills that failed. LEGISinfo (Library of Parliament) publishes JSON for every federal bill from the 35th Parliament (1994) onward: a list per session, and a file per bill with its stages. Both files hold English and French in one document. Sessions before 35-1 return an empty list.
+Canada's Unfinished Record documents what was proposed as well as what became law, including bills that failed. LEGISinfo (Library of Parliament) publishes JSON for every federal bill from the 35th Parliament (1994) onward: a list per session, and a file per bill with its stages. Both files hold English and French in one document. Sessions before 35-1 return an empty list.
 
 ## Decision
 
@@ -17,7 +17,7 @@ SSFA documents what was proposed as well as what became law, including bills tha
 
 **Documents.** Each bill is an English and a French document (`CA/bill/<parl>-<session>/<number>`), `proposed_law`, sharing a language group (ADR-008) and one stored file. Migration 0005 allows one file to back several documents: the unique key moves from the file checksum to (version, checksum).
 
-**Stages.** Events are only the dated stages the newest file gives: first, second and third reading in each House, and Royal Assent. A Royal Assent event cites the bill's own LEGISinfo document as evidence (charter §18). The source's status text, meaning the last stage reached, is kept as written. SSFA does not invent an event for a bill that "died on the order paper", because LEGISinfo gives no date for it.
+**Stages.** Events are only the dated stages the newest file gives: first, second and third reading in each House, and Royal Assent. A Royal Assent event cites the bill's own LEGISinfo document as evidence (charter §18). The source's status text, meaning the last stage reached, is kept as written. The project does not invent an event for a bill that "died on the order paper", because LEGISinfo gives no date for it.
 
 **Dates.** The bill files give local dates. The session lists give the same values shifted by a time zone; converting them back to UTC recovers the local date. Tests pin this on a real pair (C-13, 44-1).
 

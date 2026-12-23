@@ -142,7 +142,7 @@ def export(out: Path, psql: list[str] | None = None, names: list[str] | None = N
 def dataset_documents(export_dir: Path, urls: dict[str, str]) -> dict[str, dict]:
     """The dashboard's dataset documents (datasets/<name>), once each CSV is uploaded at urls[name]."""
     manifest = json.loads((export_dir / "manifest.json").read_text())
-    updated = {"at": manifest["exported_at"], "by": "ssfa_ingest dashboard-export, from the SSFA Postgres database"}
+    updated = {"at": manifest["exported_at"], "by": "ssfa_ingest dashboard-export, from the project's Postgres database"}
     docs = {}
     for name, d in manifest["datasets"].items():
         if name not in urls:

@@ -5,7 +5,7 @@
 
 ## Context
 
-SSFA spans research documents, pipelines, a warehouse, models, an API and a web app, maintained by a small team.
+Canada's Unfinished Record spans research documents, pipelines, a warehouse, models, an API and a web app, maintained by a small team.
 
 ## Decision
 

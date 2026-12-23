@@ -2,7 +2,7 @@
 
 Version 0.1 · Draft · December 2026
 
-This document defines what SSFA records, how a record gets in, and how it becomes trustworthy. The machine-readable versions of its vocabularies are in [`../taxonomy/vocabularies.json`](../taxonomy/vocabularies.json); the database enforces the same values.
+This document defines what Canada's Unfinished Record records, how a record gets in, and how it becomes trustworthy. The machine-readable versions of its vocabularies are in [`../taxonomy/vocabularies.json`](../taxonomy/vocabularies.json); the database enforces the same values.
 
 ## 1. Record families
 
@@ -60,7 +60,7 @@ Community sources can be the primary evidence for lived experience even though t
 
 ## 7. Coverage honesty
 
-Historical periods are not equally documented. Early parliamentary debates were partly reconstructed from newspaper accounts, and federal point-in-time XML starts well after 1867. Each source carries coverage notes, and published analytics state their coverage limits. Federal consolidated text in SSFA reaches back to the version in force on 1 January 2003, shown as starting "on or before 2002-12-31"; questions about earlier wording need the annual statutes, the 1985 revision or other primary sources. Analytics measure legislative activity, not how equitable society became.
+Historical periods are not equally documented. Early parliamentary debates were partly reconstructed from newspaper accounts, and federal point-in-time XML starts well after 1867. Each source carries coverage notes, and published analytics state their coverage limits. Federal consolidated text in the collection reaches back to the version in force on 1 January 2003, shown as starting "on or before 2002-12-31"; questions about earlier wording need the annual statutes, the 1985 revision or other primary sources. Analytics measure legislative activity, not how equitable society became.
 
 - **Bills:** LEGISinfo covers federal bills from 1994 (35th Parliament). Earlier bills, including failed ones, need the Journals of the House and Senate and the annual statutes. A bill's link to an Act is recorded only when the Act's own text cites the bill's statute chapter (ADR-013).
 

@@ -6,7 +6,7 @@ A starting text for asking a city clerk or municipal archive where records are p
 
 Hello,
 
-I am researching for Still So Far Away, a public-interest project that documents the history of human rights, equality, accessibility and anti-discrimination law in Canada.
+I am researching for Canada's Unfinished Record, a public-interest project that documents the history of human rights, equality, accessibility and anti-discrimination law in Canada.
 
 I am looking for municipal records on these subjects, including:
 
@@ -21,4 +21,4 @@ If these are available in an online archive or database, could you point me to i
 Thank you,
 
 [Name]
-Still So Far Away
+Canada's Unfinished Record

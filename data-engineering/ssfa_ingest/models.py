@@ -1,4 +1,4 @@
-"""SSFA record model shared by every connector."""
+"""Record model shared by every connector."""
 from __future__ import annotations
 
 import hashlib
@@ -36,7 +36,7 @@ class FetchedDocument:
 
 @dataclass
 class DocumentRecord:
-    """Normalized SSFA record. Mirrors core.documents plus provenance."""
+    """Normalized record. Mirrors core.documents plus provenance."""
     canonical_identifier: str
     title: str
     record_family: str

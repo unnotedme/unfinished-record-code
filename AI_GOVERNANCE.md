@@ -1,6 +1,6 @@
 # AI Governance
 
-Status: draft v0.1. Applies to every model, prompt and AI-generated artifact in SSFA.
+Status: draft v0.1. Applies to every model, prompt and AI-generated artifact in Canada's Unfinished Record.
 
 ## Non-negotiable rules
 
@@ -31,7 +31,7 @@ Public availability does not imply permission for every reuse or for AI training
 
 Some sources state machine-readable preferences about AI use. They are recorded in the source register and respected.
 
-- **Justice Laws Website** (`laws-lois.justice.gc.ca`): robots.txt sets `Content-Signal: search=yes, ai-train=no, use=reference` (checked 2026-12-22). SSFA does not train or fine-tune models on content from that site. Retrieval and citation are consistent with `use=reference`.
+- **Justice Laws Website** (`laws-lois.justice.gc.ca`): robots.txt sets `Content-Signal: search=yes, ai-train=no, use=reference` (checked 2026-12-22). The project does not train or fine-tune models on content from that site. Retrieval and citation are consistent with `use=reference`.
 - **justice-laws-xml** (Justice Canada's GitHub repository): published under the Open Government Licence – Canada, with no such signal. **Open decision:** whether the website's `ai-train=no` should also cover this copy of the same text. Until a maintainer decides, treat it as covered: retrieval only, no training.
 
 ## Corrections

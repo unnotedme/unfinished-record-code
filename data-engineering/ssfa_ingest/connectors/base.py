@@ -1,4 +1,4 @@
-"""Common interface every SSFA source connector implements (charter §15).
+"""Common interface every source connector implements (charter §15).
 
 Subclasses implement discover / fetch / extract_metadata / normalize.
 The base class provides retry with exponential backoff, rate limiting,
@@ -85,7 +85,7 @@ class BaseConnector(ABC):
 
     @abstractmethod
     def normalize(self, document: FetchedDocument, metadata: dict) -> DocumentRecord:
-        """Map to the SSFA record model."""
+        """Map to the project's record model."""
 
     # -- provided ----------------------------------------------------------
     def validate(self, record: DocumentRecord) -> list[str]:

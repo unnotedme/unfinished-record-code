@@ -80,7 +80,7 @@ def publish(site: Path, repo: str, branch: str, manifest: dict) -> None:
         shutil.copytree(Path(__file__).parent / "repo", work, dirs_exist_ok=True)
         run(["git", "init", "-q", "-b", branch], work)
         run(["git", "add", "-A"], work)
-        run(["git", "-c", "user.name=SSFA site build", "-c", "user.email=noreply@users.noreply.github.com",
+        run(["git", "-c", "user.name=Canada's Unfinished Record site build", "-c", "user.email=noreply@users.noreply.github.com",
              "commit", "-q", "-m", f"Site build {manifest.get('built')} ({manifest.get('pages')} pages)"], work)
         run(["gh", "auth", "setup-git"])
         run(["git", "push", "-q", "--force", f"https://github.com/{repo}.git", f"HEAD:{branch}"], work)

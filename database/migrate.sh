@@ -32,7 +32,7 @@ if [[ "${1:-}" == "--baseline" ]]; then
 fi
 
 if [[ "$recorded" == "0" && "$has_schema" != "0" ]]; then
-  echo "The database already has the SSFA schema but no record of which migrations made it." >&2
+  echo "The database already has the project's schema but no record of which migrations made it." >&2
   echo "If every file in database/migrations/ is already applied, run: ./database/migrate.sh --baseline" >&2
   exit 1
 fi

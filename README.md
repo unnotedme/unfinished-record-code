@@ -1,14 +1,16 @@
-# STILL SO FAR AWAY
+# Canada's Unfinished Record
+
+*The evolving history of rights, equality, and justice in Canada.*
 
 ### A history of rights, resistance and unfinished promises.
 
-**Still So Far Away (SSFA)** is an open-source historical research, data engineering and AI project documenting Canada's legislative journey toward equality, diversity, inclusion and accessibility, from Confederation in 1867 to the present.
+**Canada's Unfinished Record** is an open-source historical research, data engineering and AI project documenting Canada's legislative journey toward equality, diversity, inclusion and accessibility, from Confederation in 1867 to the present.
 
 It documents progress and regression alike: protections that were won, bills that failed, laws that restricted or denied rights, amendments and repeals, court decisions, accessibility commitments, and the gap between legal protection and lived experience.
 
 > We are not building a database of laws that made Canada better. We are documenting who was included, who was excluded, who fought for change, what governments proposed, what became law, and what remains unfinished.
 
-**SSFA is not a legal advice service or a measure of Canada's overall equality.** It is an evolving research archive.
+**Canada's Unfinished Record is not a legal advice service or a measure of Canada's overall equality.** It is an evolving research archive.
 
 ---
 

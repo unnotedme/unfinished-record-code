@@ -67,7 +67,7 @@ If deployments time out, the fallback is to leave out the regulation text pages 
 
 ### First deploy (about 15 minutes, needs the go-ahead)
 
-6. Create the public site repository: `gh repo create unnotedme/still-so-far-away-site --public --description "Website build of Still So Far Away"`.
+6. Create the public site repository: `gh repo create unnotedme/still-so-far-away-site --public --description "Website build of Canada's Unfinished Record"`.
 7. Build and check: `make site BASE=/still-so-far-away-site/`.
 8. Dry run: `PYTHONPATH=apps/web python3 -m ssfa_site.deploy --repo unnotedme/still-so-far-away-site`.
 9. Publish: the same command with `--push`.
