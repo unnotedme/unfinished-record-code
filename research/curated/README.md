@@ -13,6 +13,8 @@ Subjects that no bulk connector covers are listed one by one in [`records.json`]
 - `citation`, `published_on`, `valid_from`, and `valid_from_basis` when the date is not in the file
 - `evidence`: the pages or files each fact was read from, and when
 - `entered_by`, `notes`
+- `summary` (optional): one or two sentences per language, paraphrased from the cited page, shown on the record page and the timeline
+- `categories` (optional): suggested category codes, shown on the site and marked as waiting for the project lead's approval
 
 ## Rules
 

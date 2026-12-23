@@ -28,6 +28,8 @@ LANGS = ("en", "fr")
 RULER_START = 1867
 TEXT = {"en": "text", "fr": "texte"}
 CHANGES = {"en": "changes", "fr": "modifications"}
+# records entered one by one, with a summary and suggested categories in their entry (research/curated/records.json)
+CURATED_TYPES = ("court_decision", "historical_policy")
 
 
 def esc(s) -> str:
@@ -108,6 +110,11 @@ class Site:
     def resolve_categories(self, approved: dict[str, list[str]], no_inherit: set[str]) -> tuple[dict[str, list[str]], set[str]]:
         """Approved categories by law; regulations take those of the Acts they are made under."""
         cats = {c: codes for c, codes in approved.items() if c in self.groups and codes}
+        for canonical, g in self.groups.items():
+            d = next(iter(g.values()))
+            entered = (d.get("meta") or {}).get("categories")
+            if d["type"] in CURATED_TYPES and entered and canonical not in cats:
+                cats[canonical] = [c for c in entered if not self.taxonomy or c in self.taxonomy]
         inherited = set()
         for canonical, g in self.groups.items():
             d = next(iter(g.values()))
@@ -172,13 +179,20 @@ class Site:
 
     @staticmethod
     def section_of(doc_type: str) -> str:
-        return {"act": "acts", "regulation": "regulations"}.get(doc_type, "constitution")
+        return {"act": "acts", "regulation": "regulations", "historical_policy": "historical"}.get(doc_type, "constitution")
 
     @staticmethod
     def slug(canonical: str, doc_type: str) -> str:
         if doc_type in ("act", "regulation"):
             return canonical.rsplit("/", 1)[-1]
+        if doc_type == "historical_policy":     # CA/historical/1923/chinese-immigration-act -> 1923-chinese-immigration-act
+            return canonical.split("/", 2)[-1].replace("/", "-")
         return canonical.split("/", 1)[-1].replace("/", "-")
+
+    @staticmethod
+    def canonical_year(canonical: str) -> int | None:
+        m = re.search(r"/(1[89]\d\d|20\d\d)(/|$)", canonical)
+        return int(m.group(1)) if m else None
 
     def doc_url(self, canonical: str, lang: str, sub: str | None = None) -> str:
         g = self.groups.get(canonical)
@@ -406,8 +420,11 @@ class Site:
         else:
             first = (d.get("versions") or [{}])[0]
             facts += [(t["citation"], esc(m.get("citation"))),
-                      (t["in_force_from"], esc(fmt_date(first.get("from"), lang))),
-                      (t["date_basis"], esc(m.get("valid_from_basis")))]
+                      (t["in_force_from"], esc(fmt_date(first.get("from"), lang)))]
+            if not first.get("from") and (y := self.canonical_year(canonical)):
+                facts.append((t["year_fact"], esc(y)))
+            basis = t["year_basis"].get(d["type"]) if d["type"] in CURATED_TYPES and not first.get("from") else m.get("valid_from_basis")
+            facts.append((t["date_basis"], esc(basis)))
         cats = self.category_links(canonical, lang)
         if cats:
             facts.insert(0, (t["category_fact"], cats))
@@ -421,6 +438,9 @@ class Site:
             regs_n = sum(1 for r in d.get("regulations") or [] if r["canonical"] in self.groups)
             if regs_n:
                 facts.append((t["regs_count"], f'<a href="#regulations">{esc(num(regs_n, lang))}</a>'))
+        if summary := (m.get("summary") or {}).get(lang):
+            body.append(f'<p class="lede record-summary">{esc(summary)}</p>')
+            body.append(f'<p class="quiet">{esc(t["summary_note"])}</p>')
         body.append(f'<h2 class="glance-h">{esc(t["glance"])}</h2>')
         body.append(self.dl([(k, v) for k, v in facts if v]))
         if img := self.image_for(canonical, lang):
@@ -434,7 +454,9 @@ class Site:
             body.append(f'<p class="read"><a class="read-link" href="{text_url}">{esc(t["read_text"])}</a>{more}</p>')
         cited = m.get("cited_source")
         if cited:
-            body.append(f'<p>{esc(t["cited_source"])} <a href="{esc(cited["url"])}">{esc(cited["url"])}</a></p>')
+            label = t["cited_source_hist"] if d["type"] == "historical_policy" else t["cited_source"]
+            name = self.source_names.get(cited.get("source_id"))
+            body.append(f'<p>{esc(label)} <a href="{esc(cited["url"])}">{esc(name or cited["url"])}</a></p>')
         if has_text:
             body.append(self.profile_html(canonical, d, lang, text_url))
 
@@ -691,7 +713,8 @@ class Site:
                 return f'<tr data-search="{esc(search)}"><td>{title}</td>' + "".join(f"<td>{x}</td>" for x in extra) + "</tr>"
             acts = sorted((c for c in laws if kind(c) == "act"), key=lambda c: (self.enacted_year(self.pick(c, lang)[0]) or 9999, sort_key(self.pick(c, lang)[0]["title"])))
             regs = sorted((c for c in laws if kind(c) == "regulation"), key=lambda c: sort_key(self.pick(c, lang)[0]["title"]))
-            body = [f'<h1 class="cat-title {self.cat_class(code)}">{esc(name)}</h1>', self.filter_box(lang, len(acts) + len(regs))]
+            others = sorted((c for c in laws if kind(c) in CURATED_TYPES), key=lambda c: (self.canonical_year(c) or 9999, sort_key(self.pick(c, lang)[0]["title"])))
+            body = [f'<h1 class="cat-title {self.cat_class(code)}">{esc(name)}</h1>', self.filter_box(lang, len(acts) + len(regs) + len(others))]
             if acts:
                 body.append(table([row(c, [esc(c.rsplit("/", 1)[-1]), esc(self.enacted_year(self.pick(c, lang)[0]) or "")]) for c in acts],
                                   [t["col_title"], t["col_chapter"], t["col_enacted"]], name))
@@ -699,6 +722,11 @@ class Site:
                 body.append(f'<h2>{esc(t["categories_regs"])}</h2>')
                 body.append(table([row(c, [esc((self.pick(c, lang)[0].get("meta") or {}).get("number"))]) for c in regs],
                                   [t["col_title"], t["col_number"]], t["categories_regs"]))
+            if others:
+                body.append(f'<h2>{esc(t["categories_others"])}</h2>')
+                body.append(table([row(c, [esc(t["types"].get(kind(c), kind(c))), esc(self.canonical_year(c) or "")]) for c in others],
+                                  [t["col_title"], t["col_type"], t["col_year"]], t["categories_others"]))
+                body.append(f'<p class="quiet">{esc(t["categories_others_note"])}</p>')
             body.append(f'<p class="quiet">{esc(t["categories_note"])}</p>')
             crumbs = [(t["nav"]["categories"], self.url(lang, "categories"))]
             self.write(self.url(lang, "categories", code.lower()),
@@ -724,18 +752,27 @@ class Site:
                 act_cell = (f'<a href="{self.doc_url(act["canonical"], lang)}">{esc(act["canonical"].rsplit("/", 1)[-1])}</a>'
                             if act and act["canonical"] in self.groups else "")
                 cells = [title_cell, esc(m.get("number")), act_cell]
+            elif section == "historical":
+                chips = "".join(f'<li><a class="cat-chip {self.cat_class(x)}" href="{self.url(lang, "categories", x.lower())}">{esc(self.taxonomy[x][lang])}</a></li>'
+                                for x in codes)
+                cells = [title_cell, esc(self.canonical_year(c) or ""), esc(m.get("citation")), f'<ul class="cat-list">{chips}</ul>' if chips else ""]
             else:
                 first = (d.get("versions") or [{}])[0]
-                cells = [title_cell, esc(t["types"].get(d["type"], d["type"])), esc(fmt_date(first.get("from"), lang))]
-            cat_names = " ".join(self.taxonomy[x][lang] for x in codes) if section == "acts" else ""
+                cells = [title_cell, esc(t["types"].get(d["type"], d["type"])),
+                         esc(fmt_date(first.get("from"), lang) or self.canonical_year(c) or "")]
+            cat_names = " ".join(self.taxonomy[x][lang] for x in codes) if section in ("acts", "historical") else ""
             search = sort_key(f'{d["title"]} {c.rsplit("/", 1)[-1]} {m.get("number") or ""} {cat_names}')
             rows.append(f'<tr data-search="{esc(search)}"><td>' + "</td><td>".join(cells) + "</td></tr>")
+        if section == "historical":     # in order of year, the way history reads
+            rows.sort(key=lambda r: re.search(r"<td>(\d{4})</td>", r).group(1) if re.search(r"<td>(\d{4})</td>", r) else "9999")
         heads = {"acts": [t["col_title"], t["categories_title"], t["col_chapter"], t["col_enacted"], t["col_versions"]],
+                 "historical": [t["col_title"], t["col_year"], t["citation"], t["categories_title"]],
                  "regulations": [t["col_title"], t["col_number"], t["col_act"]],
                  "constitution": [t["col_title"], t["col_type"], t["in_force_from"]]}[section]
-        title = {"acts": t["acts_title"], "regulations": t["regs_title"], "constitution": t["constitution_title"]}[section]
-        intro = {"acts": t["acts_intro"], "regulations": t["regs_intro"], "constitution": t["constitution_intro"]}[section]
+        title = {"acts": t["acts_title"], "regulations": t["regs_title"], "constitution": t["constitution_title"], "historical": t["historical_title"]}[section]
+        intro = {"acts": t["acts_intro"], "regulations": t["regs_intro"], "constitution": t["constitution_intro"], "historical": t["historical_intro"]}[section]
         body = (f"<h1>{esc(title)}</h1><p class=\"lede\">{esc(intro)}</p>"
+                + (f'<p>{esc(t["historical_note"])}</p>' if section == "historical" else "")
                 + (self.filter_box(lang, len(rows), "filter_acts" if section == "acts" else "filter") if len(rows) > 20 else "")
                 + f'<div class="table-wrap"><table class="list" data-filterable><caption class="sr">{esc(title)}</caption><thead><tr>'
                 + "".join(f'<th scope="col">{esc(h)}</th>' for h in heads) + f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
@@ -863,10 +900,12 @@ class Site:
         t = T[lang]
         c = self.counts()
         entries, _ = self.history_entries()
-        consti = sum(1 for g in self.groups.values() if next(iter(g.values()))["type"] not in ("act", "regulation"))
-        n = {"records": len(self.groups), "categories": len(self.category_members()), "legislation": c["acts"] + c["regs"], "constitution": consti, "timeline": len(entries)}
+        types = Counter(next(iter(g.values()))["type"] for g in self.groups.values())
+        consti = sum(v for k, v in types.items() if k not in ("act", "regulation", "historical_policy"))
+        n = {"records": len(self.groups), "categories": len(self.category_members()), "legislation": c["acts"] + c["regs"],
+             "historical": types.get("historical_policy", 0), "constitution": consti, "timeline": len(entries)}
         cards = [(self.url(lang, k), t["nav"][k], t["explore_desc"][k], t["explore_n"][k].format(n=num(n[k], lang)) if n[k] else "")
-                 for k in ("records", "categories", "legislation", "constitution", "timeline")]
+                 for k in ("records", "categories", "legislation", "historical", "constitution", "timeline")]
         body = f'<h1>{esc(t["nav"]["explore"])}</h1><p class="lede">{esc(t["explore_intro"])}</p>{self.card_list(cards)}'
         other = t["other_lang_code"]
         self.write(self.url(lang, "explore"), self.page(lang, t["nav"]["explore"], body, alt=self.url(other, "explore"), section="explore"))
@@ -928,7 +967,7 @@ class Site:
         if d["type"] in ("act", "regulation"):
             return self.enacted_year(d)
         first = next((v.get("from") for v in d.get("versions") or [] if v.get("from")), None)
-        return int(str(first)[:4]) if first else None
+        return int(str(first)[:4]) if first else self.canonical_year(d["canonical"])
 
     def records_page(self, lang: str) -> None:
         t = T[lang]
@@ -1235,7 +1274,8 @@ class Site:
         for canonical, g in self.groups.items():
             d = next(iter(g.values()))
             kind = {"act": "act", "constitutional_provision": "constitution", "constitutional_amendment": "constitution",
-                    "court_decision": "decision", "international_convention": "convention"}.get(d["type"])
+                    "court_decision": "decision", "international_convention": "convention",
+                    "historical_policy": "historical"}.get(d["type"])
             if not kind:
                 continue
             codes = [c for c in self.cats.get(canonical) or [] if c in self.taxonomy]
@@ -1259,7 +1299,7 @@ class Site:
                 if not first and not m:
                     continue
                 date_s = str(first)[:10] if first else m.group(1)
-                entries.append({"canonical": canonical, "kind": kind, "date": date_s, "year": int(date_s[:4]), "codes": []})
+                entries.append({"canonical": canonical, "kind": kind, "date": date_s, "year": int(date_s[:4]), "codes": codes})
         entries.sort(key=lambda e: (e["date"].ljust(10, "0"), e["kind"] != "act", e["canonical"]))
         return entries, missing
 
@@ -1270,7 +1310,7 @@ class Site:
             return ""
         suffix = "s" if lang == "en" else ""
         decades = sorted({e["year"] // 10 * 10 for e in entries})
-        kinds_present = [k for k in ("act", "amended", "constitution", "decision", "convention") if any(e["kind"] == k for e in entries)]
+        kinds_present = [k for k in ("historical", "act", "amended", "constitution", "decision", "convention") if any(e["kind"] == k for e in entries)]
         opts = lambda pairs: "".join(f'<option value="{esc(v)}">{esc(x)}</option>' for v, x in pairs)
         filters = (f'<form class="history-filters" hidden aria-label="{esc(t["f_label"])}">'
                    f'<label>{esc(t["f_decade"])}<select name="decade"><option value="">{esc(t["f_all_decades"])}</option>'
@@ -1324,8 +1364,10 @@ class Site:
                     parts.append(f"<p>{text}</p>")
                 else:
                     long = m.get("long_title") or m.get("citation")
-                    if long and long != d["title"]:
+                    if long and long != d["title"] and long not in d["title"]:
                         parts.append(f'<p class="ev-long" lang="{d["lang"]}">{esc(long)}</p>')
+                    if summary := (m.get("summary") or {}).get(lang):
+                        parts.append(f'<p class="ev-summary">{esc(summary)}</p>')
                     if e["codes"]:
                         parts.append('<ul class="cat-list">' + "".join(
                             f'<li><a class="cat-chip {self.cat_class(c)}" href="{self.url(lang, "categories", c.lower())}">{esc(self.taxonomy[c][lang])}</a></li>'
@@ -1699,6 +1741,7 @@ class Site:
             self.categories_pages(lang)
             self.list_page(lang, "acts", ("act",))
             self.list_page(lang, "regulations", ("regulation",))
+            self.list_page(lang, "historical", ("historical_policy",))
             self.list_page(lang, "constitution", ("constitutional_provision", "constitutional_amendment", "court_decision",
                                                   "international_convention"))
             self.timeline(lang)

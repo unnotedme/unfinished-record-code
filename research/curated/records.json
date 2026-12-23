@@ -188,29 +188,6 @@
       "notes": "Waiting for Canada's publication of the treaty (Canada Treaty Series, treaty-accord.gc.ca), saved as .data/inbox/crpd/canada-treaty-series.pdf. Signature, ratification, any reservation and the Optional Protocol are separate events to enter from Canada's treaty record, not from memory."
     },
     {
-      "id": "CA/act/historical/1923/chinese-immigration",
-      "backlog_priority": 5,
-      "document_type": "act",
-      "record_family": "legislative",
-      "legal_force": "binding_law",
-      "jurisdiction_code": "CA",
-      "candidate_domains": [
-        "DEI-05",
-        "DEI-06"
-      ],
-      "languages": {
-        "en": {
-          "title": "Chinese Immigration Act, 1923"
-        }
-      },
-      "original": {
-        "source_id": "canadiana",
-        "inbox": "1923-chinese-immigration-act.pdf"
-      },
-      "entered_by": "Claude (title from the research backlog; no fact checked yet)",
-      "notes": "Waiting for the Act as enacted: download the page images or PDF by hand from the annual statutes for that year (Canadiana or Library and Archives Canada; Canadiana's terms forbid automated downloading). Save it as .data/inbox/1923-chinese-immigration-act.pdf. Chapter, assent and in-force dates are to be entered from that text, not from memory."
-    },
-    {
       "id": "CA/act/historical/1946/canadian-citizenship",
       "backlog_priority": 6,
       "document_type": "act",
@@ -277,6 +254,1407 @@
       },
       "entered_by": "Claude (title from the research backlog; no fact checked yet)",
       "notes": "Waiting for the Act as enacted: download the page images or PDF by hand from the annual statutes for that year (Canadiana or Library and Archives Canada; Canadiana's terms forbid automated downloading). Save it as .data/inbox/1969-criminal-law-amendment-act.pdf. Chapter, assent and in-force dates are to be entered from that text, not from memory."
+    },
+    {
+      "id": "CA/decision/scc/1979/bliss",
+      "document_type": "court_decision",
+      "record_family": "judicial_rights",
+      "legal_force": "judicial_authority",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-02"
+      ],
+      "languages": {
+        "en": {
+          "title": "Bliss v. Attorney General of Canada, [1979] 1 S.C.R. 183",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        },
+        "fr": {
+          "title": "Bliss c. Attorney General of Canada, [1979] 1 R.C.S. 183",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        }
+      },
+      "original": {
+        "source_id": "justice-charterpedia",
+        "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+      },
+      "citation": "[1979] 1 S.C.R. 183",
+      "summary": {
+        "en": "Decided under the Canadian Bill of Rights, before the Charter. Charterpedia cites it as an example of the Court's earlier formal approach to equality: the Court accepted that treating unemployed pregnant women differently was not discrimination because they were women. The Court later disavowed that reasoning in Brooks v. Canada Safeway (1989).",
+        "fr": "Décision rendue sous le régime de la Déclaration canadienne des droits, avant la Charte. Charterpedia la cite comme exemple de l'approche formelle de l'égalité que la Cour suivait alors : la Cour a admis que traiter différemment les femmes enceintes sans emploi n'était pas de la discrimination fondée sur le sexe. La Cour a ensuite désavoué ce raisonnement dans Brooks c. Canada Safeway (1989)."
+      },
+      "categories": [
+        "DEI-02"
+      ],
+      "valid_from_basis": "Year from the law report citation; the judgment date is still to be entered from the decision.",
+      "evidence": [
+        {
+          "url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+    },
+    {
+      "id": "CA/decision/scc/1989/andrews",
+      "document_type": "court_decision",
+      "record_family": "judicial_rights",
+      "legal_force": "judicial_authority",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-06",
+        "DEI-14"
+      ],
+      "languages": {
+        "en": {
+          "title": "Andrews v. Law Society of British Columbia, [1989] 1 S.C.R. 143",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        },
+        "fr": {
+          "title": "Andrews c. Law Society of British Columbia, [1989] 1 R.C.S. 143",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        }
+      },
+      "original": {
+        "source_id": "justice-charterpedia",
+        "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+      },
+      "citation": "[1989] 1 S.C.R. 143",
+      "summary": {
+        "en": "The Supreme Court's first section 15 case. It held that equality does not necessarily mean identical treatment, and recognized non-citizenship as a ground of discrimination analogous to those listed in section 15.",
+        "fr": "Première affaire de la Cour suprême fondée sur l'article 15. La Cour a jugé que l'égalité n'implique pas nécessairement un traitement identique et a reconnu la citoyenneté comme motif de discrimination analogue à ceux qu'énumère l'article 15."
+      },
+      "categories": [
+        "DEI-06",
+        "DEI-14"
+      ],
+      "valid_from_basis": "Year from the law report citation; the judgment date is still to be entered from the decision.",
+      "evidence": [
+        {
+          "url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+    },
+    {
+      "id": "CA/decision/scc/1989/brooks",
+      "document_type": "court_decision",
+      "record_family": "judicial_rights",
+      "legal_force": "judicial_authority",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-02"
+      ],
+      "languages": {
+        "en": {
+          "title": "Brooks v. Canada Safeway Ltd., [1989] 1 S.C.R. 1219",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        },
+        "fr": {
+          "title": "Brooks c. Canada Safeway Ltd., [1989] 1 R.C.S. 1219",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        }
+      },
+      "original": {
+        "source_id": "justice-charterpedia",
+        "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+      },
+      "citation": "[1989] 1 S.C.R. 1219",
+      "summary": {
+        "en": "Expressly disavowed the reasoning in Bliss (1979) that treating pregnant women differently is not discrimination because of sex.",
+        "fr": "A expressément désavoué le raisonnement de l'arrêt Bliss (1979) selon lequel traiter différemment les femmes enceintes n'est pas de la discrimination fondée sur le sexe."
+      },
+      "categories": [
+        "DEI-02"
+      ],
+      "valid_from_basis": "Year from the law report citation; the judgment date is still to be entered from the decision.",
+      "evidence": [
+        {
+          "url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+    },
+    {
+      "id": "CA/decision/scc/1989/turpin",
+      "document_type": "court_decision",
+      "record_family": "judicial_rights",
+      "legal_force": "judicial_authority",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [],
+      "languages": {
+        "en": {
+          "title": "R. v. Turpin, [1989] 1 S.C.R. 1296",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        },
+        "fr": {
+          "title": "R. c. Turpin, [1989] 1 R.C.S. 1296",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        }
+      },
+      "original": {
+        "source_id": "justice-charterpedia",
+        "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+      },
+      "citation": "[1989] 1 S.C.R. 1296",
+      "summary": {
+        "en": "Cited by Charterpedia for the importance of the broader social, political and legal context in deciding whether a law discriminates.",
+        "fr": "Citée par Charterpedia pour l'importance du contexte social, politique et juridique plus large lorsqu'il s'agit de décider si une loi est discriminatoire."
+      },
+      "categories": [],
+      "valid_from_basis": "Year from the law report citation; the judgment date is still to be entered from the decision.",
+      "evidence": [
+        {
+          "url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+    },
+    {
+      "id": "CA/decision/scc/1995/miron",
+      "document_type": "court_decision",
+      "record_family": "judicial_rights",
+      "legal_force": "judicial_authority",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-11"
+      ],
+      "languages": {
+        "en": {
+          "title": "Miron v. Trudel, [1995] 2 S.C.R. 418",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        },
+        "fr": {
+          "title": "Miron c. Trudel, [1995] 2 R.C.S. 418",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        }
+      },
+      "original": {
+        "source_id": "justice-charterpedia",
+        "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+      },
+      "citation": "[1995] 2 S.C.R. 418",
+      "summary": {
+        "en": "Recognized marital status as a ground analogous to those listed in section 15.",
+        "fr": "A reconnu l'état matrimonial comme motif analogue à ceux qu'énumère l'article 15."
+      },
+      "categories": [
+        "DEI-11"
+      ],
+      "valid_from_basis": "Year from the law report citation; the judgment date is still to be entered from the decision.",
+      "evidence": [
+        {
+          "url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+    },
+    {
+      "id": "CA/decision/scc/1995/egan",
+      "document_type": "court_decision",
+      "record_family": "judicial_rights",
+      "legal_force": "judicial_authority",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-04"
+      ],
+      "languages": {
+        "en": {
+          "title": "Egan v. Canada, [1995] 2 S.C.R. 513",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        },
+        "fr": {
+          "title": "Egan c. Canada, [1995] 2 R.C.S. 513",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        }
+      },
+      "original": {
+        "source_id": "justice-charterpedia",
+        "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+      },
+      "citation": "[1995] 2 S.C.R. 513",
+      "summary": {
+        "en": "Recognized sexual orientation as a ground analogous to those listed in section 15.",
+        "fr": "A reconnu l'orientation sexuelle comme motif analogue à ceux qu'énumère l'article 15."
+      },
+      "categories": [
+        "DEI-04"
+      ],
+      "valid_from_basis": "Year from the law report citation; the judgment date is still to be entered from the decision.",
+      "evidence": [
+        {
+          "url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+    },
+    {
+      "id": "CA/decision/scc/1997/eldridge",
+      "document_type": "court_decision",
+      "record_family": "judicial_rights",
+      "legal_force": "judicial_authority",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-03"
+      ],
+      "languages": {
+        "en": {
+          "title": "Eldridge v. British Columbia (Attorney General), [1997] 3 S.C.R. 624",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        },
+        "fr": {
+          "title": "Eldridge c. British Columbia (Attorney General), [1997] 3 R.C.S. 624",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        }
+      },
+      "original": {
+        "source_id": "justice-charterpedia",
+        "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+      },
+      "citation": "[1997] 3 S.C.R. 624",
+      "summary": {
+        "en": "Found that failing to provide sign language interpretation, so that deaf patients could communicate with their doctors, was discrimination in the public funding of medical services. Section 15 applies to decision-makers to whom government delegates its work.",
+        "fr": "A conclu que l'absence d'interprétation gestuelle, qui empêchait des patients sourds de communiquer avec leur médecin, était de la discrimination dans le financement public des services médicaux. L'article 15 s'applique aux décideurs à qui le gouvernement délègue ses fonctions."
+      },
+      "categories": [
+        "DEI-03"
+      ],
+      "valid_from_basis": "Year from the law report citation; the judgment date is still to be entered from the decision.",
+      "evidence": [
+        {
+          "url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+    },
+    {
+      "id": "CA/decision/scc/1998/vriend",
+      "document_type": "court_decision",
+      "record_family": "judicial_rights",
+      "legal_force": "judicial_authority",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-04"
+      ],
+      "languages": {
+        "en": {
+          "title": "Vriend v. Alberta, [1998] 1 S.C.R. 493",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        },
+        "fr": {
+          "title": "Vriend c. Alberta, [1998] 1 R.C.S. 493",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        }
+      },
+      "original": {
+        "source_id": "justice-charterpedia",
+        "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+      },
+      "citation": "[1998] 1 S.C.R. 493",
+      "summary": {
+        "en": "Cited for the principle that when government acts, it must not discriminate, and for sexual orientation as an analogous ground.",
+        "fr": "Citée pour le principe selon lequel le gouvernement, lorsqu'il agit, ne doit pas faire de discrimination, et pour l'orientation sexuelle comme motif analogue."
+      },
+      "categories": [
+        "DEI-04"
+      ],
+      "valid_from_basis": "Year from the law report citation; the judgment date is still to be entered from the decision.",
+      "evidence": [
+        {
+          "url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+    },
+    {
+      "id": "CA/decision/scc/1999/law",
+      "document_type": "court_decision",
+      "record_family": "judicial_rights",
+      "legal_force": "judicial_authority",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [],
+      "languages": {
+        "en": {
+          "title": "Law v. Canada (Minister of Employment and Immigration), [1999] 1 S.C.R. 497",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        },
+        "fr": {
+          "title": "Law c. Canada (Minister of Employment and Immigration), [1999] 1 R.C.S. 497",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        }
+      },
+      "original": {
+        "source_id": "justice-charterpedia",
+        "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+      },
+      "citation": "[1999] 1 S.C.R. 497",
+      "summary": {
+        "en": "Brought the Court's approach to section 15 together in a three-step framework, which later decisions restated as two steps.",
+        "fr": "A réuni l'approche de la Cour sur l'article 15 en un cadre en trois étapes, que des décisions ultérieures ont reformulé en deux étapes."
+      },
+      "categories": [],
+      "valid_from_basis": "Year from the law report citation; the judgment date is still to be entered from the decision.",
+      "evidence": [
+        {
+          "url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+    },
+    {
+      "id": "CA/decision/scc/1999/corbiere",
+      "document_type": "court_decision",
+      "record_family": "judicial_rights",
+      "legal_force": "judicial_authority",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-01"
+      ],
+      "languages": {
+        "en": {
+          "title": "Corbiere v. Canada (Minister of Indian and Northern Affairs), [1999] 2 S.C.R. 203",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        },
+        "fr": {
+          "title": "Corbiere c. Canada (Minister of Indian and Northern Affairs), [1999] 2 R.C.S. 203",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        }
+      },
+      "original": {
+        "source_id": "justice-charterpedia",
+        "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+      },
+      "citation": "[1999] 2 S.C.R. 203",
+      "summary": {
+        "en": "Recognized Aboriginality-residence, as it affects band members living off reserve, as an analogous ground, and held that a ground once found analogous stays so.",
+        "fr": "A reconnu l'autochtonité-lieu de résidence, telle qu'elle touche les membres d'une bande vivant hors réserve, comme motif analogue, et a jugé qu'un motif reconnu analogue le demeure."
+      },
+      "categories": [
+        "DEI-01"
+      ],
+      "valid_from_basis": "Year from the law report citation; the judgment date is still to be entered from the decision.",
+      "evidence": [
+        {
+          "url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+    },
+    {
+      "id": "CA/decision/scc/2000/lovelace",
+      "document_type": "court_decision",
+      "record_family": "judicial_rights",
+      "legal_force": "judicial_authority",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-01"
+      ],
+      "languages": {
+        "en": {
+          "title": "Lovelace v. Ontario, [2000] 1 S.C.R. 950",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        },
+        "fr": {
+          "title": "Lovelace c. Ontario, [2000] 1 R.C.S. 950",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        }
+      },
+      "original": {
+        "source_id": "justice-charterpedia",
+        "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+      },
+      "citation": "[2000] 1 S.C.R. 950",
+      "summary": {
+        "en": "Applied section 15 to a program developed with third parties: the Casino Rama project with Ontario First Nations.",
+        "fr": "A appliqué l'article 15 à un programme conçu avec des tiers : le projet Casino Rama avec des Premières Nations de l'Ontario."
+      },
+      "categories": [
+        "DEI-01"
+      ],
+      "valid_from_basis": "Year from the law report citation; the judgment date is still to be entered from the decision.",
+      "evidence": [
+        {
+          "url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+    },
+    {
+      "id": "CA/decision/scc/2002/gosselin",
+      "document_type": "court_decision",
+      "record_family": "judicial_rights",
+      "legal_force": "judicial_authority",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [],
+      "languages": {
+        "en": {
+          "title": "Gosselin v. Quebec (Attorney General), [2002] 4 S.C.R. 429",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        },
+        "fr": {
+          "title": "Gosselin c. Quebec (Attorney General), [2002] 4 R.C.S. 429",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        }
+      },
+      "original": {
+        "source_id": "justice-charterpedia",
+        "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+      },
+      "citation": "[2002] 4 S.C.R. 429",
+      "summary": {
+        "en": "Cited for the rule that an equality claim may fail when the evidence does not establish the social patterns it relies on.",
+        "fr": "Citée pour la règle selon laquelle une demande fondée sur l'égalité peut échouer si la preuve n'établit pas les réalités sociales qu'elle invoque."
+      },
+      "categories": [],
+      "valid_from_basis": "Year from the law report citation; the judgment date is still to be entered from the decision.",
+      "evidence": [
+        {
+          "url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+    },
+    {
+      "id": "CA/decision/scc/2008/kapp",
+      "document_type": "court_decision",
+      "record_family": "judicial_rights",
+      "legal_force": "judicial_authority",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [],
+      "languages": {
+        "en": {
+          "title": "R. v. Kapp, [2008] 2 S.C.R. 483",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        },
+        "fr": {
+          "title": "R. c. Kapp, [2008] 2 R.C.S. 483",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        }
+      },
+      "original": {
+        "source_id": "justice-charterpedia",
+        "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+      },
+      "citation": "[2008] 2 S.C.R. 483",
+      "summary": {
+        "en": "Gave section 15(2), which protects programs meant to improve the situation of disadvantaged groups, a role of its own, and restated the section 15 test.",
+        "fr": "A donné un rôle propre au paragraphe 15(2), qui protège les programmes destinés à améliorer la situation de groupes défavorisés, et a reformulé le critère de l'article 15."
+      },
+      "categories": [],
+      "valid_from_basis": "Year from the law report citation; the judgment date is still to be entered from the decision.",
+      "evidence": [
+        {
+          "url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+    },
+    {
+      "id": "CA/decision/scc/2011/withler",
+      "document_type": "court_decision",
+      "record_family": "judicial_rights",
+      "legal_force": "judicial_authority",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [],
+      "languages": {
+        "en": {
+          "title": "Withler v. Canada (Attorney General), [2011] 1 S.C.R. 396",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        },
+        "fr": {
+          "title": "Withler c. Canada (Attorney General), [2011] 1 R.C.S. 396",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        }
+      },
+      "original": {
+        "source_id": "justice-charterpedia",
+        "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+      },
+      "citation": "[2011] 1 S.C.R. 396",
+      "summary": {
+        "en": "Restated that equality is substantive: identical treatment can itself produce inequality.",
+        "fr": "A réaffirmé que l'égalité est réelle : un traitement identique peut lui-même produire de l'inégalité."
+      },
+      "categories": [],
+      "valid_from_basis": "Year from the law report citation; the judgment date is still to be entered from the decision.",
+      "evidence": [
+        {
+          "url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+    },
+    {
+      "id": "CA/decision/scc/2013/quebec-v-a",
+      "document_type": "court_decision",
+      "record_family": "judicial_rights",
+      "legal_force": "judicial_authority",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-11"
+      ],
+      "languages": {
+        "en": {
+          "title": "Quebec (Attorney General) v. A, [2013] 1 S.C.R. 61",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        },
+        "fr": {
+          "title": "Quebec (Attorney General) c. A, [2013] 1 R.C.S. 61",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        }
+      },
+      "original": {
+        "source_id": "justice-charterpedia",
+        "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+      },
+      "citation": "[2013] 1 S.C.R. 61",
+      "summary": {
+        "en": "Cited among the decisions on marital status as an analogous ground, and for restating the section 15 test.",
+        "fr": "Citée parmi les décisions sur l'état matrimonial comme motif analogue, et pour la reformulation du critère de l'article 15."
+      },
+      "categories": [
+        "DEI-11"
+      ],
+      "valid_from_basis": "Year from the law report citation; the judgment date is still to be entered from the decision.",
+      "evidence": [
+        {
+          "url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+    },
+    {
+      "id": "CA/decision/scc/2015/taypotat",
+      "document_type": "court_decision",
+      "record_family": "judicial_rights",
+      "legal_force": "judicial_authority",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [],
+      "languages": {
+        "en": {
+          "title": "Kahkewistahaw First Nation v. Taypotat, [2015] 2 S.C.R. 548",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        },
+        "fr": {
+          "title": "Kahkewistahaw First Nation c. Taypotat, [2015] 2 R.C.S. 548",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        }
+      },
+      "original": {
+        "source_id": "justice-charterpedia",
+        "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+      },
+      "citation": "[2015] 2 S.C.R. 548",
+      "summary": {
+        "en": "One of the decisions Charterpedia cites for restating the section 15 test in two steps.",
+        "fr": "L'une des décisions que Charterpedia cite pour la reformulation en deux étapes du critère de l'article 15."
+      },
+      "categories": [],
+      "valid_from_basis": "Year from the law report citation; the judgment date is still to be entered from the decision.",
+      "evidence": [
+        {
+          "url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+    },
+    {
+      "id": "CA/decision/scc/2020/fraser",
+      "document_type": "court_decision",
+      "record_family": "judicial_rights",
+      "legal_force": "judicial_authority",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [],
+      "languages": {
+        "en": {
+          "title": "Fraser v. Canada (Attorney General), 2020 SCC 28",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        },
+        "fr": {
+          "title": "Fraser c. Canada (Attorney General), 2020 CSC 28",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        }
+      },
+      "original": {
+        "source_id": "justice-charterpedia",
+        "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+      },
+      "citation": "2020 SCC 28",
+      "summary": {
+        "en": "One of the decisions Charterpedia cites for restating that equality is substantive and for the two-step section 15 test.",
+        "fr": "L'une des décisions que Charterpedia cite pour la réaffirmation de l'égalité réelle et pour le critère en deux étapes de l'article 15."
+      },
+      "categories": [],
+      "valid_from_basis": "Year from the law report citation; the judgment date is still to be entered from the decision.",
+      "evidence": [
+        {
+          "url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+    },
+    {
+      "id": "CA/decision/scc/2022/sharma",
+      "document_type": "court_decision",
+      "record_family": "judicial_rights",
+      "legal_force": "judicial_authority",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [],
+      "languages": {
+        "en": {
+          "title": "R. v. Sharma, 2022 SCC 39",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        },
+        "fr": {
+          "title": "R. c. Sharma, 2022 CSC 39",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        }
+      },
+      "original": {
+        "source_id": "justice-charterpedia",
+        "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+      },
+      "citation": "2022 SCC 39",
+      "summary": {
+        "en": "Cited for the principle that section 15 does not impose positive obligations on governments to counteract inequalities in society.",
+        "fr": "Citée pour le principe selon lequel l'article 15 n'impose pas aux gouvernements d'obligation positive de corriger les inégalités dans la société."
+      },
+      "categories": [],
+      "valid_from_basis": "Year from the law report citation; the judgment date is still to be entered from the decision.",
+      "evidence": [
+        {
+          "url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+    },
+    {
+      "id": "CA/decision/scc/2024/dickson",
+      "document_type": "court_decision",
+      "record_family": "judicial_rights",
+      "legal_force": "judicial_authority",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-01"
+      ],
+      "languages": {
+        "en": {
+          "title": "Dickson v. Vuntut Gwitchin First Nation, 2024 SCC 10",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        },
+        "fr": {
+          "title": "Dickson c. Vuntut Gwitchin First Nation, 2024 CSC 10",
+          "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+        }
+      },
+      "original": {
+        "source_id": "justice-charterpedia",
+        "page_url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html"
+      },
+      "citation": "2024 SCC 10",
+      "summary": {
+        "en": "Recognized non-resident status in a self-governing Indigenous community as an analogous ground.",
+        "fr": "A reconnu le statut de non-résident au sein d'une communauté autochtone autonome comme motif analogue."
+      },
+      "categories": [
+        "DEI-01"
+      ],
+      "valid_from_basis": "Year from the law report citation; the judgment date is still to be entered from the decision.",
+      "evidence": [
+        {
+          "url": "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art15.html",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+    },
+    {
+      "id": "CA/historical/1869/immigration-act",
+      "document_type": "historical_policy",
+      "record_family": "legislative",
+      "legal_force": "evidence_only",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-06"
+      ],
+      "languages": {
+        "en": {
+          "title": "Immigration Act, 1869",
+          "page_url": "https://pier21.ca/research/immigration-history/immigration-act-1869"
+        }
+      },
+      "original": {
+        "source_id": "pier21",
+        "page_url": "https://pier21.ca/research/immigration-history/immigration-act-1869"
+      },
+      "citation": "32-33 Victoria, c. 10",
+      "summary": {
+        "en": "Canada's first immigration act after Confederation. It had few restrictions, and dealt mainly with immigrants' safety during the voyage and their protection from exploitation on arrival.",
+        "fr": "Première loi sur l'immigration après la Confédération. Elle comptait peu de restrictions et portait surtout sur la sécurité des immigrants pendant la traversée et leur protection contre l'exploitation à l'arrivée."
+      },
+      "categories": [
+        "DEI-06"
+      ],
+      "valid_from_basis": "Year from the cited page; assent and in-force dates are still to be entered from the enacted text.",
+      "evidence": [
+        {
+          "url": "https://pier21.ca/research/immigration-history/immigration-act-1869",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read."
+    },
+    {
+      "id": "CA/historical/1885/chinese-immigration-act",
+      "document_type": "historical_policy",
+      "record_family": "legislative",
+      "legal_force": "evidence_only",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-05",
+        "DEI-06"
+      ],
+      "languages": {
+        "en": {
+          "title": "Chinese Immigration Act, 1885",
+          "page_url": "https://pier21.ca/research/immigration-history/the-chinese-immigration-act-1885"
+        }
+      },
+      "original": {
+        "source_id": "pier21",
+        "page_url": "https://pier21.ca/research/immigration-history/the-chinese-immigration-act-1885"
+      },
+      "citation": "48-49 Victoria, c. 71",
+      "summary": {
+        "en": "The first Canadian law to exclude immigrants because of their ethnic origin. It imposed a $50 duty on every Chinese person entering Canada; the duty rose to $100 in 1900 and to $500 in 1903.",
+        "fr": "Première loi canadienne à exclure des immigrants en raison de leur origine ethnique. Elle imposait un droit de 50 $ à toute personne chinoise entrant au Canada; ce droit est passé à 100 $ en 1900, puis à 500 $ en 1903."
+      },
+      "categories": [
+        "DEI-05",
+        "DEI-06"
+      ],
+      "valid_from_basis": "Year from the cited page; assent and in-force dates are still to be entered from the enacted text.",
+      "evidence": [
+        {
+          "url": "https://pier21.ca/research/immigration-history/the-chinese-immigration-act-1885",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read."
+    },
+    {
+      "id": "CA/historical/1885/electoral-franchise-act",
+      "document_type": "historical_policy",
+      "record_family": "legislative",
+      "legal_force": "evidence_only",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-02",
+        "DEI-07"
+      ],
+      "languages": {
+        "en": {
+          "title": "Electoral Franchise Act, 1885",
+          "page_url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap2&document=index&lang=e"
+        }
+      },
+      "original": {
+        "source_id": "elections-canada-history",
+        "page_url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap2&document=index&lang=e"
+      },
+      "summary": {
+        "en": "Limited the federal vote to men aged 21 or older who were British subjects, with property qualifications that favoured rural residents over people in cities.",
+        "fr": "Réservait le droit de vote fédéral aux hommes de 21 ans ou plus, sujets britanniques, avec des conditions de propriété qui favorisaient les ruraux par rapport aux citadins."
+      },
+      "categories": [
+        "DEI-02",
+        "DEI-07"
+      ],
+      "valid_from_basis": "Year from the cited page; assent and in-force dates are still to be entered from the enacted text.",
+      "evidence": [
+        {
+          "url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap2&document=index&lang=e",
+          "read_on": "2026-12-23",
+          "facts": [
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read."
+    },
+    {
+      "id": "CA/historical/1906/immigration-act",
+      "document_type": "historical_policy",
+      "record_family": "legislative",
+      "legal_force": "evidence_only",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-06"
+      ],
+      "languages": {
+        "en": {
+          "title": "Immigration Act, 1906",
+          "page_url": "https://pier21.ca/research/immigration-history/immigration-act-1906"
+        }
+      },
+      "original": {
+        "source_id": "pier21",
+        "page_url": "https://pier21.ca/research/immigration-history/immigration-act-1906"
+      },
+      "citation": "6 Edward VII, c. 19",
+      "summary": {
+        "en": "Widened the categories of prohibited immigrants, formalized deportation, and let the government prohibit any class of immigrants it considered necessary.",
+        "fr": "Élargissait les catégories d'immigrants interdits, officialisait l'expulsion et permettait au gouvernement d'interdire toute catégorie d'immigrants qu'il jugeait nécessaire d'exclure."
+      },
+      "categories": [
+        "DEI-06"
+      ],
+      "valid_from_basis": "Year from the cited page; assent and in-force dates are still to be entered from the enacted text.",
+      "evidence": [
+        {
+          "url": "https://pier21.ca/research/immigration-history/immigration-act-1906",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read."
+    },
+    {
+      "id": "CA/historical/1908/continuous-journey-regulation",
+      "document_type": "historical_policy",
+      "record_family": "legislative",
+      "legal_force": "evidence_only",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-05",
+        "DEI-06"
+      ],
+      "languages": {
+        "en": {
+          "title": "Continuous journey regulation, 1908",
+          "page_url": "https://pier21.ca/research/immigration-history/continuous-journey-regulation-1908"
+        }
+      },
+      "original": {
+        "source_id": "pier21",
+        "page_url": "https://pier21.ca/research/immigration-history/continuous-journey-regulation-1908"
+      },
+      "citation": "7-8 Edward VII, c. 33",
+      "summary": {
+        "en": "Required immigrants to come by continuous journey from their country of birth or citizenship, on a ticket bought there. With no direct steamship service from India, it in effect blocked immigration from India.",
+        "fr": "Exigeait que les immigrants arrivent par voyage continu depuis leur pays de naissance ou de citoyenneté, avec un billet acheté dans ce pays. Faute de liaison maritime directe avec l'Inde, elle bloquait en pratique l'immigration indienne."
+      },
+      "categories": [
+        "DEI-05",
+        "DEI-06"
+      ],
+      "valid_from_basis": "Year from the cited page; assent and in-force dates are still to be entered from the enacted text.",
+      "evidence": [
+        {
+          "url": "https://pier21.ca/research/immigration-history/continuous-journey-regulation-1908",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read."
+    },
+    {
+      "id": "CA/historical/1910/immigration-act",
+      "document_type": "historical_policy",
+      "record_family": "legislative",
+      "legal_force": "evidence_only",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-06"
+      ],
+      "languages": {
+        "en": {
+          "title": "Immigration Act, 1910",
+          "page_url": "https://pier21.ca/research/immigration-history/immigration-act-1910"
+        }
+      },
+      "original": {
+        "source_id": "pier21",
+        "page_url": "https://pier21.ca/research/immigration-history/immigration-act-1910"
+      },
+      "citation": "9-10 Edward VII, c. 27",
+      "summary": {
+        "en": "Added to the prohibited classes, including immigrants judged unsuited to the climate or requirements of Canada, and barred the courts from reviewing the minister's immigration decisions.",
+        "fr": "Ajoutait des catégories interdites, dont les immigrants jugés inaptes au climat ou aux besoins du Canada, et interdisait aux tribunaux de réviser les décisions du ministre en matière d'immigration."
+      },
+      "categories": [
+        "DEI-06"
+      ],
+      "valid_from_basis": "Year from the cited page; assent and in-force dates are still to be entered from the enacted text.",
+      "evidence": [
+        {
+          "url": "https://pier21.ca/research/immigration-history/immigration-act-1910",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read."
+    },
+    {
+      "id": "CA/historical/1911/order-in-council-pc-1911-1324",
+      "document_type": "historical_policy",
+      "record_family": "legislative",
+      "legal_force": "evidence_only",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-05",
+        "DEI-06"
+      ],
+      "languages": {
+        "en": {
+          "title": "Order in Council P.C. 1911-1324",
+          "page_url": "https://pier21.ca/research/immigration-history/order-in-council-pc-1911-1324"
+        }
+      },
+      "original": {
+        "source_id": "pier21",
+        "page_url": "https://pier21.ca/research/immigration-history/order-in-council-pc-1911-1324"
+      },
+      "citation": "P.C. 1911-1324",
+      "summary": {
+        "en": "An order of the Laurier government banning Black immigration, on the pretext that Black people were unsuited to Canada's climate. It answered Black farmers seeking to leave persecution in the United States.",
+        "fr": "Décret du gouvernement Laurier interdisant l'immigration des personnes noires, sous prétexte qu'elles étaient inaptes au climat du Canada. Il visait des agriculteurs noirs qui cherchaient à fuir la persécution aux États-Unis."
+      },
+      "categories": [
+        "DEI-05",
+        "DEI-06"
+      ],
+      "valid_from_basis": "Year from the cited page; assent and in-force dates are still to be entered from the enacted text.",
+      "evidence": [
+        {
+          "url": "https://pier21.ca/research/immigration-history/order-in-council-pc-1911-1324",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read."
+    },
+    {
+      "id": "CA/historical/1917/military-voters-act",
+      "document_type": "historical_policy",
+      "record_family": "legislative",
+      "legal_force": "evidence_only",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-02"
+      ],
+      "languages": {
+        "en": {
+          "title": "Military Voters Act, 1917",
+          "page_url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap2&document=index&lang=e"
+        }
+      },
+      "original": {
+        "source_id": "elections-canada-history",
+        "page_url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap2&document=index&lang=e"
+      },
+      "summary": {
+        "en": "Adopted on 20 September 1917. It gave the federal vote to serving members of the armed forces, women included.",
+        "fr": "Adoptée le 20 septembre 1917. Elle accordait le droit de vote fédéral aux membres des forces armées en service, y compris les femmes."
+      },
+      "categories": [
+        "DEI-02"
+      ],
+      "valid_from_basis": "Year from the cited page; assent and in-force dates are still to be entered from the enacted text.",
+      "evidence": [
+        {
+          "url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap2&document=index&lang=e",
+          "read_on": "2026-12-23",
+          "facts": [
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read."
+    },
+    {
+      "id": "CA/historical/1917/wartime-elections-act",
+      "document_type": "historical_policy",
+      "record_family": "legislative",
+      "legal_force": "evidence_only",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-06",
+        "DEI-02"
+      ],
+      "languages": {
+        "en": {
+          "title": "Wartime Elections Act, 1917",
+          "page_url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap2&document=index&lang=e"
+        }
+      },
+      "original": {
+        "source_id": "elections-canada-history",
+        "page_url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap2&document=index&lang=e"
+      },
+      "summary": {
+        "en": "Adopted on 20 September 1917. It gave the vote to female relatives of soldiers and took it away from many naturalized citizens: tens of thousands of new Canadians on the Prairies lost the vote. It governed only the 1917 election.",
+        "fr": "Adoptée le 20 septembre 1917. Elle accordait le droit de vote aux parentes de soldats et le retirait à de nombreux citoyens naturalisés : des dizaines de milliers de nouveaux Canadiens des Prairies l'ont perdu. Elle n'a régi que l'élection de 1917."
+      },
+      "categories": [
+        "DEI-06",
+        "DEI-02"
+      ],
+      "valid_from_basis": "Year from the cited page; assent and in-force dates are still to be entered from the enacted text.",
+      "evidence": [
+        {
+          "url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap2&document=index&lang=e",
+          "read_on": "2026-12-23",
+          "facts": [
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read."
+    },
+    {
+      "id": "CA/historical/1920/dominion-elections-act",
+      "document_type": "historical_policy",
+      "record_family": "legislative",
+      "legal_force": "evidence_only",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-02"
+      ],
+      "languages": {
+        "en": {
+          "title": "Dominion Elections Act, 1920",
+          "page_url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap3&document=index&lang=e"
+        }
+      },
+      "original": {
+        "source_id": "elections-canada-history",
+        "page_url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap3&document=index&lang=e"
+      },
+      "summary": {
+        "en": "Opened the federal vote without reference to property or gender, leaving age and citizenship as the criteria. It also created the office of the Chief Electoral Officer.",
+        "fr": "Ouvrait le droit de vote fédéral sans égard à la propriété ni au sexe, l'âge et la citoyenneté restant les seuls critères. Elle créait aussi la charge de directeur général des élections."
+      },
+      "categories": [
+        "DEI-02"
+      ],
+      "valid_from_basis": "Year from the cited page; assent and in-force dates are still to be entered from the enacted text.",
+      "evidence": [
+        {
+          "url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap3&document=index&lang=e",
+          "read_on": "2026-12-23",
+          "facts": [
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read."
+    },
+    {
+      "id": "CA/historical/1923/chinese-immigration-act",
+      "document_type": "historical_policy",
+      "record_family": "legislative",
+      "legal_force": "evidence_only",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-05",
+        "DEI-06"
+      ],
+      "languages": {
+        "en": {
+          "title": "Chinese Immigration Act, 1923",
+          "page_url": "https://pier21.ca/research/immigration-history/chinese-immigration-act-1923"
+        }
+      },
+      "original": {
+        "source_id": "pier21",
+        "page_url": "https://pier21.ca/research/immigration-history/chinese-immigration-act-1923"
+      },
+      "citation": "13-14 George V, c. 38",
+      "summary": {
+        "en": "Ended the entry duty but admitted only diplomats and government representatives, merchants, Canadian-born children returning, and students. Pier 21 estimates that only 15 Chinese immigrants entered Canada between 1923 and 1946.",
+        "fr": "Abolissait le droit d'entrée, mais n'admettait que les diplomates et représentants gouvernementaux, les marchands, les enfants nés au Canada qui y revenaient et les étudiants. Selon Pier 21, seuls 15 immigrants chinois sont entrés au Canada entre 1923 et 1946."
+      },
+      "categories": [
+        "DEI-05",
+        "DEI-06"
+      ],
+      "valid_from_basis": "Year from the cited page; assent and in-force dates are still to be entered from the enacted text.",
+      "evidence": [
+        {
+          "url": "https://pier21.ca/research/immigration-history/chinese-immigration-act-1923",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read."
+    },
+    {
+      "id": "CA/historical/1934/dominion-franchise-act",
+      "document_type": "historical_policy",
+      "record_family": "legislative",
+      "legal_force": "evidence_only",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-01"
+      ],
+      "languages": {
+        "en": {
+          "title": "Dominion Franchise Act, 1934",
+          "page_url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap3&document=index&lang=e"
+        }
+      },
+      "original": {
+        "source_id": "elections-canada-history",
+        "page_url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap3&document=index&lang=e"
+      },
+      "summary": {
+        "en": "Explicitly disqualified First Nations persons living on reserves, and Inuit, from voting in federal elections, except veterans.",
+        "fr": "Privait expressément du droit de vote fédéral les membres des Premières Nations vivant dans une réserve, ainsi que les Inuits, sauf les anciens combattants."
+      },
+      "categories": [
+        "DEI-01"
+      ],
+      "valid_from_basis": "Year from the cited page; assent and in-force dates are still to be entered from the enacted text.",
+      "evidence": [
+        {
+          "url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap3&document=index&lang=e",
+          "read_on": "2026-12-23",
+          "facts": [
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read."
+    },
+    {
+      "id": "CA/historical/1952/immigration-act",
+      "document_type": "historical_policy",
+      "record_family": "legislative",
+      "legal_force": "evidence_only",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-06"
+      ],
+      "languages": {
+        "en": {
+          "title": "Immigration Act, 1952",
+          "page_url": "https://pier21.ca/research/immigration-history/immigration-act-1952"
+        }
+      },
+      "original": {
+        "source_id": "pier21",
+        "page_url": "https://pier21.ca/research/immigration-history/immigration-act-1952"
+      },
+      "citation": "1 Elizabeth II, c. 42",
+      "summary": {
+        "en": "The first new immigration act since 1910. It largely wrote existing practice into law and gave cabinet and the minister broad discretion over admission and deportation.",
+        "fr": "Première nouvelle loi sur l'immigration depuis 1910. Elle inscrivait surtout les pratiques existantes dans la loi et donnait au Cabinet et au ministre un large pouvoir discrétionnaire sur l'admission et l'expulsion."
+      },
+      "categories": [
+        "DEI-06"
+      ],
+      "valid_from_basis": "Year from the cited page; assent and in-force dates are still to be entered from the enacted text.",
+      "evidence": [
+        {
+          "url": "https://pier21.ca/research/immigration-history/immigration-act-1952",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read."
+    },
+    {
+      "id": "CA/historical/1976/immigration-act",
+      "document_type": "historical_policy",
+      "record_family": "legislative",
+      "legal_force": "evidence_only",
+      "jurisdiction_code": "CA",
+      "candidate_domains": [
+        "DEI-06"
+      ],
+      "languages": {
+        "en": {
+          "title": "Immigration Act, 1976",
+          "page_url": "https://pier21.ca/research/immigration-history/immigration-act-1976"
+        }
+      },
+      "original": {
+        "source_id": "pier21",
+        "page_url": "https://pier21.ca/research/immigration-history/immigration-act-1976"
+      },
+      "citation": "25-26 Elizabeth II, c. 52",
+      "summary": {
+        "en": "The first immigration act to set out the objectives of immigration policy. It defined refugees as a distinct class and required the federal government to plan immigration with the provinces.",
+        "fr": "Première loi sur l'immigration à énoncer les objectifs de la politique d'immigration. Elle définissait les réfugiés comme une catégorie distincte et obligeait le gouvernement fédéral à planifier l'immigration avec les provinces."
+      },
+      "categories": [
+        "DEI-06"
+      ],
+      "valid_from_basis": "Year from the cited page; assent and in-force dates are still to be entered from the enacted text.",
+      "evidence": [
+        {
+          "url": "https://pier21.ca/research/immigration-history/immigration-act-1976",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
+      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read."
     }
   ]
 }

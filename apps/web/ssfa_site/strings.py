@@ -17,6 +17,7 @@ SECTIONS = {
     "research": {"en": "research", "fr": "recherche"},
     "records": {"en": "all-records", "fr": "tous-les-textes"},
     "legislation": {"en": "legislation", "fr": "legislation"},
+    "historical": {"en": "historical-laws", "fr": "lois-historiques"},
     "federal": {"en": "jurisdictions/federal", "fr": "competences/federal"},
     "municipal": {"en": "jurisdictions/municipal", "fr": "competences/municipal"},
     "comparison": {"en": "jurisdictions/comparison", "fr": "competences/comparaison"},
@@ -29,7 +30,7 @@ SECTIONS = {
 }
 
 # The main navigation: five groups, each opening on a landing page; the pages inside a group are listed under it.
-NAV_GROUPS = [("explore", "explore", ["records", "categories", "legislation", "constitution", "timeline"]),
+NAV_GROUPS = [("explore", "explore", ["records", "categories", "legislation", "historical", "constitution", "timeline"]),
               ("across", "jurisdictions", ["federal", "jurisdictions", "municipal", "comparison"]),
               ("gaps", "gaps", ["implementation", "commitments", "change", "unresolved"]),
               ("research", "research", ["sources", "coverage", "methods", "data"]),
@@ -941,4 +942,58 @@ T["fr"].update({
                    ["Français et anglais", "Tout est publié dans les deux langues. Un texte qui n'existe que dans une langue est marqué de sa langue."],
                    ["Transparence sur l'IA", "Ce qu'a fait l'IA, et ce que des personnes ont décidé, est décrit dans la méthodologie."],
                    ["Corriger publiquement", "Tout le monde peut signaler une erreur ou proposer un texte, et les corrections sont faites publiquement."]],
+})
+
+
+# Historical laws and court decisions entered one by one (research/curated/records.json).
+for _lang, _w in {
+    "en": {
+        "historical_title": "Historical laws",
+        "historical_intro": "Laws from before Justice Canada's collection begins, including laws that excluded people from immigrating or voting because of who they were.",
+        "historical_note": "Each is listed from the page cited on it, a museum or government history, until the enacted text is added. Dates are years only for now, and the summaries are paraphrased from those pages.",
+        "year_fact": "Year",
+        "year_basis": {"court_decision": "The year of the law report citation. The date of the judgment is still to be entered from the decision.",
+                       "historical_policy": "The year from the cited page. Assent and in-force dates are still to be entered from the enacted text."},
+        "summary_note": "Paraphrased from the cited page. Not yet checked against the original text.",
+        "cited_source_hist": "Listed from",
+        "categories_others": "Historical laws and court decisions",
+        "categories_others_note": "Categories for these records are suggested from the cited pages and are waiting for the project lead's approval.",
+    },
+    "fr": {
+        "historical_title": "Lois historiques",
+        "historical_intro": "Des lois antérieures à la collection de Justice Canada, dont des lois qui excluaient des personnes de l'immigration ou du vote en raison de qui elles étaient.",
+        "historical_note": "Chacune est inscrite d'après la page qui y est citée, l'histoire d'un musée ou d'un organisme public, jusqu'à ce que le texte édicté soit ajouté. Les dates ne sont pour l'instant que des années, et les résumés sont des paraphrases de ces pages.",
+        "year_fact": "Année",
+        "year_basis": {"court_decision": "L'année du recueil où la décision est publiée. La date du jugement reste à inscrire d'après la décision.",
+                       "historical_policy": "L'année indiquée sur la page citée. Les dates de sanction et d'entrée en vigueur restent à inscrire d'après le texte édicté."},
+        "summary_note": "Paraphrase de la page citée. Pas encore comparée au texte original.",
+        "cited_source_hist": "Inscrite d'après",
+        "categories_others": "Lois historiques et décisions judiciaires",
+        "categories_others_note": "Les catégories de ces textes sont suggérées d'après les pages citées et attendent l'approbation du responsable du projet.",
+    },
+}.items():
+    T[_lang].update(_w)
+T["en"]["nav"]["historical"] = "Historical laws"
+T["fr"]["nav"]["historical"] = "Lois historiques"
+T["en"]["types"]["historical_policy"] = "Historical law"
+T["fr"]["types"]["historical_policy"] = "Loi historique"
+T["en"]["f_kinds"]["historical"] = "Historical laws"
+T["fr"]["f_kinds"]["historical"] = "Lois historiques"
+T["en"]["ev_kinds"]["historical"] = "Historical law"
+T["fr"]["ev_kinds"]["historical"] = "Loi historique"
+T["en"]["explore_desc"]["historical"] = "Laws from before 2003 that shaped who could immigrate and who could vote, including laws that excluded people."
+T["fr"]["explore_desc"]["historical"] = "Des lois d'avant 2003 qui ont déterminé qui pouvait immigrer et qui pouvait voter, y compris des lois d'exclusion."
+T["en"]["explore_n"]["historical"] = "{n} laws"
+T["fr"]["explore_n"]["historical"] = "{n} lois"
+T["en"]["explore_desc"]["records"] = "Every Act, regulation, historical law, constitutional text and decision in one list you can filter."
+T["fr"]["explore_desc"]["records"] = "Toutes les lois, tous les règlements, lois historiques, textes constitutionnels et décisions dans une seule liste filtrable."
+T["en"].update({
+    "history_intro": "Acts, historical laws, constitutional texts and court decisions on equality, human rights and accessibility, in the order they happened. Choose a decade, a category or a kind of record to narrow the list.",
+    "history_scope": "Everything here is federal. Many historical laws, bills and provincial law are not in the collection yet, so this is not yet a complete history. More in",
+    "history_nocat": "Constitutional texts, and some court decisions, have no categories yet, so they appear only when all categories are shown.",
+})
+T["fr"].update({
+    "history_intro": "Les lois, les lois historiques, les textes constitutionnels et les décisions judiciaires sur l'égalité, les droits de la personne et l'accessibilité, dans l'ordre où ils sont survenus. Choisissez une décennie, une catégorie ou un type de document pour réduire la liste.",
+    "history_scope": "Tout ce qui figure ici est fédéral. Bien des lois historiques, les projets de loi et le droit provincial ne sont pas encore dans la collection : ce n'est donc pas encore une histoire complète. Pour en savoir plus :",
+    "history_nocat": "Les textes constitutionnels, et certaines décisions judiciaires, n'ont pas encore de catégorie : ils n'apparaissent que lorsque toutes les catégories sont affichées.",
 })

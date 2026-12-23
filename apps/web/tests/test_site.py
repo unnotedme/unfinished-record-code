@@ -92,6 +92,40 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(tops["AANB, 1867"], "0.00")
         self.assertIn("--rows:3", html)
 
+    def test_historical_laws_and_decisions_show_with_summaries_years_and_categories(self):
+        def curated(canonical, type_, title, lang, **meta):
+            d = doc(canonical, lang, title, type_, status="discovered", **meta)
+            d["versions"] = []
+            return d
+        summary = {"en": "Banned an entire group.", "fr": "Interdisait tout un groupe."}
+        hist = curated("CA/historical/1911/order-x", "historical_policy", "Order X", "en", citation="P.C. 1911-1",
+                       summary=summary, categories=["DEI-05"],
+                       cited_source={"source_id": "pier21", "url": "https://pier21.ca/research/immigration-history/x"})
+        dec = [curated("CA/decision/scc/1997/eldridge", "court_decision", t, lang, citation="[1997] 3 S.C.R. 624",
+                       summary={"en": "Sign language in hospitals.", "fr": "Interprétation gestuelle à l'hôpital."}, categories=["DEI-03"])
+               for t, lang in (("Eldridge v. BC", "en"), ("Eldridge c. C.-B.", "fr"))]
+        self.data["documents"] += [hist, *dec]
+        out = self.build(taxonomy={"DEI-03": {"en": "Disability", "fr": "Handicap"}, "DEI-05": {"en": "Race", "fr": "Race"}})
+        self.assertEqual(check(out), [])
+        listing = self.read(out, "en/historical-laws")
+        self.assertIn("Order X", listing)
+        self.assertIn("<td>1911</td>", listing)
+        self.assertIn("P.C. 1911-1", listing)
+        page = self.read(out, "fr/lois-historiques/1911-order-x")
+        self.assertIn("Interdisait tout un groupe.", page)          # the summary in the page's language
+        self.assertIn("Inscrite d'après", html_unescape(page))
+        self.assertNotIn("act-T-1", page)
+        dpage = self.read(out, "en/constitution-and-courts/decision-scc-1997-eldridge")
+        self.assertIn("Sign language in hospitals.", dpage)
+        self.assertIn("<dd>1997</dd>", dpage)
+        timeline = self.read(out, "en/timeline")
+        self.assertIn('data-kind="historical"', timeline)
+        self.assertIn('data-cats="DEI-03"', timeline)
+        self.assertIn("Interprétation gestuelle", self.read(out, "fr/chronologie"))
+        cat = self.read(out, "en/categories/dei-05")
+        self.assertIn("Historical laws and court decisions", cat)
+        self.assertIn(">Historical laws<", self.read(out, "en/explore"))
+
     def test_site_structure_groups_and_home_sections(self):
         out = self.build()
         self.assertEqual(check(out), [])

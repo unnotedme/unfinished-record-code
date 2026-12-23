@@ -220,6 +220,7 @@ h1.cat-title { border-left: 10px solid var(--cat); padding-left: .75rem; }
 .ev h3 { font-size: 1.15rem; margin: .1rem 0 .2rem; }
 .ev-kind { font: .85rem/1.4 var(--sans); color: var(--muted); margin: 0 0 .3rem; }
 .ev-long { margin: 0 0 .4rem; font-style: italic; }
+.ev-summary { margin: 0 0 .5rem; max-width: var(--measure); }
 .ev .cat-list { display: flex; flex-wrap: wrap; gap: .2rem 1rem; min-width: 0; }
 .ev .cat-list li + li { margin-top: 0; }
 .law-image { margin: 1rem 0 1.5rem; max-width: 36rem; }
@@ -258,7 +259,7 @@ blockquote.purpose p { margin: 0; }
 .history-filters input[type=search] { font: 1rem var(--sans); min-height: 44px; padding: .35rem .6rem; border: 1px solid var(--muted); border-radius: 3px; background: var(--paper); color: var(--ink); min-width: 14rem; }
 .history-filters label.check { flex-direction: row; align-items: center; gap: .5rem; min-height: 44px; font-weight: 400; }
 .history-filters label.check input { width: 1.25rem; height: 1.25rem; }
-.history.compact .ev-long, .history.compact .law-image, .history.compact .ev .cat-list, .history.compact .ev > p:not(.ev-date):not(.ev-kind) { display: none; }
+.history.compact .ev-long, .history.compact .ev-summary, .history.compact .law-image, .history.compact .ev .cat-list, .history.compact .ev > p:not(.ev-date):not(.ev-kind) { display: none; }
 .history.compact .ev { margin-bottom: .6rem; }
 @media (prefers-reduced-motion: reduce) { .decade-strip .dbar { transition: none; } }
 .decade-strip li.none { display: flex; flex-direction: column; padding: .25rem .15rem; color: var(--muted); }

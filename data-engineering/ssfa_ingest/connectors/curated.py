@@ -164,7 +164,7 @@ class CuratedConnector(BaseConnector):
         elif has_file and e["document_type"] in ("act", "regulation", "constitutional_provision", "constitutional_amendment"):
             text_checksum = doc.checksum
         meta = {k: e[k] for k in ("citation", "facts", "evidence", "entered_by", "notes", "valid_from_basis",
-                                   "backlog_priority") if e.get(k) is not None}
+                                   "backlog_priority", "summary", "categories") if e.get(k) is not None}
         meta["original_kind"] = "file" if has_file else "citation-only"
         if not has_file:
             meta["cited_source"] = {"source_id": e["original"]["source_id"], "url": e["original"].get("page_url")}
