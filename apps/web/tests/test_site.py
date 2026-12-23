@@ -113,10 +113,12 @@ class SiteTests(unittest.TestCase):
         self.assertIn("P.C. 1911-1", listing)
         page = self.read(out, "fr/lois-historiques/1911-order-x")
         self.assertIn("Interdisait tout un groupe.", page)          # the summary in the page's language
+        self.assertIn("Pas encore comparée au texte original.", page)
         self.assertIn("Inscrite d'après", html_unescape(page))
         self.assertNotIn("act-T-1", page)
         dpage = self.read(out, "en/constitution-and-courts/decision-scc-1997-eldridge")
         self.assertIn("Sign language in hospitals.", dpage)
+        self.assertIn("Not yet checked against the original text.", dpage)
         self.assertIn("<dd>1997</dd>", dpage)
         timeline = self.read(out, "en/timeline")
         self.assertIn('data-kind="historical"', timeline)
@@ -126,8 +128,10 @@ class SiteTests(unittest.TestCase):
         self.assertIn("Historical laws and court decisions", cat)
         self.assertIn("waiting for the project lead", cat)
         hist["meta"]["categories_approved_on"] = "2026-12-23"
+        hist["meta"]["summary_checked_on"] = "2026-12-23"
         out = self.build(taxonomy={"DEI-03": {"en": "Disability", "fr": "Handicap"}, "DEI-05": {"en": "Race", "fr": "Race"}})
         self.assertIn("approved by the project lead", self.read(out, "en/categories/dei-05"))
+        self.assertIn("checked against it on December 23, 2026. Not yet checked against the original decision", self.read(out, "en/historical-laws/1911-order-x"))
         self.assertIn(">Historical laws<", self.read(out, "en/explore"))
 
     def test_site_structure_groups_and_home_sections(self):

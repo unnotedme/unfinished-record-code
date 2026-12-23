@@ -440,7 +440,9 @@ class Site:
                 facts.append((t["regs_count"], f'<a href="#regulations">{esc(num(regs_n, lang))}</a>'))
         if summary := (m.get("summary") or {}).get(lang):
             body.append(f'<p class="lede record-summary">{esc(summary)}</p>')
-            body.append(f'<p class="quiet">{esc(t["summary_note"])}</p>')
+            checked = m.get("summary_checked_on")
+            note = t["summary_note_checked"].format(date=fmt_date(checked, lang)) if checked else t["summary_note"]
+            body.append(f'<p class="quiet">{esc(note)}</p>')
         body.append(f'<h2 class="glance-h">{esc(t["glance"])}</h2>')
         body.append(self.dl([(k, v) for k, v in facts if v]))
         if img := self.image_for(canonical, lang):

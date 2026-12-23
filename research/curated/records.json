@@ -280,8 +280,8 @@
       },
       "citation": "[1979] 1 S.C.R. 183",
       "summary": {
-        "en": "Decided under the Canadian Bill of Rights, before the Charter. Charterpedia cites it as an example of the Court's earlier formal approach to equality: the Court accepted that treating unemployed pregnant women differently was not discrimination because they were women. The Court later disavowed that reasoning in Brooks v. Canada Safeway (1989).",
-        "fr": "Décision rendue sous le régime de la Déclaration canadienne des droits, avant la Charte. Charterpedia la cite comme exemple de l'approche formelle de l'égalité que la Cour suivait alors : la Cour a admis que traiter différemment les femmes enceintes sans emploi n'était pas de la discrimination fondée sur le sexe. La Cour a ensuite désavoué ce raisonnement dans Brooks c. Canada Safeway (1989)."
+        "en": "Decided under the Canadian Bill of Rights, before the Charter. Charterpedia cites it as an example of the Court's earlier formal approach to equality: the Court approved the statement that treating unemployed pregnant women differently was because they were pregnant, not because they were women. That statement was later expressly disavowed in Brooks v. Canada Safeway (1989).",
+        "fr": "Décision rendue sous le régime de la Déclaration canadienne des droits, avant la Charte. Charterpedia la cite comme exemple de l'approche formelle de l'égalité que la Cour suivait alors : la Cour a approuvé l'affirmation selon laquelle les chômeuses enceintes étaient traitées différemment parce qu'elles étaient enceintes, et non parce qu'elles étaient des femmes. Cette affirmation a ensuite été expressément désavouée dans Brooks c. Canada Safeway (1989)."
       },
       "categories": [
         "DEI-02"
@@ -299,7 +299,9 @@
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
-      "categories_approved_on": "2026-12-23"
+      "categories_approved_on": "2026-12-23",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/decision/scc/1989/andrews",
@@ -347,7 +349,9 @@
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
-      "categories_approved_on": "2026-12-23"
+      "categories_approved_on": "2026-12-23",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/decision/scc/1989/brooks",
@@ -393,7 +397,9 @@
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
-      "categories_approved_on": "2026-12-23"
+      "categories_approved_on": "2026-12-23",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/decision/scc/1989/turpin",
@@ -418,8 +424,8 @@
       },
       "citation": "[1989] 1 S.C.R. 1296",
       "summary": {
-        "en": "Cited by Charterpedia for the importance of the broader social, political and legal context in deciding whether a law discriminates.",
-        "fr": "Citée par Charterpedia pour l'importance du contexte social, politique et juridique plus large lorsqu'il s'agit de décider si une loi est discriminatoire."
+        "en": "Cited by Charterpedia for the importance of addressing the broader context in the analysis of substantive equality.",
+        "fr": "Citée par Charterpedia pour l'importance de tenir compte du contexte plus large dans l'analyse de l'égalité réelle."
       },
       "categories": [],
       "valid_from_basis": "Year from the law report citation; the judgment date is still to be entered from the decision.",
@@ -434,7 +440,9 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/decision/scc/1995/miron",
@@ -480,7 +488,9 @@
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
-      "categories_approved_on": "2026-12-23"
+      "categories_approved_on": "2026-12-23",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/decision/scc/1995/egan",
@@ -526,7 +536,9 @@
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
-      "categories_approved_on": "2026-12-23"
+      "categories_approved_on": "2026-12-23",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/decision/scc/1997/eldridge",
@@ -553,8 +565,8 @@
       },
       "citation": "[1997] 3 S.C.R. 624",
       "summary": {
-        "en": "Found that failing to provide sign language interpretation, so that deaf patients could communicate with their doctors, was discrimination in the public funding of medical services. Section 15 applies to decision-makers to whom government delegates its work.",
-        "fr": "A conclu que l'absence d'interprétation gestuelle, qui empêchait des patients sourds de communiquer avec leur médecin, était de la discrimination dans le financement public des services médicaux. L'article 15 s'applique aux décideurs à qui le gouvernement délègue ses fonctions."
+        "en": "Cited for applying section 15 to decision-makers to whom government delegates its work: the failure to provide sign language interpretation, so that deaf patients could communicate with their doctors, in publicly funded medical services. Also cited for the principle that when government acts, it must not discriminate.",
+        "fr": "Citée pour l'application de l'article 15 aux décideurs à qui le gouvernement délègue ses fonctions : l'absence d'interprétation gestuelle, qui empêchait des patients sourds de communiquer avec leur médecin, dans les services médicaux financés par l'État. Citée aussi pour le principe selon lequel le gouvernement, lorsqu'il agit, ne doit pas faire de discrimination."
       },
       "categories": [
         "DEI-03"
@@ -572,7 +584,9 @@
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
-      "categories_approved_on": "2026-12-23"
+      "categories_approved_on": "2026-12-23",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/decision/scc/1998/vriend",
@@ -618,7 +632,9 @@
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
-      "categories_approved_on": "2026-12-23"
+      "categories_approved_on": "2026-12-23",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/decision/scc/1999/law",
@@ -659,7 +675,9 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/decision/scc/1999/corbiere",
@@ -705,7 +723,9 @@
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
-      "categories_approved_on": "2026-12-23"
+      "categories_approved_on": "2026-12-23",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/decision/scc/2000/lovelace",
@@ -751,7 +771,9 @@
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
-      "categories_approved_on": "2026-12-23"
+      "categories_approved_on": "2026-12-23",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/decision/scc/2002/gosselin",
@@ -776,8 +798,8 @@
       },
       "citation": "[2002] 4 S.C.R. 429",
       "summary": {
-        "en": "Cited for the rule that an equality claim may fail when the evidence does not establish the social patterns it relies on.",
-        "fr": "Citée pour la règle selon laquelle une demande fondée sur l'égalité peut échouer si la preuve n'établit pas les réalités sociales qu'elle invoque."
+        "en": "Cited for the rule that an equality claim may fail when the evidentiary record is inadequate, particularly when it relies on social patterns not supported by statistical or social science evidence.",
+        "fr": "Citée pour la règle selon laquelle une demande fondée sur l'égalité peut échouer si la preuve est insuffisante, en particulier lorsqu'elle repose sur des réalités sociales que n'étayent pas des données statistiques ou de sciences sociales."
       },
       "categories": [],
       "valid_from_basis": "Year from the law report citation; the judgment date is still to be entered from the decision.",
@@ -792,7 +814,9 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/decision/scc/2008/kapp",
@@ -817,8 +841,8 @@
       },
       "citation": "[2008] 2 S.C.R. 483",
       "summary": {
-        "en": "Gave section 15(2), which protects programs meant to improve the situation of disadvantaged groups, a role of its own, and restated the section 15 test.",
-        "fr": "A donné un rôle propre au paragraphe 15(2), qui protège les programmes destinés à améliorer la situation de groupes défavorisés, et a reformulé le critère de l'article 15."
+        "en": "Gave section 15(2), which enables government to combat discrimination proactively through affirmative measures, a role of its own; before, it had been treated as an aid to interpreting section 15(1). It also restated the section 15 test.",
+        "fr": "A donné un rôle propre au paragraphe 15(2), qui permet au gouvernement de combattre la discrimination de façon proactive par des mesures positives; on le considérait auparavant comme une aide à l'interprétation du paragraphe 15(1). L'arrêt a aussi reformulé le critère de l'article 15."
       },
       "categories": [],
       "valid_from_basis": "Year from the law report citation; the judgment date is still to be entered from the decision.",
@@ -833,7 +857,9 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/decision/scc/2011/withler",
@@ -874,7 +900,9 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/decision/scc/2013/quebec-v-a",
@@ -920,7 +948,9 @@
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
-      "categories_approved_on": "2026-12-23"
+      "categories_approved_on": "2026-12-23",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/decision/scc/2015/taypotat",
@@ -961,7 +991,9 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/decision/scc/2020/fraser",
@@ -1002,7 +1034,9 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/decision/scc/2022/sharma",
@@ -1043,7 +1077,9 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15."
+      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/decision/scc/2024/dickson",
@@ -1089,7 +1125,9 @@
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
-      "categories_approved_on": "2026-12-23"
+      "categories_approved_on": "2026-12-23",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/historical/1869/immigration-act",
@@ -1131,7 +1169,9 @@
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
-      "categories_approved_on": "2026-12-23"
+      "categories_approved_on": "2026-12-23",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/historical/1885/chinese-immigration-act",
@@ -1175,7 +1215,9 @@
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
-      "categories_approved_on": "2026-12-23"
+      "categories_approved_on": "2026-12-23",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/historical/1885/electoral-franchise-act",
@@ -1217,7 +1259,9 @@
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
-      "categories_approved_on": "2026-12-23"
+      "categories_approved_on": "2026-12-23",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/historical/1906/immigration-act",
@@ -1240,8 +1284,8 @@
       },
       "citation": "6 Edward VII, c. 19",
       "summary": {
-        "en": "Widened the categories of prohibited immigrants, formalized deportation, and let the government prohibit any class of immigrants it considered necessary.",
-        "fr": "Élargissait les catégories d'immigrants interdits, officialisait l'expulsion et permettait au gouvernement d'interdire toute catégorie d'immigrants qu'il jugeait nécessaire d'exclure."
+        "en": "Widened the categories of prohibited immigrants, formalized deportation, and let the government prohibit any class of immigrants when it considered that necessary or expedient.",
+        "fr": "Élargissait les catégories d'immigrants interdits, officialisait l'expulsion et permettait au gouvernement d'interdire toute catégorie d'immigrants lorsqu'il le jugeait nécessaire ou opportun."
       },
       "categories": [
         "DEI-06"
@@ -1259,7 +1303,9 @@
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
-      "categories_approved_on": "2026-12-23"
+      "categories_approved_on": "2026-12-23",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/historical/1908/continuous-journey-regulation",
@@ -1303,7 +1349,9 @@
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
-      "categories_approved_on": "2026-12-23"
+      "categories_approved_on": "2026-12-23",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/historical/1910/immigration-act",
@@ -1345,7 +1393,9 @@
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
-      "categories_approved_on": "2026-12-23"
+      "categories_approved_on": "2026-12-23",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/historical/1911/order-in-council-pc-1911-1324",
@@ -1389,7 +1439,9 @@
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
-      "categories_approved_on": "2026-12-23"
+      "categories_approved_on": "2026-12-23",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/historical/1917/military-voters-act",
@@ -1429,7 +1481,9 @@
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
-      "categories_approved_on": "2026-12-23"
+      "categories_approved_on": "2026-12-23",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/historical/1917/wartime-elections-act",
@@ -1452,8 +1506,8 @@
         "page_url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap2&document=index&lang=e"
       },
       "summary": {
-        "en": "Adopted on 20 September 1917. It gave the vote to female relatives of soldiers and took it away from many naturalized citizens: tens of thousands of new Canadians on the Prairies lost the vote. It governed only the 1917 election.",
-        "fr": "Adoptée le 20 septembre 1917. Elle accordait le droit de vote aux parentes de soldats et le retirait à de nombreux citoyens naturalisés : des dizaines de milliers de nouveaux Canadiens des Prairies l'ont perdu. Elle n'a régi que l'élection de 1917."
+        "en": "Adopted on 20 September 1917. It gave the vote to female relatives of soldiers at the front. It took the vote away from people born in enemy countries who had been naturalized after 31 March 1902, from naturalized British subjects whose mother tongue was that of an enemy country, and from conscientious objectors such as Mennonites and Doukhobors. Tens of thousands of new Canadians on the Prairies lost the vote. It governed only the 1917 election.",
+        "fr": "Adoptée le 20 septembre 1917. Elle accordait le droit de vote aux parentes des soldats au front. Elle le retirait aux personnes nées dans un pays ennemi et naturalisées après le 31 mars 1902, aux sujets britanniques naturalisés dont la langue maternelle était celle d'un pays ennemi, et aux objecteurs de conscience comme les mennonites et les doukhobors. Des dizaines de milliers de nouveaux Canadiens des Prairies ont perdu le droit de vote. Elle n'a régi que l'élection de 1917."
       },
       "categories": [
         "DEI-06",
@@ -1467,11 +1521,20 @@
           "facts": [
             "summary"
           ]
+        },
+        {
+          "url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap3&document=index&lang=e",
+          "read_on": "2026-12-23",
+          "facts": [
+            "governed only the 1917 election"
+          ]
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
-      "categories_approved_on": "2026-12-23"
+      "categories_approved_on": "2026-12-23",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/historical/1920/dominion-elections-act",
@@ -1485,12 +1548,12 @@
       "languages": {
         "en": {
           "title": "Dominion Elections Act, 1920",
-          "page_url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap3&document=index&lang=e"
+          "page_url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap2&document=index&lang=e"
         }
       },
       "original": {
         "source_id": "elections-canada-history",
-        "page_url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap3&document=index&lang=e"
+        "page_url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap2&document=index&lang=e"
       },
       "summary": {
         "en": "Opened the federal vote without reference to property or gender, leaving age and citizenship as the criteria. It also created the office of the Chief Electoral Officer.",
@@ -1502,16 +1565,25 @@
       "valid_from_basis": "Year from the cited page; assent and in-force dates are still to be entered from the enacted text.",
       "evidence": [
         {
+          "url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap2&document=index&lang=e",
+          "read_on": "2026-12-23",
+          "facts": [
+            "vote without reference to property or gender"
+          ]
+        },
+        {
           "url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap3&document=index&lang=e",
           "read_on": "2026-12-23",
           "facts": [
-            "summary"
+            "office of the Chief Electoral Officer"
           ]
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
-      "categories_approved_on": "2026-12-23"
+      "categories_approved_on": "2026-12-23",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/historical/1923/chinese-immigration-act",
@@ -1555,7 +1627,9 @@
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
-      "categories_approved_on": "2026-12-23"
+      "categories_approved_on": "2026-12-23",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/historical/1934/dominion-franchise-act",
@@ -1595,7 +1669,9 @@
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
-      "categories_approved_on": "2026-12-23"
+      "categories_approved_on": "2026-12-23",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/historical/1952/immigration-act",
@@ -1637,7 +1713,9 @@
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
-      "categories_approved_on": "2026-12-23"
+      "categories_approved_on": "2026-12-23",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     },
     {
       "id": "CA/historical/1976/immigration-act",
@@ -1660,8 +1738,8 @@
       },
       "citation": "25-26 Elizabeth II, c. 52",
       "summary": {
-        "en": "The first immigration act to set out the objectives of immigration policy. It defined refugees as a distinct class and required the federal government to plan immigration with the provinces.",
-        "fr": "Première loi sur l'immigration à énoncer les objectifs de la politique d'immigration. Elle définissait les réfugiés comme une catégorie distincte et obligeait le gouvernement fédéral à planifier l'immigration avec les provinces."
+        "en": "The first immigration act to set out the objectives of immigration policy. It defined refugees as a distinct class and required the minister to consult the provinces in planning immigration.",
+        "fr": "Première loi sur l'immigration à énoncer les objectifs de la politique d'immigration. Elle définissait les réfugiés comme une catégorie distincte et obligeait le ministre à consulter les provinces pour planifier l'immigration."
       },
       "categories": [
         "DEI-06"
@@ -1679,7 +1757,9 @@
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
-      "categories_approved_on": "2026-12-23"
+      "categories_approved_on": "2026-12-23",
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page"
     }
   ]
 }
