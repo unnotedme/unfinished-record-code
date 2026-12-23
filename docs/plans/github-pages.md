@@ -1,11 +1,11 @@
 # Plan: publishing the website on GitHub Pages
 
-*Drafted and carried out 2026-12-22. **Published at https://unnotedme.github.io/ssfa/** from the public repository [unnotedme/ssfa](https://github.com/unnotedme/ssfa).*
+*Drafted and carried out 2026-12-22. **Published at https://unnotedme.github.io/unfinished-record/** from the public repository [unnotedme/unfinished-record](https://github.com/unnotedme/unfinished-record).*
 
 ## Decisions taken (2026-12-22)
 
 - TERMS.md reviewed before release. Its corrections section now points to the website's error-report page instead of an email address the project does not have.
-- Site repository: `unnotedme/ssfa`, served at `/ssfa/`.
+- Site repository: `unnotedme/unfinished-record`, served at `/unfinished-record/`. (Renamed from `unnotedme/ssfa` on 2026-12-23; GitHub forwards the old repository links, but the old Pages address `/ssfa/` no longer serves the site.)
 - Listed by search engines from launch (`--indexable`, with a sitemap).
 - Error reports: a "Report an error" page in both languages, a link on every law's page that opens a GitHub issue form with the page filled in, and the form itself (`apps/web/ssfa_site/repo/.github/ISSUE_TEMPLATE/report-error.yml`). Reporting needs a GitHub account, and reports are public.
 - Reviewer annotations stay unpublished until the governance group decides.
@@ -13,7 +13,7 @@
 ## Publishing an update
 
 ```bash
-make site-public          # build for https://unnotedme.github.io/ssfa/ and check
+make site-public          # build for https://unnotedme.github.io/unfinished-record/ and check
 make deploy               # dry run: checks only
 make deploy PUSH=1        # publish
 ```

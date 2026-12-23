@@ -46,4 +46,4 @@ Sources not listed here (provincial portals, CanLII, Library and Archives Canada
 
 ## 5. Corrections and takedown
 
-Errors, or a request from a rights holder, can be reported through the website's "Report an error" page, which opens an issue in the public site repository ([unnotedme/ssfa](https://github.com/unnotedme/ssfa/issues)). Reports there are public, so they should not include personal information. Corrections are logged in `audit.correction_history`.
+Errors, or a request from a rights holder, can be reported through the website's "Report an error" page, which opens an issue in the public site repository ([unnotedme/unfinished-record](https://github.com/unnotedme/unfinished-record/issues)). Reports there are public, so they should not include personal information. Corrections are logged in `audit.correction_history`.

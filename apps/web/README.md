@@ -18,12 +18,12 @@ The checker (`python3 -m ssfa_site.check`) verifies internal links and anchors, 
 
 ## Publishing
 
-The site is live at https://unnotedme.github.io/ssfa/, published from [unnotedme/ssfa](https://github.com/unnotedme/ssfa) ([plan and history](../../docs/plans/github-pages.md)). To publish an update:
+The site is live at https://unnotedme.github.io/unfinished-record/, published from [unnotedme/unfinished-record](https://github.com/unnotedme/unfinished-record) ([plan and history](../../docs/plans/github-pages.md)). To publish an update:
 
 ```bash
-make site-public       # listed build for /ssfa/, with error-report links, then checked
+make site-public       # listed build for /unfinished-record/, with error-report links, then checked
 make deploy            # dry run
 make deploy PUSH=1     # publish
 ```
 
-Error reports arrive as issues in unnotedme/ssfa, through the form in `ssfa_site/repo/.github/ISSUE_TEMPLATE/`, which every deploy republishes.
+Error reports arrive as issues in unnotedme/unfinished-record, through the form in `ssfa_site/repo/.github/ISSUE_TEMPLATE/`, which every deploy republishes.

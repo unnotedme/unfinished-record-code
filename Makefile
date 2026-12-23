@@ -77,11 +77,11 @@ site:
 	PYTHONPATH=apps/web $(PY) -m ssfa_site.check $(DATA)/site $(or $(BASE),/)
 
 # The public build: listed by search engines, with error reports going to the site repository.
-SITE_REPO ?= unnotedme/ssfa
+SITE_REPO ?= unnotedme/unfinished-record
 site-public:
-	PYTHONPATH=apps/web $(PY) -m ssfa_site --out $(DATA)/site --data $(DATA) --base /ssfa/ --indexable \
-	  --site-url https://unnotedme.github.io/ssfa/ --issues-repo $(SITE_REPO)
-	PYTHONPATH=apps/web $(PY) -m ssfa_site.check $(DATA)/site /ssfa/
+	PYTHONPATH=apps/web $(PY) -m ssfa_site --out $(DATA)/site --data $(DATA) --base /unfinished-record/ --indexable \
+	  --site-url https://unnotedme.github.io/unfinished-record/ --issues-repo $(SITE_REPO)
+	PYTHONPATH=apps/web $(PY) -m ssfa_site.check $(DATA)/site /unfinished-record/
 
 # Checks the build, then publishes it (public): make deploy PUSH=1. Without PUSH it is a dry run.
 deploy:
