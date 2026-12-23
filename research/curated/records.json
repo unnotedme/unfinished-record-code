@@ -1879,7 +1879,8 @@
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: listed from Crown-Indigenous Relations and Northern Affairs Canada's background page on Indian registration until the enacted text is added. The statute citation is not entered, because the page does not give it.",
       "summary_checked_on": "2026-12-23",
-      "summary_checked_against": "cited page"
+      "summary_checked_against": "cited page",
+      "categories_approved_on": "2026-12-23"
     },
     {
       "id": "CA/historical/2010/gender-equity-in-indian-registration-act",
@@ -1948,7 +1949,8 @@
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: listed from Crown-Indigenous Relations and Northern Affairs Canada's background page on Indian registration until the enacted text is added. The statute citation is not entered, because the page does not give it.",
       "summary_checked_on": "2026-12-23",
-      "summary_checked_against": "cited page"
+      "summary_checked_against": "cited page",
+      "categories_approved_on": "2026-12-23"
     },
     {
       "id": "CA/historical/2017/indian-act-amendment-s-3",
@@ -2008,7 +2010,8 @@
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: listed from Crown-Indigenous Relations and Northern Affairs Canada's background page on Indian registration until the enacted text is added. The statute citation is not entered, because the page does not give it. The cited page describes the delayed provisions as still to come; whether they are now in force is not entered.",
       "summary_checked_on": "2026-12-23",
-      "summary_checked_against": "cited page"
+      "summary_checked_against": "cited page",
+      "categories_approved_on": "2026-12-23"
     },
     {
       "id": "CA/decision/chrt/2016/first-nations-child-family-services",
@@ -2079,7 +2082,8 @@
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: listed from Indigenous Services Canada's timeline on Jordan's Principle and First Nations child and family services until the decision text is added. The party names in the title are not entered, because the cited page does not give the style of cause.",
       "summary_checked_on": "2026-12-23",
-      "summary_checked_against": "cited page"
+      "summary_checked_against": "cited page",
+      "categories_approved_on": "2026-12-23"
     },
     {
       "id": "INTL/convention/1970/icerd",
@@ -2132,7 +2136,8 @@
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: listed from Justice Canada's treaty list until Canada's treaty record (Canada Treaty Series) is added. Signature, ratification dates and any reservations are to be entered from that record, not from memory.",
       "summary_checked_on": "2026-12-23",
-      "summary_checked_against": "cited page"
+      "summary_checked_against": "cited page",
+      "categories_approved_on": "2026-12-23"
     },
     {
       "id": "INTL/convention/1976/iccpr",
@@ -2193,7 +2198,8 @@
           "en": "Canada adhered to the first Optional Protocol, a complaint mechanism in 1976.",
           "fr": "Le Canada a adhéré à le premier protocole facultatif, un mécanisme de plainte en 1976."
         }
-      ]
+      ],
+      "categories_approved_on": "2026-12-23"
     },
     {
       "id": "INTL/convention/1976/icescr",
@@ -2246,7 +2252,8 @@
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: listed from Justice Canada's treaty list until Canada's treaty record (Canada Treaty Series) is added. Signature, ratification dates and any reservations are to be entered from that record, not from memory.",
       "summary_checked_on": "2026-12-23",
-      "summary_checked_against": "cited page"
+      "summary_checked_against": "cited page",
+      "categories_approved_on": "2026-12-23"
     },
     {
       "id": "INTL/convention/1981/cedaw",
@@ -2307,7 +2314,8 @@
           "en": "Canada adhered to its Optional Protocol, a complaint mechanism in 2002.",
           "fr": "Le Canada a adhéré à son protocole facultatif, un mécanisme de plainte en 2002."
         }
-      ]
+      ],
+      "categories_approved_on": "2026-12-23"
     },
     {
       "id": "INTL/convention/1991/crc",
@@ -2360,7 +2368,8 @@
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": "Citation-only: listed from Justice Canada's treaty list until Canada's treaty record (Canada Treaty Series) is added. Signature, ratification dates and any reservations are to be entered from that record, not from memory.",
       "summary_checked_on": "2026-12-23",
-      "summary_checked_against": "cited page"
+      "summary_checked_against": "cited page",
+      "categories_approved_on": "2026-12-23"
     },
     {
       "id": "INTL/convention/2010/crpd",
@@ -2425,7 +2434,8 @@
       "backlog_priority": 17,
       "related": [
         "CA/act/H-6"
-      ]
+      ],
+      "categories_approved_on": "2026-12-23"
     }
   ]
 }
