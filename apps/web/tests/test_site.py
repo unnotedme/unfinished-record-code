@@ -111,13 +111,27 @@ class SiteTests(unittest.TestCase):
         acts = self.read(out, "en/acts")
         self.assertIn('<a href="/en/explore/" aria-current="true">Explore</a>', acts)
         self.assertIn('<nav class="subnav" aria-label="In this section: Explore">', acts)
-        self.assertIn('<a href="/en/acts/" aria-current="page">Acts</a>', acts)
+        self.assertIn('<a href="/en/legislation/" aria-current="true">Legislation and regulations</a>', acts)
+        # every item of the navigation has a page
+        for page in ("en/all-records", "en/legislation", "en/jurisdictions/federal", "en/progress-and-gaps/implementation",
+                     "en/progress-and-gaps/commitments", "en/progress-and-gaps/historical-change", "en/progress-and-gaps/unresolved",
+                     "en/research/data", "en/about/editorial-principles", "fr/tous-les-textes", "fr/a-propos/principes-editoriaux"):
+            self.assertTrue((out / page / "index.html").exists(), page)
+        records = self.read(out, "en/all-records")
+        self.assertIn("data-filterable", records)
+        self.assertIn("<td>Act</td>", records)
+        self.assertIn("Show the record, not a verdict", self.read(out, "en/about/editorial-principles"))
+        self.assertIn("Repealed and expired", self.read(out, "en/progress-and-gaps/unresolved"))
+        # data files exist and are linked
+        self.assertTrue((out / "data" / "records.csv").exists())
+        self.assertTrue((out / "data" / "records.csv").read_text().startswith("id,kind,title_en,title_fr,year"))
+        self.assertIn('href="/data/records.csv" download', self.read(out, "en/research/data"))
         # landing pages in both languages
         self.assertIn('<a href="/en/categories/">Topics and rights</a>', self.read(out, "en/explore"))
         self.assertIn("<h1>Recherche</h1>", self.read(out, "fr/recherche"))
         gaps = self.read(out, "fr/progres-et-ecarts")
         self.assertIn("Pourquoi il n&#x27;y a pas de note", gaps)
-        self.assertIn("Aucune autre loi", gaps)
+        self.assertIn("Aucune autre loi", self.read(out, "fr/progres-et-ecarts/mise-en-oeuvre"))
         fr = self.read(out, "fr")
         self.assertNotIn("vérifié", fr.lower())
 
@@ -308,6 +322,11 @@ class SiteTests(unittest.TestCase):
         out = self.build(coverage=coverage.load())
         self.assertEqual(check(out), [])
         page = self.read(out, "en/coverage")
+        compare = self.read(out, "en/jurisdictions/comparison")
+        self.assertIn("Human Rights Code", compare)                          # Ontario, from the linked records
+        self.assertIn("Not yet listed", compare)
+        self.assertIn("City of Toronto", self.read(out, "en/jurisdictions/municipal"))
+        self.assertIn("Refused automated reading", self.read(out, "en/progress-and-gaps/unresolved"))
         # the same clickable map, opening on automated reading
         self.assertEqual(page.count('<a class="tile '), 13)
         self.assertIn('data-start="access"', page)
@@ -376,7 +395,7 @@ class SiteTests(unittest.TestCase):
     def test_base_path_for_a_project_site(self):
         out = self.build(base="/ssfa/")
         self.assertIn('href="/ssfa/en/explore/"', self.read(out, "en"))
-        self.assertIn('href="/ssfa/en/acts/"', self.read(out, "en/explore"))
+        self.assertIn('href="/ssfa/en/acts/"', self.read(out, "en/legislation"))
         self.assertEqual(check(out, base="/ssfa/"), [])
 
 

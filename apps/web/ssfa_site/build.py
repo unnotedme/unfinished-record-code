@@ -21,7 +21,7 @@ from urllib.parse import quote
 
 from . import compare as cmp
 from .history import DIR as HISTORY_DIR
-from .strings import ABOUT, METHODS, NAV_GROUPS, REPORT, SECTIONS, T
+from .strings import ABOUT, METHODS, NAV_GROUPS, NAV_PARENT, REPORT, SECTIONS, T
 from .text import ClmlRenderer, JusticeRenderer, anchor
 
 LANGS = ("en", "fr")
@@ -196,8 +196,8 @@ class Site:
 
     # -- page frame ---------------------------------------------------------
     def nav_available(self, key: str) -> bool:
-        if key in ("coverage", "jurisdictions"):
-            return bool(self.coverage)
+        if key in ("coverage", "jurisdictions", "municipal", "comparison", "federal", "data"):
+            return bool(self.coverage) or key in ("federal", "data")
         if key == "report":
             return bool(self.issues_repo)
         return True
@@ -206,6 +206,9 @@ class Site:
         """The five groups as the main bar, and the pages of the current group as a second row."""
         t = T[lang]
         top, sub = [], ""
+        under = NAV_PARENT.get(section)
+        if under:
+            section, in_record = under, True
         for group, landing, children in NAV_GROUPS:
             if not self.nav_available(landing):
                 continue
@@ -214,7 +217,7 @@ class Site:
             top.append(f'<li><a href="{self.url(lang, landing)}"{current}>{esc(t["groups"][group])}</a></li>')
             kids = [k for k in children if self.nav_available(k)]
             if here and len(kids) > 1:
-                links = "".join(f'<li><a href="{self.url(lang, k)}"{" aria-current=\"page\"" if k == section and not in_record else ""}>{esc(t["nav"][k])}</a></li>'
+                links = "".join(f'<li><a href="{self.url(lang, k)}"{(" aria-current=\"true\"" if in_record else " aria-current=\"page\"") if k == section else ""}>{esc(t["nav"][k])}</a></li>'
                                 for k in kids)
                 sub = f'<nav class="subnav" aria-label="{esc(t["subnav_label"])}: {esc(t["groups"][group])}"><ul>{links}</ul></nav>'
         return "".join(top), sub
@@ -808,7 +811,7 @@ class Site:
                    f'<p><a href="{self.url(lang, "timeline")}">{esc(t["timeline_all"])}</a></p></section>')
         qs = "".join(f'<li><h3>{esc(q)}</h3><p>{esc(d)}</p></li>' for q, d in t["gap_qs"])
         out.append(f'<section class="home-sec"><h2>{esc(t["gap_h"])}</h2><p>{esc(t["gap_intro"])}</p><ol class="gap-qs">{qs}</ol>'
-                   f'<p><a href="{self.url(lang, "gaps")}">{esc(t["gap_more"])}</a></p></section>')
+                   f'<p><a href="{self.url(lang, "implementation")}">{esc(t["gap_more"])}</a></p></section>')
         if self.coverage:
             cities = [r["municipality"] for r in self.coverage["rows"] if r["level"] == "municipal"]
             cities_s = ", ".join(cities[:-1]) + f" {t['and']} " + cities[-1] if len(cities) > 1 else "".join(cities)
@@ -861,16 +864,16 @@ class Site:
         c = self.counts()
         entries, _ = self.history_entries()
         consti = sum(1 for g in self.groups.values() if next(iter(g.values()))["type"] not in ("act", "regulation"))
-        n = {"categories": len(self.category_members()), "acts": c["acts"], "regulations": c["regs"], "constitution": consti, "timeline": len(entries)}
+        n = {"records": len(self.groups), "categories": len(self.category_members()), "legislation": c["acts"] + c["regs"], "constitution": consti, "timeline": len(entries)}
         cards = [(self.url(lang, k), t["nav"][k], t["explore_desc"][k], t["explore_n"][k].format(n=num(n[k], lang)) if n[k] else "")
-                 for k in ("categories", "acts", "regulations", "constitution", "timeline")]
+                 for k in ("records", "categories", "legislation", "constitution", "timeline")]
         body = f'<h1>{esc(t["nav"]["explore"])}</h1><p class="lede">{esc(t["explore_intro"])}</p>{self.card_list(cards)}'
         other = t["other_lang_code"]
         self.write(self.url(lang, "explore"), self.page(lang, t["nav"]["explore"], body, alt=self.url(other, "explore"), section="explore"))
 
     def research_page(self, lang: str) -> None:
         t = T[lang]
-        cards = [(self.url(lang, k), t["nav"][k], t["research_desc"][k], "") for k in ("sources", "coverage", "methods") if self.nav_available(k)]
+        cards = [(self.url(lang, k), t["nav"][k], t["research_desc"][k], "") for k in ("sources", "coverage", "methods", "data") if self.nav_available(k)]
         body = f'<h1>{esc(t["research_title"])}</h1><p class="lede">{esc(t["research_intro"])}</p>{self.card_list(cards)}'
         other = t["other_lang_code"]
         self.write(self.url(lang, "research"), self.page(lang, t["research_title"], body, alt=self.url(other, "research"), section="research"))
@@ -881,8 +884,20 @@ class Site:
 
     def gaps_page(self, lang: str) -> None:
         t = T[lang]
+        cards = [(self.url(lang, k), t["nav"][k], t["gaps_desc"][k], "") for k in ("implementation", "commitments", "change", "unresolved")]
+        body = (f'<h1>{esc(t["gaps_title"])}</h1><p class="lede">{esc(t["gaps_landing_intro"])}</p>{self.card_list(cards)}'
+                f'<h2>{esc(t["gaps_why_h"])}</h2><p>{esc(t["gaps_why"])}</p>')
+        other = t["other_lang_code"]
+        self.write(self.url(lang, "gaps"), self.page(lang, t["gaps_title"], body, alt=self.url(other, "gaps"), section="gaps"))
+        self.implementation_page(lang)
+        self.commitments_page(lang)
+        self.change_page(lang)
+        self.unresolved_page(lang)
+
+    def implementation_page(self, lang: str) -> None:
+        t = T[lang]
         qs = "".join(f'<li><h3>{esc(q)}</h3><p>{esc(d)}</p></li>' for q, d in t["gap_qs"])
-        body = [f'<h1>{esc(t["gaps_title"])}</h1><p class="lede">{esc(t["gaps_intro"])}</p><ol class="gap-qs">{qs}</ol>',
+        body = [f'<h1>{esc(t["impl_title"])}</h1><p class="lede">{esc(t["gaps_intro"])}</p><ol class="gap-qs">{qs}</ol>',
                 f'<h2>{esc(t["gaps_why_h"])}</h2><p>{esc(t["gaps_why"])}</p>']
         canonical = "CA/act/A-0.6"
         prof = self.profiles.get(canonical)
@@ -906,7 +921,262 @@ class Site:
         suggest = f' <a href="{self.url(lang, "report")}">{esc(t["gaps_suggest"])}</a>' if self.nav_available("report") else ""
         body.append(f'<p>{esc(t["gaps_others"])}{suggest}</p>')
         other = t["other_lang_code"]
-        self.write(self.url(lang, "gaps"), self.page(lang, t["gaps_title"], "".join(body), alt=self.url(other, "gaps"), section="gaps"))
+        self.write(self.url(lang, "implementation"), self.page(lang, t["impl_title"], "".join(body), alt=self.url(other, "implementation"), section="implementation"))
+
+    # -- Explore: all records and legislation ------------------------------------
+    def record_year(self, d: dict) -> int | None:
+        if d["type"] in ("act", "regulation"):
+            return self.enacted_year(d)
+        first = next((v.get("from") for v in d.get("versions") or [] if v.get("from")), None)
+        return int(str(first)[:4]) if first else None
+
+    def records_page(self, lang: str) -> None:
+        t = T[lang]
+        rows = []
+        for c in sorted(self.groups, key=lambda c: sort_key(self.pick(c, lang)[0]["title"])):
+            d, fallback = self.pick(c, lang)
+            kind = t["kind_names"].get(d["type"], d["type"])
+            codes = [x for x in self.cats.get(c) or [] if x in self.taxonomy]
+            topics = ", ".join(self.taxonomy[x][lang] for x in codes)
+            title = f'<a href="{self.doc_url(c, lang)}"{" lang=\"" + d["lang"] + "\"" if fallback else ""}>{esc(d["title"])}</a>'
+            search = sort_key(f'{d["title"]} {c.rsplit("/", 1)[-1]} {kind} {topics}')
+            rows.append(f'<tr data-search="{esc(search)}"><td>{title}</td><td>{esc(kind)}</td><td>{esc(self.record_year(d) or "")}</td><td>{esc(topics)}</td></tr>')
+        heads = [t["col_title"], t["col_rkind"], t["col_year"], t["col_topics"]]
+        body = (f'<h1>{esc(t["records_title"])}</h1><p class="lede">{esc(t["records_intro"])}</p>' + self.filter_box(lang, len(rows))
+                + f'<div class="table-wrap"><table class="list" data-filterable><caption class="sr">{esc(t["records_title"])}</caption><thead><tr>'
+                + "".join(f'<th scope="col">{esc(h)}</th>' for h in heads) + f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+        other = t["other_lang_code"]
+        self.write(self.url(lang, "records"), self.page(lang, t["records_title"], body, alt=self.url(other, "records"), section="records", scripts=True))
+
+    def legislation_page(self, lang: str) -> None:
+        t = T[lang]
+        c = self.counts()
+        cards = [(self.url(lang, "acts"), t["nav"]["acts"], t["legislation_desc"]["acts"], t["explore_n"]["records"].format(n=num(c["acts"], lang))),
+                 (self.url(lang, "regulations"), t["nav"]["regulations"], t["legislation_desc"]["regulations"], t["explore_n"]["records"].format(n=num(c["regs"], lang)))]
+        body = (f'<h1>{esc(t["legislation_title"])}</h1><p class="lede">{esc(t["legislation_intro"])}</p>{self.card_list(cards)}'
+                f'<p>{esc(t["legislation_topical"].format(n=num(self.topical(), lang)))} <a href="{self.url(lang, "categories")}">{esc(t["nav"]["categories"])}</a></p>')
+        other = t["other_lang_code"]
+        self.write(self.url(lang, "legislation"), self.page(lang, t["legislation_title"], body, alt=self.url(other, "legislation"), section="legislation"))
+
+    # -- Across Canada: federal, municipal, comparison ---------------------------
+    FEDERAL_KEY = ["CA/constitution/1982/charter/s15", "CA/act/H-6", "CA/act/A-0.6", "CA/act/E-5.401", "CA/act/O-3.01", "CA/act/U-2.2"]
+
+    def federal_page(self, lang: str) -> None:
+        t = T[lang]
+        c = self.counts()
+        consti = sum(1 for g in self.groups.values() if next(iter(g.values()))["type"] not in ("act", "regulation"))
+        items = [x.format(acts=num(c["acts"], lang), regs=num(c["regs"], lang), versions=num(c["versions"], lang), consti=num(consti, lang),
+                          topical=num(self.topical(), lang)) for x in t["federal_items"]]
+        keys = []
+        for canon in self.FEDERAL_KEY:
+            if canon in self.groups:
+                d, fallback = self.pick(canon, lang)
+                keys.append(f'<li><a href="{self.doc_url(canon, lang)}"{" lang=\"" + d["lang"] + "\"" if fallback else ""}>{esc(d["title"])}</a></li>')
+        links = [(self.url(lang, k), t["nav"][k]) for k in ("legislation", "constitution", "categories")]
+        body = (f'<h1>{esc(t["across_federal_title"])}</h1><p class="lede">{esc(t["federal_intro"])}</p>'
+                f'<h2>{esc(t["federal_held"])}</h2><ul>' + "".join(f"<li>{esc(x)}</li>" for x in items) + "</ul>"
+                f'<p class="quiet">{esc(t["federal_source"])}</p>'
+                + (f'<h2>{esc(t["federal_key"])}</h2><ul>{"".join(keys)}</ul>' if keys else "")
+                + '<p class="inline-links">' + " ".join(f'<a href="{h}">{esc(n)}</a>' for h, n in links) + "</p>")
+        other = t["other_lang_code"]
+        self.write(self.url(lang, "federal"), self.page(lang, t["across_federal_title"], body, alt=self.url(other, "federal"), section="federal"))
+
+    def municipal_page(self, lang: str) -> None:
+        t = T[lang]
+        J = self.coverage["jurisdictions"]
+        cities = [r for r in self.coverage["rows"] if r["level"] == "municipal"]
+        status = lambda kind, val: f'<span class="cov cov-{val}">{esc(t[kind][val])}</span>'
+        if cities:
+            rows = "".join(f'<tr><th scope="row">{esc(r["municipality"])}</th><td><a href="{self.url(lang, "jurisdictions", r["jurisdiction"].lower())}">{esc(J[r["jurisdiction"]]["name_" + lang])}</a></td>'
+                           f'<td><a href="{esc(r["url"])}">{esc(r["name_" + lang])}</a></td><td>{status("cov_access", r["access"])}</td>'
+                           f'<td>{status("cov_terms", r["terms"])}</td><td>{esc(t["j_models"][r["model"]])}</td></tr>' for r in cities)
+            table = (f'<div class="table-wrap"><table class="coverage"><caption class="sr">{esc(t["municipal_title"])}</caption><thead><tr>'
+                     f'<th scope="col">{esc(t["col_city"])}</th><th scope="col">{esc(t["col_jurisdiction"])}</th><th scope="col">{esc(t["col_source"])}</th>'
+                     f'<th scope="col">{esc(t["col_access"])}</th><th scope="col">{esc(t["col_terms"])}</th><th scope="col">{esc(t["cmp_model"])}</th></tr></thead><tbody>{rows}</tbody></table></div>')
+        else:
+            table = f'<p>{esc(t["municipal_none"])}</p>'
+        body = (f'<h1>{esc(t["municipal_title"])}</h1><p class="lede">{esc(t["municipal_intro"])}</p>{table}<p class="quiet">{esc(t["municipal_next"])}</p>'
+                f'<p><a href="{self.url(lang, "coverage")}">{esc(t["nav"]["coverage"])}</a></p>')
+        other = t["other_lang_code"]
+        self.write(self.url(lang, "municipal"), self.page(lang, t["municipal_title"], body, alt=self.url(other, "municipal"), section="municipal"))
+
+    def comparison_page(self, lang: str) -> None:
+        t = T[lang]
+        J, rows, linked = self.coverage["jurisdictions"], self.coverage["rows"], self.coverage.get("linked", [])
+        legis = {r["jurisdiction"]: r for r in rows if r["level"] != "municipal"}
+        status = lambda kind, val: f'<span class="cov cov-{val}">{esc(t[kind][val])}</span>'
+        none = f'<span class="quiet">{esc(t["cmp_not_listed"])}</span>'
+
+        def find(code, test):
+            hits = [r for r in linked if r["jurisdiction"] == code and test(r)]
+            return "<br>".join(f'<a href="{esc(r["url"])}"{"" if r.get("title_" + lang) else " lang=\"en\""}>{esc(r.get("title_" + lang) or r["title_en"])}</a>' for r in hits) or none
+        is_hr = lambda r: r["kind"] == "act" and "human rights" in r["title_en"].lower()
+        is_acc = lambda r: r["kind"] == "act" and "accessib" in r["title_en"].lower()
+        is_agency = lambda r: r["kind"] != "act"
+
+        def fed_law(canon):
+            if canon not in self.groups:
+                return none
+            d, fallback = self.pick(canon, lang)
+            return f'<a href="{self.doc_url(canon, lang)}"{" lang=\"" + d["lang"] + "\"" if fallback else ""}>{esc(d["title"])}</a>'
+        body_rows = [f'<tr><th scope="row"><a href="{self.url(lang, "federal")}">{esc(J["CA"]["name_" + lang])}</a></th><td>{fed_law("CA/act/H-6")}</td>'
+                     f'<td>{fed_law("CA/act/A-0.6")}</td><td>{none}</td><td>{status("cov_access", "ok")}</td><td>{esc(t["j_models"]["A"])}</td></tr>']
+        for code in [c for c in J if J[c]["level"] in ("provincial", "territorial")]:
+            lr = legis.get(code) or {"access": "unavailable", "model": "D"}
+            body_rows.append(f'<tr><th scope="row"><a href="{self.url(lang, "jurisdictions", code.lower())}">{esc(J[code]["name_" + lang])}</a></th>'
+                             f'<td>{find(code, is_hr)}</td><td>{find(code, is_acc)}</td><td>{find(code, is_agency)}</td>'
+                             f'<td>{status("cov_access", lr["access"])}</td><td>{esc(t["j_models"][lr["model"]])}</td></tr>')
+        heads = [t["col_jurisdiction"], t["cmp_hr"], t["cmp_acc"], t["cmp_agency"], t["cmp_access"], t["cmp_model"]]
+        body = (f'<h1>{esc(t["comparison_title"])}</h1><p class="lede">{esc(t["comparison_intro"])}</p>'
+                f'<div class="table-wrap"><table class="coverage compare"><caption class="sr">{esc(t["comparison_title"])}</caption><thead><tr>'
+                + "".join(f'<th scope="col">{esc(h)}</th>' for h in heads) + f'</tr></thead><tbody>{"".join(body_rows)}</tbody></table></div>'
+                f'<p class="quiet">{esc(t["cmp_note"])}</p>')
+        other = t["other_lang_code"]
+        self.write(self.url(lang, "comparison"), self.page(lang, t["comparison_title"], body, alt=self.url(other, "comparison"), section="comparison"))
+
+    # -- Progress and gaps: commitments, change, unresolved ----------------------
+    def commitments_page(self, lang: str) -> None:
+        t = T[lang]
+        laws = set().union(*self.category_members().values()) if self.category_members() else set()
+        acts = sorted((c for c in laws if next(iter(self.groups[c].values()))["type"] == "act"), key=lambda c: sort_key(self.pick(c, lang)[0]["title"]))
+        items, missing = [], 0
+        if self.text:
+            for c in acts:
+                d, fallback = self.pick(c, lang)
+                facts = self.law_facts(c, d)
+                if not facts["purpose"]:
+                    missing += 1
+                    continue
+                label, text = facts["purpose"]
+                text_url = self.doc_url(c, lang, TEXT[lang])
+                chips = " ".join(f'<a class="cat-chip {self.cat_class(x)}" href="{self.url(lang, "categories", x.lower())}">{esc(self.taxonomy[x][lang])}</a>'
+                                 for x in self.cats.get(c) or [] if x in self.taxonomy)
+                year = self.enacted_year(d)
+                items.append(f'<li class="commitment" data-search="{esc(sort_key(d["title"] + " " + text))}"><h2 class="h3"><a href="{self.doc_url(c, lang)}"'
+                             f'{" lang=\"" + d["lang"] + "\"" if fallback else ""}>{esc(d["title"])}</a>{f" <span class=\"quiet\">{year}</span>" if year else ""}</h2>'
+                             f'<p class="chips">{chips}</p><blockquote class="purpose" lang="{d["lang"]}"><p>{esc(text)}</p></blockquote>'
+                             f'<p class="card-note"><a href="{text_url}#s-{esc(label)}">{esc(t["commit_cite"].format(label=label))}</a></p></li>')
+        body = f'<h1>{esc(t["commit_title"])}</h1><p class="lede">{esc(t["commit_intro"])}</p>'
+        if items:
+            body += self.filter_box(lang, len(items)) + f'<ul class="commitments" data-filterable>{"".join(items)}</ul>'
+            if missing:
+                body += f'<p class="quiet">{esc(t["commit_missing"].format(n=num(missing, lang)))}</p>'
+        else:
+            body += f'<p class="quiet">{esc(t["commit_notext"])}</p>'
+        other = t["other_lang_code"]
+        self.write(self.url(lang, "commitments"), self.page(lang, t["commit_title"], body, alt=self.url(other, "commitments"), section="commitments", scripts=bool(items)))
+
+    def change_page(self, lang: str) -> None:
+        t = T[lang]
+        entries, _ = self.history_entries()
+        by: dict[int, Counter] = {}
+        for e in entries:
+            by.setdefault(e["year"] // 10 * 10, Counter())[{"act": "acts", "amended": "versions"}.get(e["kind"], "other")] += 1
+        versions = [e["year"] for e in entries if e["kind"] == "amended"]
+        first = min(versions) if versions else self.today.year
+        suffix = "s" if lang == "en" else ""
+        top = max((max(cn.values()) for cn in by.values()), default=1) or 1
+        cell = lambda n: (f'<td class="num"><span class="mini-bar" style="width:{60 * n / top:.0f}px" aria-hidden="true"></span> {num(n, lang)}</td>' if n
+                          else '<td class="num quiet">0</td>')
+        rows = "".join(f'<tr><th scope="row"><a href="{self.url(lang, "timeline")}#d{dec}">{dec}{suffix}</a></th>{cell(cn["acts"])}{cell(cn["versions"])}{cell(cn["other"])}</tr>'
+                       for dec, cn in sorted(by.items()))
+        heads = [t["change_col_decade"], t["change_col_acts"], t["change_col_versions"], t["change_col_other"]]
+        body = (f'<h1>{esc(t["change_title"])}</h1><p class="lede">{esc(t["change_intro"].format(first=first))}</p>'
+                f'<div class="table-wrap"><table class="list change"><caption class="sr">{esc(t["change_title"])}</caption><thead><tr>'
+                + "".join(f'<th scope="col">{esc(h)}</th>' for h in heads) + f'</tr></thead><tbody>{rows}</tbody></table></div>'
+                f'<h2>{esc(t["change_figures"])}</h2>{self.category_decades(lang)}'
+                f'<p><a href="{self.url(lang, "timeline")}">{esc(t["timeline_all"])}</a></p>')
+        other = t["other_lang_code"]
+        self.write(self.url(lang, "change"), self.page(lang, t["change_title"], body, alt=self.url(other, "change"), section="change"))
+
+    def unresolved_page(self, lang: str) -> None:
+        t = T[lang]
+        out = [f'<h1>{esc(t["unres_title"])}</h1><p class="lede">{esc(t["unres_intro"])}</p>',
+               f'<h2>{esc(t["unres_questions"])}</h2><ul>' + "".join(f"<li>{esc(x)}</li>" for x in t["unres_q_items"]) + "</ul>"]
+        if self.coverage:
+            J = self.coverage["jurisdictions"]
+            name = lambda r: (r["municipality"] + f' ({J[r["jurisdiction"]]["name_" + lang]})') if r["level"] == "municipal" else J[r["jurisdiction"]]["name_" + lang]
+            rows = self.coverage["rows"]
+            blocked = [name(r) for r in rows if r["access"] == "blocked"]
+            unavailable = [name(r) for r in rows if r["access"] == "unavailable"]
+            items = []
+            if blocked:
+                items.append(t["unres_blocked"].format(names=", ".join(blocked)))
+            if unavailable:
+                items.append(t["unres_unavailable"].format(names=", ".join(unavailable)))
+            items.append(t["unres_terms"].format(n=num(sum(r["terms"] != "read" for r in rows), lang), total=num(len(rows), lang)))
+            out.append(f'<h2>{esc(t["unres_sources"])}</h2><ul>' + "".join(f"<li>{esc(x)}</li>" for x in items) + "</ul>"
+                       f'<p><a href="{self.url(lang, "coverage")}">{esc(t["nav"]["coverage"])}</a></p>')
+        out.append(f'<h2>{esc(t["unres_missing"])}</h2><ul>' + "".join(f"<li>{esc(x)}</li>" for x in t["unres_missing_items"]) + "</ul>")
+        empty = []
+        for canon, prof in self.profiles.items():
+            if canon not in self.groups:
+                continue
+            d, fallback = self.pick(canon, lang)
+            law = f'<a href="{self.doc_url(canon, lang)}"{" lang=\"" + d["lang"] + "\"" if fallback else ""}>{esc(d["title"])}</a>'
+            for sec in prof["sections"]:
+                if not sec.get("items"):
+                    empty.append(esc(t["unres_empty_item"]).replace("{law}", law).replace("{section}", esc(sec["heading"][lang])))
+        if empty:
+            out.append(f'<h2>{esc(t["unres_empty"])}</h2><ul>' + "".join(f"<li>{x}</li>" for x in empty) + "</ul>")
+        suggest = f' <a href="{self.url(lang, "report")}">{esc(t["nav"]["report"])}</a>' if self.nav_available("report") else ""
+        out.append(f'<p>{esc(t["contribute"])}{suggest}</p>')
+        other = t["other_lang_code"]
+        self.write(self.url(lang, "unresolved"), self.page(lang, t["unres_title"], "".join(out), alt=self.url(other, "unresolved"), section="unresolved"))
+
+    # -- Research: data; About: editorial principles ----------------------------
+    def write_data(self) -> list[tuple[str, int]]:
+        """The site's lists as plain files under data/; returns (name, size in bytes)."""
+        import csv, io
+        folder = self.out / "data"
+        folder.mkdir(parents=True, exist_ok=True)
+        files = {}
+        buf = io.StringIO()
+        w = csv.writer(buf, lineterminator="\n")
+        w.writerow(["id", "kind", "title_en", "title_fr", "year", "versions", "topics", "page_en", "page_fr"])
+        for c in sorted(self.groups):
+            g = self.groups[c]
+            d = next(iter(g.values()))
+            w.writerow([c, d["type"], (g.get("en") or {}).get("title", ""), (g.get("fr") or {}).get("title", ""), self.record_year(d) or "",
+                        len(d.get("versions") or []), ";".join(x for x in self.cats.get(c) or [] if x in self.taxonomy),
+                        self.doc_url(c, "en"), self.doc_url(c, "fr")])
+        files["records.csv"] = buf.getvalue()
+        buf = io.StringIO()
+        w = csv.writer(buf, lineterminator="\n")
+        w.writerow(["code", "name_en", "name_fr", "records"])
+        members = self.category_members()
+        for code, names in self.taxonomy.items():
+            w.writerow([code, names["en"], names["fr"], len(members.get(code) or [])])
+        files["topics.csv"] = buf.getvalue()
+        if self.coverage:
+            from . import coverage as cov
+            for name, src in (("coverage.csv", cov.REGISTER), ("linked-records.csv", cov.EXTERNAL), ("canada-map.json", cov.MAP)):
+                if src.exists():
+                    files[name] = src.read_text(encoding="utf-8")
+        out = []
+        for name, content in files.items():
+            (folder / name).write_text(content, encoding="utf-8")
+            out.append((name, len(content.encode("utf-8"))))
+        return out
+
+    def data_page(self, lang: str, files: list[tuple[str, int]]) -> None:
+        t = T[lang]
+        size = lambda n: f"{num(max(1, round(n / 1024)), lang)} {'KB' if lang == 'en' else 'ko'}"
+        rows = "".join(f'<tr><th scope="row"><a href="{self.base}data/{name}" download>{esc(name)}</a></th><td>{esc(t["data_files"].get(name, ""))}</td>'
+                       f'<td class="num">{esc(size(n))}</td></tr>' for name, n in files)
+        body = (f'<h1>{esc(t["data_title"])}</h1><p class="lede">{esc(t["data_intro"])}</p>'
+                f'<div class="table-wrap"><table class="list"><caption class="sr">{esc(t["data_title"])}</caption><thead><tr><th scope="col">{esc(t["data_col_file"])}</th>'
+                f'<th scope="col">{esc(t["data_col_what"])}</th><th scope="col">{esc(t["data_col_size"])}</th></tr></thead><tbody>{rows}</tbody></table></div>'
+                f'<p class="quiet">{esc(t["data_note"])}</p>')
+        other = t["other_lang_code"]
+        self.write(self.url(lang, "data"), self.page(lang, t["data_title"], body, alt=self.url(other, "data"), section="data"))
+
+    def principles_page(self, lang: str) -> None:
+        t = T[lang]
+        items = "".join(f'<li><h2 class="h3">{esc(h)}</h2><p>{esc(p)}</p></li>' for h, p in t["principles"])
+        body = f'<h1>{esc(t["principles_title"])}</h1><p class="lede">{esc(t["principles_intro"])}</p><ol class="gap-qs principles">{items}</ol>'
+        other = t["other_lang_code"]
+        self.write(self.url(lang, "principles"), self.page(lang, t["principles_title"], body, alt=self.url(other, "principles"), section="principles"))
 
     def category_decades(self, lang: str) -> str:
         """Acts per category and decade, as a table whose cells hold a dot in the category's colour."""
@@ -1294,7 +1564,7 @@ class Site:
         legis = {r["jurisdiction"]: r for r in rows if r["level"] != "municipal"}
         c = self.counts()
         # index
-        fed = (f'<tr><th scope="row"><a href="{self.url(lang, "acts")}">{esc(J["CA"]["name_" + lang])}</a></th><td>{esc(t["j_federal_desc"])}</td>'
+        fed = (f'<tr><th scope="row"><a href="{self.url(lang, "federal")}">{esc(J["CA"]["name_" + lang])}</a></th><td>{esc(t["j_federal_desc"])}</td>'
                f'<td>{esc(t["j_models"]["A"])}</td><td>{status("cov_collected", "yes")} <span class="quiet">{esc(t["cov_federal_val"].format(acts=num(c["acts"], lang), regs=num(c["regs"], lang), versions=num(c["versions"], lang)))}</span></td></tr>')
         trs = []
         for code in codes:
@@ -1415,10 +1685,16 @@ class Site:
         self.out.mkdir(parents=True)
         self.assets()
         self.root()
+        data_files = self.write_data()
         for lang in LANGS:
             self.home(lang)
             self.explore_page(lang)
+            self.records_page(lang)
+            self.legislation_page(lang)
+            self.federal_page(lang)
             self.research_page(lang)
+            self.data_page(lang, data_files)
+            self.principles_page(lang)
             self.gaps_page(lang)
             self.categories_pages(lang)
             self.list_page(lang, "acts", ("act",))
@@ -1431,6 +1707,8 @@ class Site:
             if self.coverage:
                 self.coverage_page(lang)
                 self.jurisdictions(lang)
+                self.municipal_page(lang)
+                self.comparison_page(lang)
             self.about(lang)
             self.report(lang)
             for canonical in self.groups:

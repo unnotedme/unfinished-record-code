@@ -376,3 +376,14 @@ td.nowrap { white-space: nowrap; }
 .transp li { margin: .35rem 0; }
 .inline-links { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; font-family: var(--sans); max-width: none; }
 @media (max-width: 40rem) { .latest time { display: block; } .transp { padding: 1rem; } }
+
+/* commitments, change, comparison, principles */
+h2.h3 { font-size: 1.1rem; margin: 0; }
+.commitments { list-style: none; padding: 0; max-width: 46rem; }
+.commitment { border-top: 1px solid var(--rule); padding: 1rem 0; }
+.commitment .chips { margin: .4rem 0; display: flex; flex-wrap: wrap; gap: .3rem; }
+.commitment blockquote.purpose { margin: .5rem 0; }
+td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mini-bar { display: inline-block; height: .6rem; background: var(--green); vertical-align: middle; margin-right: .3rem; border-radius: 1px; }
+table.compare td { min-width: 9rem; }
+.principles li::before { color: var(--red); }
