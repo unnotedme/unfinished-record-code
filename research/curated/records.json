@@ -181,29 +181,73 @@
       }
     },
     {
-      "id": "CA/act/historical/1946/canadian-citizenship",
+      "id": "CA/historical/1946/canadian-citizenship-act",
       "backlog_priority": 6,
-      "document_type": "act",
+      "document_type": "historical_policy",
       "record_family": "legislative",
-      "legal_force": "binding_law",
+      "legal_force": "evidence_only",
       "jurisdiction_code": "CA",
       "candidate_domains": [
-        "DEI-06"
+        "DEI-06",
+        "DEI-02"
       ],
       "languages": {
         "en": {
-          "title": "Canadian Citizenship Act, 1946"
+          "title": "Canadian Citizenship Act, 1946",
+          "page_url": "https://pier21.ca/research/immigration-history/canadian-citizenship-act-1947"
         }
       },
       "original": {
-        "source_id": "canadiana",
-        "inbox": "1946-canadian-citizenship-act.pdf"
+        "source_id": "pier21",
+        "page_url": "https://pier21.ca/research/immigration-history/canadian-citizenship-act-1947"
       },
-      "entered_by": "Claude (title from the research backlog; no fact checked yet)",
+      "citation": "10 George VI, c. 15",
+      "summary": {
+        "en": "Created Canadian citizenship, in force from 1 January 1947; before then, people born in Canada and naturalized immigrants were British subjects. Married women no longer lost citizenship by marrying a non-Canadian, but a mother's status counted for a child born abroad only if the child was born out of wedlock.",
+        "fr": "Créait la citoyenneté canadienne, en vigueur à compter du 1er janvier 1947; auparavant, les personnes nées au Canada et les immigrants naturalisés étaient des sujets britanniques. Les femmes mariées ne perdaient plus leur citoyenneté en épousant un non-Canadien, mais le statut de la mère ne comptait pour un enfant né à l'étranger que si celui-ci était né hors mariage."
+      },
+      "categories": [
+        "DEI-06",
+        "DEI-02"
+      ],
+      "valid_from_basis": "Year of the Act's title and chapter (10 George VI, c. 15) on the cited page, which says it came into effect on 1 January 1947; the assent date is still to be entered from the enacted text.",
+      "evidence": [
+        {
+          "url": "https://pier21.ca/research/immigration-history/canadian-citizenship-act-1947",
+          "read_on": "2026-12-23",
+          "facts": [
+            "citation",
+            "summary",
+            "in force 1 January 1947",
+            "what came after"
+          ]
+        },
+        {
+          "url": "https://quai21.ca/recherche/histoire-d-immigration/loi-sur-la-citoyennete-canadienne-1947",
+          "read_on": "2026-12-23",
+          "facts": [
+            "in force 1 January 1947 (French page)"
+          ]
+        }
+      ],
+      "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": {
-        "en": "Waiting for the Act as enacted: download the page images or PDF by hand from the annual statutes for that year (Canadiana or Library and Archives Canada; Canadiana's terms forbid automated downloading). Save it as .data/inbox/1946-canadian-citizenship-act.pdf. Chapter, assent and in-force dates are to be entered from that text, not from memory.",
-        "fr": "En attente de la loi telle qu'édictée : télécharger à la main les images ou le PDF des lois annuelles de cette année (Canadiana ou Bibliothèque et Archives Canada; les conditions de Canadiana interdisent le téléchargement automatisé). L'enregistrer sous .data/inbox/1946-canadian-citizenship-act.pdf. Le chapitre et les dates de sanction et d'entrée en vigueur seront inscrits d'après ce texte, et non de mémoire."
-      }
+        "en": "Citation-only: listed from the Canadian Museum of Immigration at Pier 21 until the enacted text is added. The French title is not entered, because no official French title was read (Pier 21's French page translates it as Loi sur la citoyenneté canadienne, 1946). Pier 21's French summary renders natural-born as enfants naturels, which means children born outside marriage; the English page was followed. Its long title is An Act Respecting Citizenship, Nationality, Naturalization and Status of Aliens.",
+        "fr": "Référence seulement : inscrite d'après le Musée canadien de l'immigration du Quai 21 jusqu'à l'ajout du texte édicté. Le titre français n'est pas inscrit, faute d'avoir lu un titre français officiel (la page française du Quai 21 le traduit par Loi sur la citoyenneté canadienne, 1946). Le résumé français du Quai 21 rend natural-born par enfants naturels, qui désigne les enfants nés hors mariage; la page anglaise a été suivie. Son titre complet est An Act Respecting Citizenship, Nationality, Naturalization and Status of Aliens."
+      },
+      "summary_checked_on": "2026-12-23",
+      "summary_checked_against": "cited page",
+      "related": [
+        "CA/act/C-29"
+      ],
+      "later": [
+        {
+          "year": 1947,
+          "evidence": "https://pier21.ca/research/immigration-history/canadian-citizenship-act-1947",
+          "en": "Came into effect on 1 January 1947. At the first citizenship ceremony, on 3 January 1947, 26 people received certificates; Prime Minister Mackenzie King received certificate 0001.",
+          "fr": "Entrée en vigueur le 1er janvier 1947. À la première cérémonie de citoyenneté, le 3 janvier 1947, 26 personnes ont reçu leur certificat; le premier ministre Mackenzie King a reçu le certificat no 0001."
+        }
+      ]
     },
     {
       "id": "NS/act/historical/1963/human-rights",
