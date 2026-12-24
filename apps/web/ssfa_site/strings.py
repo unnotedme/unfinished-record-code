@@ -1119,3 +1119,35 @@ T["fr"]["research_desc"].update({"cite": "Comment citer le site, une page ou les
 T["en"]["data_files"].update({"records.json": "Every record with its titles, kind, year, categories, citation, summary, cited source, what came after and related records."})
 T["fr"]["data_files"].update({"records.json": "Chaque texte avec ses titres, son type, son année, ses catégories, sa référence, son résumé, sa source citée, ce qui a suivi et les textes liés."})
 T["fr"]["cited_source_hist"] = "Source citée :"
+
+
+# Source names on French pages (the register's names are in English).
+SOURCE_NAMES_FR = {
+    "justice-laws": "Site Web de la législation (Justice)",
+    "justice-laws-xml": "Dépôt laws-lois-xml (lois et règlements codifiés)",
+    "justice-laws-regulations": "Règlements codifiés (XML)",
+    "justice-laws-pit": "XML à jour à une date donnée des lois et règlements codifiés (FTP)",
+    "legisinfo": "LEGISinfo",
+    "canada-gazette": "Gazette du Canada",
+    "lop-historical": "Ressources historiques parlementaires canadiennes",
+    "scc-decisions": "Jugements de la CSC",
+    "canlii": "CanLII",
+    "lac": "Bibliothèque et Archives Canada",
+    "open-canada": "Portail du gouvernement ouvert",
+    "provincial-portals": "Sites de législation des provinces et territoires",
+    "un-treaties": "Instruments des Nations Unies relatifs aux droits de la personne",
+    "bailii": "BAILII (décisions du Comité judiciaire du Conseil privé)",
+    "canadiana": "Canadiana (publications historiques numérisées, dont les lois annuelles)",
+    "ns-legislature": "Législation de la Nouvelle-Écosse",
+    "legislation-gov-uk": "legislation.gov.uk",
+    "ssfa-curated": "Fiches de textes établies par le projet",
+    "canada-treaties": "Section du droit des traités (Recueil des traités du Canada)",
+    "justice-charterpedia": "Chartepédia : article 15 (droits à l'égalité)",
+    "elections-canada-history": "L'histoire du vote au Canada",
+    "pier21": "Histoire de l'immigration : lois canadiennes sur l'immigration (Pier 21)",
+    "cirnac-registration": "Contexte de l'inscription au Registre des Indiens (RCAANC)",
+    "isc-jordans-principle": "Chronologie : principe de Jordan et services à l'enfance et à la famille des Premières Nations (SAC)",
+    "justice-treaties": "Traités internationaux relatifs aux droits de la personne auxquels le Canada est partie",
+    "pm-gc": "Communiqués du premier ministre (archivés)",
+    "parks-canada": "Répertoire des désignations patrimoniales fédérales (Parcs Canada)",
+}

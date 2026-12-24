@@ -89,3 +89,7 @@ If deployments time out, the fallback is to leave out the regulation text pages 
 ## Refreshing the data (added 2026-12-23)
 
 `make refresh` fetches the current consolidated Acts and regulations, reloads the curated records, loads everything new and rebuilds and checks the public site (about an hour and a half). It does not publish: look at the build, then run `make deploy PUSH=1`. A weekly schedule can run it, but each publish still waits for the project lead.
+
+## Old address (added 2026-12-23)
+
+Renaming the site repository from `ssfa` to `unfinished-record` moved the site, and GitHub Pages does not redirect between addresses. `python3 tools/make_redirects.py` builds `.data/redirect-site`: one small page for every page of the built site, each pointing at the same page at the new address (a meta refresh and a plain link, so it works without JavaScript), plus a 404 page that sends anything else to the same path. Published as the gh-pages branch of a public repository named `unnotedme/ssfa`, it makes old links work again. Creating that repository and publishing it waits for the project lead.

@@ -35,7 +35,10 @@
         }
       ],
       "entered_by": "Claude (from the file in evidence)",
-      "notes": "Original UK enactment as published by legislation.gov.uk (Open Government Licence v3.0). Enacted in English only. It is not Canada's consolidation: the Constitution Act, 1867 as amended (Justice Laws) still needs to be downloaded by hand, since that site refuses automated access."
+      "notes": {
+        "en": "Original UK enactment as published by legislation.gov.uk (Open Government Licence v3.0). Enacted in English only. It is not Canada's consolidation: the Constitution Act, 1867 as amended (Justice Laws) still needs to be downloaded by hand, since that site refuses automated access.",
+        "fr": "Texte édicté d'origine au Royaume-Uni, tel que publié par legislation.gov.uk (Open Government Licence v3.0). Édicté en anglais seulement. Ce n'est pas la codification canadienne : la Loi constitutionnelle de 1867 modifiée (Site Web de la législation) reste à télécharger à la main, car ce site refuse l'accès automatisé."
+      }
     },
     {
       "id": "CA/constitution/1982",
@@ -77,7 +80,10 @@
         }
       ],
       "entered_by": "Claude (from the file in evidence)",
-      "notes": "English text is Schedule B of the file; French is its second Schedule B (ANNEXE B). Includes the Charter (Part I) and section 35 (Part II). Priority 13, section 15, is its own record."
+      "notes": {
+        "en": "English text is Schedule B of the file; French is its second Schedule B (ANNEXE B). Includes the Charter (Part I) and section 35 (Part II). Priority 13, section 15, is its own record.",
+        "fr": "Le texte anglais est l'annexe B du fichier; le texte français est sa seconde annexe B (ANNEXE B). Comprend la Charte (partie I) et l'article 35 (partie II). La priorité 13, l'article 15, fait l'objet de sa propre fiche."
+      }
     },
     {
       "id": "CA/constitution/1982/charter/s15",
@@ -119,7 +125,10 @@
         }
       ],
       "entered_by": "Claude (from the file in evidence)",
-      "notes": "A provision record inside CA/constitution/1982. Its words are hashed alone, so it gets its own version history."
+      "notes": {
+        "en": "A provision record inside CA/constitution/1982. Its words are hashed alone, so it gets its own version history.",
+        "fr": "Fiche d'une disposition de CA/constitution/1982. Son libellé est haché séparément, ce qui lui donne son propre historique des versions."
+      }
     },
     {
       "id": "CA/decision/scc/1928/reference-persons",
@@ -141,7 +150,10 @@
         "inbox": "persons-case/scc-1928.pdf"
       },
       "entered_by": "Claude (title from the research backlog; no fact checked yet)",
-      "notes": "Waiting for the judgment: download it by hand from the Supreme Court's judgments site (it refuses automated access) and save it as .data/inbox/persons-case/scc-1928.pdf. Reproduction is allowed under the Reproduction of Federal Law Order. Date and citation are to be entered from the judgment."
+      "notes": {
+        "en": "Waiting for the judgment: download it by hand from the Supreme Court's judgments site (it refuses automated access) and save it as .data/inbox/persons-case/scc-1928.pdf. Reproduction is allowed under the Reproduction of Federal Law Order. Date and citation are to be entered from the judgment.",
+        "fr": "En attente du jugement : le télécharger à la main depuis le site des jugements de la Cour suprême (qui refuse l'accès automatisé) et l'enregistrer sous .data/inbox/persons-case/scc-1928.pdf. La reproduction est permise par le Décret sur la reproduction de la législation fédérale. La date et la référence seront inscrites d'après le jugement."
+      }
     },
     {
       "id": "CA/decision/jcpc/1929/edwards",
@@ -163,7 +175,10 @@
         "page_url": "https://www.bailii.org/uk/cases/UKPC/1929/1929_86.html"
       },
       "entered_by": "Claude (title from the research backlog; no fact checked yet)",
-      "notes": "Citation-only: BAILII's terms forbid storing its copy, and its site refused automated reading. A person should confirm the page, date and report citation and add them here."
+      "notes": {
+        "en": "Citation-only: BAILII's terms forbid storing its copy, and its site refused automated reading. A person should confirm the page, date and report citation and add them here.",
+        "fr": "Référence seulement : les conditions de BAILII interdisent d'en conserver une copie, et son site a refusé la lecture automatisée. Une personne devrait confirmer la page, la date et la référence du recueil, puis les ajouter ici."
+      }
     },
     {
       "id": "CA/act/historical/1946/canadian-citizenship",
@@ -185,7 +200,10 @@
         "inbox": "1946-canadian-citizenship-act.pdf"
       },
       "entered_by": "Claude (title from the research backlog; no fact checked yet)",
-      "notes": "Waiting for the Act as enacted: download the page images or PDF by hand from the annual statutes for that year (Canadiana or Library and Archives Canada; Canadiana's terms forbid automated downloading). Save it as .data/inbox/1946-canadian-citizenship-act.pdf. Chapter, assent and in-force dates are to be entered from that text, not from memory."
+      "notes": {
+        "en": "Waiting for the Act as enacted: download the page images or PDF by hand from the annual statutes for that year (Canadiana or Library and Archives Canada; Canadiana's terms forbid automated downloading). Save it as .data/inbox/1946-canadian-citizenship-act.pdf. Chapter, assent and in-force dates are to be entered from that text, not from memory.",
+        "fr": "En attente de la loi telle qu'édictée : télécharger à la main les images ou le PDF des lois annuelles de cette année (Canadiana ou Bibliothèque et Archives Canada; les conditions de Canadiana interdisent le téléchargement automatisé). L'enregistrer sous .data/inbox/1946-canadian-citizenship-act.pdf. Le chapitre et les dates de sanction et d'entrée en vigueur seront inscrits d'après ce texte, et non de mémoire."
+      }
     },
     {
       "id": "NS/act/historical/1963/human-rights",
@@ -208,7 +226,10 @@
         "inbox": "1963-ns-human-rights-act.pdf"
       },
       "entered_by": "Claude (title from the research backlog; no fact checked yet)",
-      "notes": "Waiting for the Act as enacted: obtain the 1963 Statutes of Nova Scotia text by hand (Nova Scotia Legislative Library or a digitized copy). Save it as .data/inbox/1963-ns-human-rights-act.pdf. Chapter, assent and in-force dates are to be entered from that text, not from memory."
+      "notes": {
+        "en": "Waiting for the Act as enacted: obtain the 1963 Statutes of Nova Scotia text by hand (Nova Scotia Legislative Library or a digitized copy). Save it as .data/inbox/1963-ns-human-rights-act.pdf. Chapter, assent and in-force dates are to be entered from that text, not from memory.",
+        "fr": "En attente de la loi telle qu'édictée : obtenir à la main le texte des lois de la Nouvelle-Écosse de 1963 (bibliothèque législative de la Nouvelle-Écosse ou copie numérisée). L'enregistrer sous .data/inbox/1963-ns-human-rights-act.pdf. Le chapitre et les dates de sanction et d'entrée en vigueur seront inscrits d'après ce texte, et non de mémoire."
+      }
     },
     {
       "id": "CA/act/historical/1969/criminal-law-amendment",
@@ -231,7 +252,10 @@
         "inbox": "1969-criminal-law-amendment-act.pdf"
       },
       "entered_by": "Claude (title from the research backlog; no fact checked yet)",
-      "notes": "Waiting for the Act as enacted: download the page images or PDF by hand from the annual statutes for that year (Canadiana or Library and Archives Canada; Canadiana's terms forbid automated downloading). Save it as .data/inbox/1969-criminal-law-amendment-act.pdf. Chapter, assent and in-force dates are to be entered from that text, not from memory."
+      "notes": {
+        "en": "Waiting for the Act as enacted: download the page images or PDF by hand from the annual statutes for that year (Canadiana or Library and Archives Canada; Canadiana's terms forbid automated downloading). Save it as .data/inbox/1969-criminal-law-amendment-act.pdf. Chapter, assent and in-force dates are to be entered from that text, not from memory.",
+        "fr": "En attente de la loi telle qu'édictée : télécharger à la main les images ou le PDF des lois annuelles de cette année (Canadiana ou Bibliothèque et Archives Canada; les conditions de Canadiana interdisent le téléchargement automatisé). L'enregistrer sous .data/inbox/1969-criminal-law-amendment-act.pdf. Le chapitre et les dates de sanction et d'entrée en vigueur seront inscrits d'après ce texte, et non de mémoire."
+      }
     },
     {
       "id": "CA/decision/scc/1979/bliss",
@@ -276,7 +300,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "notes": {
+        "en": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+        "fr": "Référence seulement : le site des jugements de la Cour suprême a refusé la lecture automatisée (403). Les faits sont paraphrasés de la page de Chartepédia de Justice Canada sur l'article 15."
+      },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
@@ -326,7 +353,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "notes": {
+        "en": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+        "fr": "Référence seulement : le site des jugements de la Cour suprême a refusé la lecture automatisée (403). Les faits sont paraphrasés de la page de Chartepédia de Justice Canada sur l'article 15."
+      },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
@@ -374,7 +404,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "notes": {
+        "en": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+        "fr": "Référence seulement : le site des jugements de la Cour suprême a refusé la lecture automatisée (403). Les faits sont paraphrasés de la page de Chartepédia de Justice Canada sur l'article 15."
+      },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
@@ -418,7 +451,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "notes": {
+        "en": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+        "fr": "Référence seulement : le site des jugements de la Cour suprême a refusé la lecture automatisée (403). Les faits sont paraphrasés de la page de Chartepédia de Justice Canada sur l'article 15."
+      },
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
     },
@@ -465,7 +501,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "notes": {
+        "en": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+        "fr": "Référence seulement : le site des jugements de la Cour suprême a refusé la lecture automatisée (403). Les faits sont paraphrasés de la page de Chartepédia de Justice Canada sur l'article 15."
+      },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
@@ -513,7 +552,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "notes": {
+        "en": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+        "fr": "Référence seulement : le site des jugements de la Cour suprême a refusé la lecture automatisée (403). Les faits sont paraphrasés de la page de Chartepédia de Justice Canada sur l'article 15."
+      },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
@@ -561,7 +603,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "notes": {
+        "en": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+        "fr": "Référence seulement : le site des jugements de la Cour suprême a refusé la lecture automatisée (403). Les faits sont paraphrasés de la page de Chartepédia de Justice Canada sur l'article 15."
+      },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
@@ -609,7 +654,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "notes": {
+        "en": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+        "fr": "Référence seulement : le site des jugements de la Cour suprême a refusé la lecture automatisée (403). Les faits sont paraphrasés de la page de Chartepédia de Justice Canada sur l'article 15."
+      },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
@@ -653,7 +701,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "notes": {
+        "en": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+        "fr": "Référence seulement : le site des jugements de la Cour suprême a refusé la lecture automatisée (403). Les faits sont paraphrasés de la page de Chartepédia de Justice Canada sur l'article 15."
+      },
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
     },
@@ -700,7 +751,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "notes": {
+        "en": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+        "fr": "Référence seulement : le site des jugements de la Cour suprême a refusé la lecture automatisée (403). Les faits sont paraphrasés de la page de Chartepédia de Justice Canada sur l'article 15."
+      },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
@@ -748,7 +802,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "notes": {
+        "en": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+        "fr": "Référence seulement : le site des jugements de la Cour suprême a refusé la lecture automatisée (403). Les faits sont paraphrasés de la page de Chartepédia de Justice Canada sur l'article 15."
+      },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
@@ -792,7 +849,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "notes": {
+        "en": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+        "fr": "Référence seulement : le site des jugements de la Cour suprême a refusé la lecture automatisée (403). Les faits sont paraphrasés de la page de Chartepédia de Justice Canada sur l'article 15."
+      },
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
     },
@@ -835,7 +895,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "notes": {
+        "en": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+        "fr": "Référence seulement : le site des jugements de la Cour suprême a refusé la lecture automatisée (403). Les faits sont paraphrasés de la page de Chartepédia de Justice Canada sur l'article 15."
+      },
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
     },
@@ -878,7 +941,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "notes": {
+        "en": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+        "fr": "Référence seulement : le site des jugements de la Cour suprême a refusé la lecture automatisée (403). Les faits sont paraphrasés de la page de Chartepédia de Justice Canada sur l'article 15."
+      },
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
     },
@@ -925,7 +991,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "notes": {
+        "en": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+        "fr": "Référence seulement : le site des jugements de la Cour suprême a refusé la lecture automatisée (403). Les faits sont paraphrasés de la page de Chartepédia de Justice Canada sur l'article 15."
+      },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
@@ -969,7 +1038,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "notes": {
+        "en": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+        "fr": "Référence seulement : le site des jugements de la Cour suprême a refusé la lecture automatisée (403). Les faits sont paraphrasés de la page de Chartepédia de Justice Canada sur l'article 15."
+      },
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
     },
@@ -1012,7 +1084,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "notes": {
+        "en": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+        "fr": "Référence seulement : le site des jugements de la Cour suprême a refusé la lecture automatisée (403). Les faits sont paraphrasés de la page de Chartepédia de Justice Canada sur l'article 15."
+      },
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
     },
@@ -1055,7 +1130,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "notes": {
+        "en": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+        "fr": "Référence seulement : le site des jugements de la Cour suprême a refusé la lecture automatisée (403). Les faits sont paraphrasés de la page de Chartepédia de Justice Canada sur l'article 15."
+      },
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
     },
@@ -1102,7 +1180,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+      "notes": {
+        "en": "Citation-only: the Supreme Court's judgments site refused automated reading (403). Facts are paraphrased from Justice Canada's Charterpedia page on section 15.",
+        "fr": "Référence seulement : le site des jugements de la Cour suprême a refusé la lecture automatisée (403). Les faits sont paraphrasés de la page de Chartepédia de Justice Canada sur l'article 15."
+      },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
@@ -1146,7 +1227,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+      "notes": {
+        "en": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+        "fr": "Référence seulement : inscrite d'après une source secondaire jusqu'à l'ajout du texte édicté. Le titre français n'est pas inscrit, faute d'avoir lu un titre français officiel."
+      },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
@@ -1206,7 +1290,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+      "notes": {
+        "en": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+        "fr": "Référence seulement : inscrite d'après une source secondaire jusqu'à l'ajout du texte édicté. Le titre français n'est pas inscrit, faute d'avoir lu un titre français officiel."
+      },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page",
@@ -1265,7 +1352,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+      "notes": {
+        "en": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+        "fr": "Référence seulement : inscrite d'après une source secondaire jusqu'à l'ajout du texte édicté. Le titre français n'est pas inscrit, faute d'avoir lu un titre français officiel."
+      },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
@@ -1309,7 +1399,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+      "notes": {
+        "en": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+        "fr": "Référence seulement : inscrite d'après une source secondaire jusqu'à l'ajout du texte édicté. Le titre français n'est pas inscrit, faute d'avoir lu un titre français officiel."
+      },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
@@ -1362,7 +1455,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+      "notes": {
+        "en": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+        "fr": "Référence seulement : inscrite d'après une source secondaire jusqu'à l'ajout du texte édicté. Le titre français n'est pas inscrit, faute d'avoir lu un titre français officiel."
+      },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page",
@@ -1414,7 +1510,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+      "notes": {
+        "en": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+        "fr": "Référence seulement : inscrite d'après une source secondaire jusqu'à l'ajout du texte édicté. Le titre français n'est pas inscrit, faute d'avoir lu un titre français officiel."
+      },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
@@ -1460,7 +1559,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+      "notes": {
+        "en": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+        "fr": "Référence seulement : inscrite d'après une source secondaire jusqu'à l'ajout du texte édicté. Le titre français n'est pas inscrit, faute d'avoir lu un titre français officiel."
+      },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
@@ -1502,7 +1604,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+      "notes": {
+        "en": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+        "fr": "Référence seulement : inscrite d'après une source secondaire jusqu'à l'ajout du texte édicté. Le titre français n'est pas inscrit, faute d'avoir lu un titre français officiel."
+      },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
@@ -1554,7 +1659,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+      "notes": {
+        "en": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+        "fr": "Référence seulement : inscrite d'après une source secondaire jusqu'à l'ajout du texte édicté. Le titre français n'est pas inscrit, faute d'avoir lu un titre français officiel."
+      },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page",
@@ -1612,7 +1720,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+      "notes": {
+        "en": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+        "fr": "Référence seulement : inscrite d'après une source secondaire jusqu'à l'ajout du texte édicté. Le titre français n'est pas inscrit, faute d'avoir lu un titre français officiel."
+      },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
@@ -1662,19 +1773,36 @@
           "facts": [
             "what came after"
           ]
+        },
+        {
+          "url": "https://parks.canada.ca/culture/designation/evenement-event/exclusion-chinois-chinese",
+          "read_on": "2026-12-23",
+          "facts": [
+            "what came after"
+          ]
+        },
+        {
+          "url": "https://pm.gc.ca/en/news/statements/2023/05/14/statement-prime-minister-marking-100-years-chinese-immigration-act-1923",
+          "read_on": "2026-12-23",
+          "facts": [
+            "what came after"
+          ]
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+      "notes": {
+        "en": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+        "fr": "Référence seulement : inscrite d'après une source secondaire jusqu'à l'ajout du texte édicté. Le titre français n'est pas inscrit, faute d'avoir lu un titre français officiel."
+      },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page",
       "later": [
         {
           "year": 1947,
-          "evidence": "https://pier21.ca/before-and-after-1923-chinese-exclusion-context",
-          "en": "Repealed. Pier 21's essay on Chinese exclusion dates the repeal to 1947 and notes that significant barriers remained; its page on the Act itself says the law was repealed in 1946.",
-          "fr": "Abrogée. L'essai de Pier 21 sur l'exclusion des Chinois situe l'abrogation en 1947 et souligne que d'importants obstacles subsistaient; sa page sur la loi elle-même indique qu'elle a été abrogée en 1946."
+          "evidence": "https://parks.canada.ca/culture/designation/evenement-event/exclusion-chinois-chinese",
+          "en": "Repealed on 14 May 1947, according to Parks Canada's designation of the Exclusion of Chinese Immigrants (1923–1947) as a National Historic Event; the Prime Minister's 2023 statement gives the same date. One Pier 21 page says 1946, which these official sources do not support.",
+          "fr": "Abrogée le 14 mai 1947, selon la désignation par Parcs Canada de l'exclusion des immigrants chinois (1923-1947) comme événement historique national; la déclaration du premier ministre de 2023 donne la même date. Une page de Pier 21 indique 1946, ce que ces sources officielles ne confirment pas."
         },
         {
           "year": 2006,
@@ -1721,7 +1849,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+      "notes": {
+        "en": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+        "fr": "Référence seulement : inscrite d'après une source secondaire jusqu'à l'ajout du texte édicté. Le titre français n'est pas inscrit, faute d'avoir lu un titre français officiel."
+      },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
@@ -1765,7 +1896,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+      "notes": {
+        "en": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+        "fr": "Référence seulement : inscrite d'après une source secondaire jusqu'à l'ajout du texte édicté. Le titre français n'est pas inscrit, faute d'avoir lu un titre français officiel."
+      },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
@@ -1809,7 +1943,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+      "notes": {
+        "en": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
+        "fr": "Référence seulement : inscrite d'après une source secondaire jusqu'à l'ajout du texte édicté. Le titre français n'est pas inscrit, faute d'avoir lu un titre français officiel."
+      },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page"
@@ -1877,7 +2014,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: listed from Crown-Indigenous Relations and Northern Affairs Canada's background page on Indian registration until the enacted text is added. The statute citation is not entered, because the page does not give it.",
+      "notes": {
+        "en": "Citation-only: listed from Crown-Indigenous Relations and Northern Affairs Canada's background page on Indian registration until the enacted text is added. The statute citation is not entered, because the page does not give it.",
+        "fr": "Référence seulement : inscrite d'après la page de Relations Couronne-Autochtones et Affaires du Nord Canada sur le contexte de l'inscription des Indiens, jusqu'à l'ajout du texte édicté. La référence de la loi n'est pas inscrite, car la page ne la donne pas."
+      },
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page",
       "categories_approved_on": "2026-12-23"
@@ -1947,7 +2087,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: listed from Crown-Indigenous Relations and Northern Affairs Canada's background page on Indian registration until the enacted text is added. The statute citation is not entered, because the page does not give it.",
+      "notes": {
+        "en": "Citation-only: listed from Crown-Indigenous Relations and Northern Affairs Canada's background page on Indian registration until the enacted text is added. The statute citation is not entered, because the page does not give it.",
+        "fr": "Référence seulement : inscrite d'après la page de Relations Couronne-Autochtones et Affaires du Nord Canada sur le contexte de l'inscription des Indiens, jusqu'à l'ajout du texte édicté. La référence de la loi n'est pas inscrite, car la page ne la donne pas."
+      },
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page",
       "categories_approved_on": "2026-12-23"
@@ -2008,7 +2151,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: listed from Crown-Indigenous Relations and Northern Affairs Canada's background page on Indian registration until the enacted text is added. The statute citation is not entered, because the page does not give it. The cited page describes the delayed provisions as still to come; whether they are now in force is not entered.",
+      "notes": {
+        "en": "Citation-only: listed from Crown-Indigenous Relations and Northern Affairs Canada's background page on Indian registration until the enacted text is added. The statute citation is not entered, because the page does not give it. The cited page describes the delayed provisions as still to come; whether they are now in force is not entered.",
+        "fr": "Référence seulement : inscrite d'après la page de Relations Couronne-Autochtones et Affaires du Nord Canada sur le contexte de l'inscription des Indiens, jusqu'à l'ajout du texte édicté. La référence de la loi n'est pas inscrite, car la page ne la donne pas. La page citée présente les dispositions différées comme étant à venir; leur entrée en vigueur éventuelle n'est pas inscrite."
+      },
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page",
       "categories_approved_on": "2026-12-23"
@@ -2080,7 +2226,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: listed from Indigenous Services Canada's timeline on Jordan's Principle and First Nations child and family services until the decision text is added. The party names in the title are not entered, because the cited page does not give the style of cause.",
+      "notes": {
+        "en": "Citation-only: listed from Indigenous Services Canada's timeline on Jordan's Principle and First Nations child and family services until the decision text is added. The party names in the title are not entered, because the cited page does not give the style of cause.",
+        "fr": "Référence seulement : inscrite d'après la chronologie de Services aux Autochtones Canada sur le principe de Jordan et les services à l'enfance et à la famille des Premières Nations, jusqu'à l'ajout du texte de la décision. Le nom des parties n'est pas inscrit dans le titre, car la page citée ne donne pas l'intitulé de la cause."
+      },
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page",
       "categories_approved_on": "2026-12-23"
@@ -2134,7 +2283,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: listed from Justice Canada's treaty list until Canada's treaty record (Canada Treaty Series) is added. Signature, ratification dates and any reservations are to be entered from that record, not from memory.",
+      "notes": {
+        "en": "Citation-only: listed from Justice Canada's treaty list until Canada's treaty record (Canada Treaty Series) is added. Signature, ratification dates and any reservations are to be entered from that record, not from memory.",
+        "fr": "Référence seulement : inscrite d'après la liste des traités de Justice Canada jusqu'à l'ajout du dossier du Canada sur le traité (Recueil des traités du Canada). Les dates de signature et de ratification et les éventuelles réserves seront inscrites d'après ce dossier, et non de mémoire."
+      },
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page",
       "categories_approved_on": "2026-12-23"
@@ -2188,7 +2340,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: listed from Justice Canada's treaty list until Canada's treaty record (Canada Treaty Series) is added. Signature, ratification dates and any reservations are to be entered from that record, not from memory.",
+      "notes": {
+        "en": "Citation-only: listed from Justice Canada's treaty list until Canada's treaty record (Canada Treaty Series) is added. Signature, ratification dates and any reservations are to be entered from that record, not from memory.",
+        "fr": "Référence seulement : inscrite d'après la liste des traités de Justice Canada jusqu'à l'ajout du dossier du Canada sur le traité (Recueil des traités du Canada). Les dates de signature et de ratification et les éventuelles réserves seront inscrites d'après ce dossier, et non de mémoire."
+      },
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page",
       "later": [
@@ -2250,7 +2405,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: listed from Justice Canada's treaty list until Canada's treaty record (Canada Treaty Series) is added. Signature, ratification dates and any reservations are to be entered from that record, not from memory.",
+      "notes": {
+        "en": "Citation-only: listed from Justice Canada's treaty list until Canada's treaty record (Canada Treaty Series) is added. Signature, ratification dates and any reservations are to be entered from that record, not from memory.",
+        "fr": "Référence seulement : inscrite d'après la liste des traités de Justice Canada jusqu'à l'ajout du dossier du Canada sur le traité (Recueil des traités du Canada). Les dates de signature et de ratification et les éventuelles réserves seront inscrites d'après ce dossier, et non de mémoire."
+      },
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page",
       "categories_approved_on": "2026-12-23"
@@ -2304,7 +2462,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: listed from Justice Canada's treaty list until Canada's treaty record (Canada Treaty Series) is added. Signature, ratification dates and any reservations are to be entered from that record, not from memory.",
+      "notes": {
+        "en": "Citation-only: listed from Justice Canada's treaty list until Canada's treaty record (Canada Treaty Series) is added. Signature, ratification dates and any reservations are to be entered from that record, not from memory.",
+        "fr": "Référence seulement : inscrite d'après la liste des traités de Justice Canada jusqu'à l'ajout du dossier du Canada sur le traité (Recueil des traités du Canada). Les dates de signature et de ratification et les éventuelles réserves seront inscrites d'après ce dossier, et non de mémoire."
+      },
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page",
       "later": [
@@ -2366,7 +2527,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: listed from Justice Canada's treaty list until Canada's treaty record (Canada Treaty Series) is added. Signature, ratification dates and any reservations are to be entered from that record, not from memory.",
+      "notes": {
+        "en": "Citation-only: listed from Justice Canada's treaty list until Canada's treaty record (Canada Treaty Series) is added. Signature, ratification dates and any reservations are to be entered from that record, not from memory.",
+        "fr": "Référence seulement : inscrite d'après la liste des traités de Justice Canada jusqu'à l'ajout du dossier du Canada sur le traité (Recueil des traités du Canada). Les dates de signature et de ratification et les éventuelles réserves seront inscrites d'après ce dossier, et non de mémoire."
+      },
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page",
       "categories_approved_on": "2026-12-23"
@@ -2420,7 +2584,10 @@
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
-      "notes": "Citation-only: listed from Justice Canada's treaty list until Canada's treaty record (Canada Treaty Series) is added. Signature, ratification dates and any reservations are to be entered from that record, not from memory.",
+      "notes": {
+        "en": "Citation-only: listed from Justice Canada's treaty list until Canada's treaty record (Canada Treaty Series) is added. Signature, ratification dates and any reservations are to be entered from that record, not from memory.",
+        "fr": "Référence seulement : inscrite d'après la liste des traités de Justice Canada jusqu'à l'ajout du dossier du Canada sur le traité (Recueil des traités du Canada). Les dates de signature et de ratification et les éventuelles réserves seront inscrites d'après ce dossier, et non de mémoire."
+      },
       "summary_checked_on": "2026-12-23",
       "summary_checked_against": "cited page",
       "later": [

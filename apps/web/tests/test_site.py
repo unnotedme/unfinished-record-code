@@ -90,6 +90,8 @@ class SiteTests(unittest.TestCase):
             self.assertIn('<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">', html, page)
             self.assertIn('<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">', html, page)
         self.assertTrue((out / "assets/favicon.svg").exists())
+        self.assertTrue((out / "assets/favicon.ico").read_bytes().startswith(b"\x00\x00\x01\x00"))   # for older browsers
+        self.assertIn('href="/assets/favicon.ico"', self.read(out, "en"))
         self.assertTrue((out / "assets/apple-touch-icon.png").exists())
 
     def test_ruler_labels_never_share_a_row_when_they_would_touch(self):

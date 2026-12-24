@@ -21,7 +21,7 @@ from urllib.parse import quote
 
 from . import compare as cmp
 from .history import DIR as HISTORY_DIR
-from .strings import ABOUT, METHODS, NAV_GROUPS, NAV_PARENT, REPORT, SECTIONS, T
+from .strings import ABOUT, METHODS, NAV_GROUPS, NAV_PARENT, REPORT, SECTIONS, SOURCE_NAMES_FR, T
 from .text import ClmlRenderer, JusticeRenderer, anchor
 
 LANGS = ("en", "fr")
@@ -271,6 +271,7 @@ class Site:
 <meta property="og:description" content="{esc(t["meta_description"])}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{"fr_CA" if lang == "fr" else "en_CA"}">
+<link rel="icon" href="{self.base}assets/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="{self.base}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{self.base}assets/apple-touch-icon.png">
 <link rel="stylesheet" href="{self.base}assets/site.css">
@@ -378,6 +379,12 @@ class Site:
 <figcaption><span>{start}</span><span class="cap-mid">{esc(label)}</span><span class="cap-end">{end}, {esc(T[lang]["ruler_today"])}</span></figcaption>
 </figure>"""
 
+    def source_name(self, sid, lang: str, default=...):
+        """A source's name in the page's language (the register holds English names)."""
+        if lang == "fr" and sid in SOURCE_NAMES_FR:
+            return SOURCE_NAMES_FR[sid]
+        return self.source_names.get(sid, sid if default is ... else default)
+
     def sources_list(self, d: dict, lang: str, extra: list[str] | None = None) -> str:
         t = T[lang]
         items = []
@@ -388,7 +395,7 @@ class Site:
         for s in d.get("sources") or []:
             by_source.setdefault(s["source_id"], []).append(s)
         for sid, files in by_source.items():
-            name = self.source_names.get(sid, sid)
+            name = self.source_name(sid, lang)
             newest = max(files, key=lambda s: str(s["retrieved"]))
             web = newest["url"] if str(newest["url"]).startswith("https://") else self.source_urls.get(sid)
             label = f'<a href="{esc(web)}">{esc(name)}</a>' if web else esc(name)
@@ -467,7 +474,7 @@ class Site:
         cited = m.get("cited_source")
         if cited:
             label = t["cited_source_hist"] if d["type"] in CURATED_TYPES else t["cited_source"]
-            name = self.source_names.get(cited.get("source_id"))
+            name = self.source_name(cited.get("source_id"), lang, None)
             body.append(f'<p>{esc(label)} <a href="{esc(cited["url"])}">{esc(name or cited["url"])}</a></p>')
         body.append(self.later_html(m, lang))
         body.append(self.related_html(canonical, lang))
@@ -531,7 +538,10 @@ class Site:
                             f'<th scope="col">{esc(t["session"])}</th><th scope="col">{esc(t["link"])}</th><th scope="col">{esc(t["citation"])}</th>'
                             f'<th scope="col">{esc(t["assent"])}</th></tr></thead><tbody>{rows}</tbody></table></div>')
         if m.get("notes") and d["type"] not in ("act", "regulation"):
-            body.append(f'<h2>{esc(t["notes"])}</h2><p lang="en">{esc(m["notes"])}</p>')
+            notes = m["notes"] if isinstance(m["notes"], dict) else {"en": m["notes"]}
+            note_lang = lang if notes.get(lang) else "en"
+            attr = f' lang="{note_lang}"' if note_lang != lang else ""
+            body.append(f'<h2>{esc(t["notes"])}</h2><p{attr}>{esc(notes[note_lang])}</p>')
         body.append(self.sources_list(d, lang, self.provenance(canonical, d, lang)))
         body.append(self.report_line(lang, self.doc_url(canonical, lang), f"{canonical} ({d['lang']})", d["title"]))
 
@@ -1876,7 +1886,7 @@ class Site:
         html_ = f"""<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{robots}
-<title>{esc(en["site"])}</title><link rel="icon" href="{self.base}assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{self.base}assets/apple-touch-icon.png"><link rel="stylesheet" href="{self.base}assets/site.css"></head>
+<title>{esc(en["site"])}</title><link rel="icon" href="{self.base}assets/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="{self.base}assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{self.base}assets/apple-touch-icon.png"><link rel="stylesheet" href="{self.base}assets/site.css"></head>
 <body class="door"><main id="main">
 <h1>{esc(en["site"])}</h1>
 <div class="door-choices">

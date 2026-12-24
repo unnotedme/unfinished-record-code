@@ -12,7 +12,7 @@ Subjects that no bulk connector covers are listed one by one in [`records.json`]
   - neither: a citation-only record, for sources whose terms forbid keeping a copy. The entry itself is stored as the original.
 - `citation`, `published_on`, `valid_from`, and `valid_from_basis` when the date is not in the file
 - `evidence`: the pages or files each fact was read from, and when
-- `entered_by`, `notes`
+- `entered_by`, `notes` (`notes` is one per language: `{"en": …, "fr": …}`)
 - `summary` (optional): one or two sentences per language, paraphrased from the cited page, shown on the record page and the timeline
 - `summary_checked_on`, `summary_checked_against` (optional): when the summary was last compared with a source, and which (`cited page`, or `original text` once the decision or enacted text has been read)
 - `later` (optional): what happened afterwards (repeal, replacement, apology, redress, a later decision), each item with `year`, `en`, `fr`, the `evidence` page it was read from, and optionally the `record` it points to; shown on the record page under “What came after”
