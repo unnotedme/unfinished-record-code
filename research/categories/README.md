@@ -47,13 +47,13 @@ Added on 2026-12-23. Most environmental law (pollution limits, permits, species,
 
 It usually sits alongside another category (racial equality, Indigenous rights), so readers can reach a law from either one.
 
-Suggested so far, from each Act's current text:
+Approved so far, from each Act's current text:
 
 | Act | Test | Status |
 | --- | --- | --- |
-| C-15.31 Canadian Environmental Protection Act, 1999 | 1 and 2: the preamble recognizes "a right to a healthy environment as provided under this Act"; the Government must uphold environmental justice, "including the avoidance of adverse effects that disproportionately affect vulnerable populations" | Waiting in `acts.csv` |
-| I-2.75 Impact Assessment Act | 3: an assessment must take into account adverse impacts on section 35 rights of Indigenous peoples, "including Indigenous women" | Waiting in `acts.csv` |
-| N-16.85 National Strategy Respecting Environmental Racism and Environmental Justice Act | 2: a national strategy to assess, prevent and address environmental racism | Already approved with 05 and 01. To add 15, write `05; 01; 15` in its `your_categories` |
+| C-15.31 Canadian Environmental Protection Act, 1999 | 1 and 2: the preamble recognizes "a right to a healthy environment as provided under this Act"; the Government must uphold environmental justice, "including the avoidance of adverse effects that disproportionately affect vulnerable populations" | Approved 2026-12-23 |
+| I-2.75 Impact Assessment Act | 3: an assessment must take into account adverse impacts on section 35 rights of Indigenous peoples, "including Indigenous women" | Approved 2026-12-23 |
+| N-16.85 National Strategy Respecting Environmental Racism and Environmental Justice Act | 2: a national strategy to assess, prevent and address environmental racism | Approved 2026-12-23 (`05; 01; 15`) |
 
 Looked at and not suggested: Acts that only ask for Indigenous knowledge to be considered (Fisheries Act, Species at Risk Act, Canadian Navigable Waters Act, Canada Water Agency Act, Canadian Net-Zero Emissions Accountability Act, Canadian Sustainable Jobs Act), the northern resource management and assessment Acts (already in 01), and the Federal Sustainable Development Act (intergenerational equity is not one of the tests).
 

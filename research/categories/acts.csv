@@ -126,7 +126,7 @@ N-16.45,National School Food Program Act,DEI-10 Age equality and youth rights; D
 N-16.56,"National Security Act, 2017","DEI-13 Privacy, surveillance and identity-related protections",National security powers,yes,,yes
 N-16.6,National Security and Intelligence Committee of Parliamentarians Act,"DEI-13 Privacy, surveillance and identity-related protections",Parliamentary oversight of security and intelligence,yes,,yes
 N-16.62,National Security and Intelligence Review Agency Act,"DEI-13 Privacy, surveillance and identity-related protections",Review of security and intelligence agencies,yes,,yes
-N-16.85,National Strategy Respecting Environmental Racism and Environmental Justice Act,"DEI-05 Racial equality and anti-racism; DEI-01 Indigenous rights, sovereignty and reconciliation",Addresses environmental racism,yes,,yes
+N-16.85,National Strategy Respecting Environmental Racism and Environmental Justice Act,"DEI-05 Racial equality and anti-racism; DEI-01 Indigenous rights, sovereignty and reconciliation",Addresses environmental racism,yes,05; 01; 15,yes
 N-22.4,Nelson House First Nation Flooded Land Act,"DEI-01 Indigenous rights, sovereignty and reconciliation",Settles flooding claims with a First Nation,yes,,yes
 N-22.7,New Brunswick Indian Reserves Agreement Act,"DEI-01 Indigenous rights, sovereignty and reconciliation",First Nations reserves in New Brunswick,yes,,yes
 N-23.3,Nisga’a Final Agreement Act,"DEI-01 Indigenous rights, sovereignty and reconciliation",Gives effect to the Nisga'a Final Agreement,yes,,yes
@@ -308,7 +308,7 @@ C-13.7,Canadian Commercial Bank Financial Assistance Act,Not in scope,,no,,
 C-14,Canadian Commercial Corporation Act,Not in scope,,no,,
 C-15,Canadian Dairy Commission Act,Not in scope,,no,,
 C-15.1,Canadian Energy Regulator Act,Not in scope,,no,,
-C-15.31,"Canadian Environmental Protection Act, 1999",DEI-15 Environmental rights and justice,"Recognizes a right to a healthy environment and requires upholding environmental justice principles, including avoiding harm that disproportionately affects vulnerable populations",,,no
+C-15.31,"Canadian Environmental Protection Act, 1999",DEI-15 Environmental rights and justice,"Recognizes a right to a healthy environment and requires upholding environmental justice principles, including avoiding harm that disproportionately affects vulnerable populations",yes,,no
 C-16,Telefilm Canada Act,Not in scope,,no,,
 C-16.5,Canadian Food Inspection Agency Act,Not in scope,,no,,
 C-16.8,Veterans Well-being Act,Not in scope,,no,,
@@ -569,7 +569,7 @@ I-19,International Development Research Centre Act,Not in scope,,no,,
 I-19.3,International Financial Assistance Act,Not in scope,,no,,
 I-19.6,International Interests in Mobile Equipment (aircraft equipment) Act,Not in scope,,no,,
 I-19.8,International Rapids Power Development Act,Not in scope,,no,,
-I-2.75,Impact Assessment Act,"DEI-15 Environmental rights and justice; DEI-01 Indigenous rights, sovereignty and reconciliation","Impact assessments must take into account adverse impacts on section 35 rights of Indigenous peoples, including Indigenous women",,,no
+I-2.75,Impact Assessment Act,"DEI-15 Environmental rights and justice; DEI-01 Indigenous rights, sovereignty and reconciliation","Impact assessments must take into account adverse impacts on section 35 rights of Indigenous peoples, including Indigenous women",yes,,no
 I-20,International River Improvements Act,Not in scope,,no,,
 I-20.4,International Sale of Goods Contracts Convention Act,Not in scope,,no,,
 I-20.6,International Transfer of Offenders Act,Not in scope,,no,,
