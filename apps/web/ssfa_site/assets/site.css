@@ -161,6 +161,7 @@ table.narrow td { text-align: right; }
 .cat-12 { --cat: #964268; }
 .cat-13 { --cat: #576d06; }
 .cat-14 { --cat: #2665a5; }
+.cat-15 { --cat: #52677a; }
 @media (prefers-color-scheme: dark) {
   .cat-01 { --cat: #f69a9a; }
   .cat-02 { --cat: #84cb90; }
@@ -176,6 +177,7 @@ table.narrow td { text-align: right; }
   .cat-12 { --cat: #ef99bc; }
   .cat-13 { --cat: #aac372; }
   .cat-14 { --cat: #82bcfc; }
+  .cat-15 { --cat: #a9bccd; }
 }
 .cat-grid { max-width: none; list-style: none; padding: 0; margin: 1rem 0 2.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .75rem; }
 .cat-grid li { background: var(--surface); border: 1px solid var(--rule); border-left: 8px solid var(--cat); padding: .75rem 1rem; display: flex; flex-direction: column; gap: .2rem; }

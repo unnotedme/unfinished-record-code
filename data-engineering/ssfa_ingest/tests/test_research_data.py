@@ -25,9 +25,9 @@ def read_csv(path):
 
 
 class ResearchDataTests(unittest.TestCase):
-    def test_taxonomy_has_14_domains_with_french_labels(self):
+    def test_taxonomy_has_15_domains_with_french_labels(self):
         rows = read_csv(TAXONOMY_DIR / "taxonomy.csv")
-        self.assertEqual([r["code"] for r in rows], [f"DEI-{i:02d}" for i in range(1, 15)])
+        self.assertEqual([r["code"] for r in rows], [f"DEI-{i:02d}" for i in range(1, 16)])
         self.assertTrue(all(r["name_en"] and r["name_fr"] for r in rows))
 
     def test_jurisdictions_cover_federal_and_all_13(self):

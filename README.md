@@ -115,7 +115,7 @@ make deploy PUSH=1  # publish to unnotedme/unfinished-record
 
 **Bills.** `make ingest-legisinfo` records every federal bill from 1994 onward, in English and French, with reading and Royal Assent dates. Bills that became law are linked to the Acts they enacted or amended, using only the citations in the Acts' own text. A bill's status is the last stage it reached. LEGISinfo content is under parliamentary copyright, so the originals are kept privately, the bucket must stay private, and the public site build fails its checks if any bill content appears.
 
-**Categories.** Laws are grouped into the 14 categories of the [taxonomy](research/taxonomy/taxonomy.csv). Categories were suggested with AI help and are published only once the project lead approves them in [research/categories/acts.csv](research/categories/acts.csv) ([how](research/categories/README.md), [ADR-018](docs/decisions/ADR-018-categories.md)). Regulations take their Act's categories unless the sheet says otherwise.
+**Categories.** Laws are grouped into the 15 categories of the [taxonomy](research/taxonomy/taxonomy.csv) (the 15th, environmental rights and justice, added 2026-12-23 with its own inclusion test). Categories were suggested with AI help and are published only once the project lead approves them in [research/categories/acts.csv](research/categories/acts.csv) ([how](research/categories/README.md), [ADR-018](docs/decisions/ADR-018-categories.md)). Regulations take their Act's categories unless the sheet says otherwise.
 
 **Regulations.** `python3 -m ssfa_ingest.cli regulations --acts A-0.6` fetches only the regulations made under the Acts given. After `make db-load`, each one is linked to the Act it is made under ([ADR-016](docs/decisions/ADR-016-regulations.md)).
 
