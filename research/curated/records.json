@@ -1372,6 +1372,10 @@
         "en": {
           "title": "Electoral Franchise Act, 1885",
           "page_url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap2&document=index&lang=e"
+        },
+        "fr": {
+          "title": "Acte du cens électoral, 1885",
+          "page_url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap2&document=index&lang=f"
         }
       },
       "original": {
@@ -1394,12 +1398,19 @@
           "facts": [
             "summary"
           ]
+        },
+        {
+          "url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap2&document=index&lang=f",
+          "read_on": "2026-12-25",
+          "facts": [
+            "French title"
+          ]
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": {
-        "en": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
-        "fr": "Référence seulement : inscrite d'après une source secondaire jusqu'à l'ajout du texte édicté. Le titre français n'est pas inscrit, faute d'avoir lu un titre français officiel."
+        "en": "Citation-only: listed from a secondary source until the enacted text is added. The French title is the name Elections Canada uses in the French edition of A History of the Vote in Canada, not one read from the enacted text.",
+        "fr": "Référence seulement : inscrite d'après une source secondaire jusqu'à l'ajout du texte édicté. Le titre français est celui qu'emploie Élections Canada dans L'histoire du vote au Canada, et non un titre lu dans le texte édicté."
       },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
@@ -1671,6 +1682,10 @@
         "en": {
           "title": "Wartime Elections Act, 1917",
           "page_url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap2&document=index&lang=e"
+        },
+        "fr": {
+          "title": "Loi des élections en temps de guerre, 1917",
+          "page_url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap3&document=index&lang=f"
         }
       },
       "original": {
@@ -1701,12 +1716,19 @@
             "governed only the 1917 election",
             "what came after"
           ]
+        },
+        {
+          "url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap3&document=index&lang=f",
+          "read_on": "2026-12-25",
+          "facts": [
+            "French title"
+          ]
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": {
-        "en": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
-        "fr": "Référence seulement : inscrite d'après une source secondaire jusqu'à l'ajout du texte édicté. Le titre français n'est pas inscrit, faute d'avoir lu un titre français officiel."
+        "en": "Citation-only: listed from a secondary source until the enacted text is added. The French title is the name Elections Canada uses in the French edition of A History of the Vote in Canada, not one read from the enacted text.",
+        "fr": "Référence seulement : inscrite d'après une source secondaire jusqu'à l'ajout du texte édicté. Le titre français est celui qu'emploie Élections Canada dans L'histoire du vote au Canada, et non un titre lu dans le texte édicté."
       },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",
@@ -1734,6 +1756,10 @@
         "en": {
           "title": "Dominion Elections Act, 1920",
           "page_url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap2&document=index&lang=e"
+        },
+        "fr": {
+          "title": "Acte des élections fédérales, 1920",
+          "page_url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap3&document=index&lang=f"
         }
       },
       "original": {
@@ -1762,12 +1788,19 @@
           "facts": [
             "office of the Chief Electoral Officer"
           ]
+        },
+        {
+          "url": "https://www.elections.ca/content.aspx?section=res&dir=his/chap3&document=index&lang=f",
+          "read_on": "2026-12-25",
+          "facts": [
+            "French title"
+          ]
         }
       ],
       "entered_by": "Claude, from the cited page (read 2026-12-23); not yet checked by a person",
       "notes": {
-        "en": "Citation-only: listed from a secondary source until the enacted text is added. The French title is not entered, because no official French title was read.",
-        "fr": "Référence seulement : inscrite d'après une source secondaire jusqu'à l'ajout du texte édicté. Le titre français n'est pas inscrit, faute d'avoir lu un titre français officiel."
+        "en": "Citation-only: listed from a secondary source until the enacted text is added. The French title is the name Elections Canada uses in the French edition of A History of the Vote in Canada, not one read from the enacted text.",
+        "fr": "Référence seulement : inscrite d'après une source secondaire jusqu'à l'ajout du texte édicté. Le titre français est celui qu'emploie Élections Canada dans L'histoire du vote au Canada, et non un titre lu dans le texte édicté."
       },
       "categories_approved_on": "2026-12-23",
       "summary_checked_on": "2026-12-23",

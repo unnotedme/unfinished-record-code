@@ -1151,3 +1151,27 @@ SOURCE_NAMES_FR = {
     "pm-gc": "Communiqués du premier ministre (archivés)",
     "parks-canada": "Répertoire des désignations patrimoniales fédérales (Parcs Canada)",
 }
+
+
+T["en"].update({
+    "grounds_heading": "When grounds entered the Canadian Human Rights Act",
+    "grounds_intro": "Subsection 3(1) lists the prohibited grounds of discrimination. These are the changes to that list in every version the record holds, read from the text itself. The earliest version held is dated {date}.",
+    "grounds_start": "Already in the list in that earliest version: {grounds}.",
+    "grounds_added": "Added: “{g}”.",
+    "grounds_removed": "Removed: “{g}”.",
+    "grounds_reworded": "Reworded: “{old}” became “{new}”.",
+    "grounds_see_change": "(see the change)",
+    "grounds_act_link": "Read the {title} and its versions",
+    "grounds_limit": "Grounds added before the earliest version held are not dated here: the record's versions start where the government's point-in-time copies start.",
+})
+T["fr"].update({
+    "grounds_heading": "Quand les motifs sont entrés dans la Loi canadienne sur les droits de la personne",
+    "grounds_intro": "Le paragraphe 3(1) énumère les motifs de distinction illicite. Voici les changements apportés à cette liste dans chaque version que conserve le dossier, lus dans le texte lui-même. La plus ancienne version conservée est datée : {date}.",
+    "grounds_start": "Déjà dans la liste dans cette première version : {grounds}.",
+    "grounds_added": "Ajouté : « {g} ».",
+    "grounds_removed": "Retiré : « {g} ».",
+    "grounds_reworded": "Reformulé : « {old} » est devenu « {new} ».",
+    "grounds_see_change": "(voir la modification)",
+    "grounds_act_link": "Lire la {title} et ses versions",
+    "grounds_limit": "Les motifs ajoutés avant la plus ancienne version conservée ne sont pas datés ici : les versions du dossier commencent là où commencent les copies à jour à une date donnée du gouvernement.",
+})

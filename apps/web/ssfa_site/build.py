@@ -1227,10 +1227,81 @@ class Site:
         body = (f'<h1>{esc(t["change_title"])}</h1><p class="lede">{esc(t["change_intro"].format(first=first))}</p>'
                 f'<div class="table-wrap"><table class="list change"><caption class="sr">{esc(t["change_title"])}</caption><thead><tr>'
                 + "".join(f'<th scope="col">{esc(h)}</th>' for h in heads) + f'</tr></thead><tbody>{rows}</tbody></table></div>'
+                f'{self.grounds_timeline(lang)}'
                 f'<h2>{esc(t["change_figures"])}</h2>{self.category_decades(lang)}'
                 f'<p><a href="{self.url(lang, "timeline")}">{esc(t["timeline_all"])}</a></p>')
         other = t["other_lang_code"]
         self.write(self.url(lang, "change"), self.page(lang, t["change_title"], body, alt=self.url(other, "change"), section="change"))
+
+    GROUNDS_ACT = "CA/act/H-6"
+    GROUNDS_SECTION = "3"
+
+    @staticmethod
+    def grounds_list(section_text: str, lang: str) -> list[str] | None:
+        """The prohibited grounds named in subsection 3(1) of the Canadian Human Rights Act, as written."""
+        text = re.sub(r"\s+", " ", section_text)
+        head = r"prohibited grounds of discrimination are (.*?)\.(?: |$)" if lang == "en" else r"ceux qui sont fondés sur (.*?)\.(?: |$)"
+        m = re.search(head, text)
+        if not m:
+            return None
+        last = " and " if lang == "en" else " ou "
+        body = m.group(1)
+        if last in body:
+            i = body.rfind(last)
+            body = body[:i] + ", " + body[i + len(last):]
+        return [g.strip() for g in body.split(", ") if g.strip()]
+
+    def grounds_timeline(self, lang: str) -> str:
+        """When each ground entered the list in s. 3(1), read from the stored versions' own text."""
+        t = T[lang]
+        if not self.text or self.GROUNDS_ACT not in self.groups:
+            return ""
+        d, fallback = self.pick(self.GROUNDS_ACT, lang)
+        if fallback:
+            return ""
+        steps, prev, first_v = [], None, None
+        for v in d.get("versions") or []:
+            if not v.get("file") or not v["file"].endswith(".xml"):
+                continue
+            try:
+                secs = {k: txt for k, _, txt in cmp.sections((self.data_root / v["file"]).read_bytes())}
+            except (OSError, ValueError, SyntaxError) as exc:
+                self.problems.append(f"grounds {d['lang']} v{v['n']}: {exc}")
+                return ""
+            grounds = self.grounds_list(secs.get(self.GROUNDS_SECTION, ""), lang)
+            if grounds is None:
+                self.problems.append(f"grounds {d['lang']} v{v['n']}: list of grounds not found in s. {self.GROUNDS_SECTION}")
+                return ""
+            if prev is None:
+                first_v, prev = v, grounds
+                continue
+            added = [g for g in grounds if g not in prev]
+            removed = [g for g in prev if g not in grounds]
+            if added or removed:
+                steps.append((v, added, removed))
+            prev = grounds
+        if first_v is None:
+            return ""
+        when = lambda v: (f'{t["on_or_before"]} ' if v.get("precision") == "on_or_before" else "") + fmt_date(v.get("from"), lang)
+        act_url = self.doc_url(self.GROUNDS_ACT, lang)
+        pairs = self.comparable(d)
+        items = []
+        for v, added, removed in steps:
+            if len(added) == 1 and len(removed) == 1:
+                what = t["grounds_reworded"].format(old=removed[0], new=added[0])
+            else:
+                parts = [t["grounds_added"].format(g=g) for g in added] + [t["grounds_removed"].format(g=g) for g in removed]
+                what = " ".join(parts)
+            link = (f' <a class="quiet" href="{self.doc_url(self.GROUNDS_ACT, lang, CHANGES[lang] + "/" + str(v["n"]))}">{esc(t["grounds_see_change"])}</a>'
+                    if v["n"] in pairs else "")
+            items.append(f'<li><span class="later-year">{esc(when(v))}</span> {esc(what)}{link}</li>')
+        start = ", ".join(self.grounds_list(
+            {k: txt for k, _, txt in cmp.sections((self.data_root / first_v["file"]).read_bytes())}.get(self.GROUNDS_SECTION, ""), lang) or [])
+        return (f'<h2 id="grounds">{esc(t["grounds_heading"])}</h2>'
+                f'<p>{esc(t["grounds_intro"].format(date=when(first_v)))}</p>'
+                f'<p class="quiet">{esc(t["grounds_start"].format(grounds=start))}</p>'
+                f'<ol class="later">{"".join(items)}</ol>'
+                f'<p class="quiet">{esc(t["grounds_limit"])} <a href="{act_url}">{esc(t["grounds_act_link"].format(title=d["title"]))}</a></p>')
 
     def unresolved_page(self, lang: str) -> None:
         t = T[lang]

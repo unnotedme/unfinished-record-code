@@ -197,6 +197,17 @@ class SiteTests(unittest.TestCase):
         index = json.loads((out / "data" / "records-en.json").read_text(encoding="utf-8"))
         self.assertIn("Order X", [r[0] for r in index])
 
+    def test_grounds_list_reads_subsection_3_1(self):
+        from ssfa_site.build import Site
+        en = ("(1) For all purposes of this Act, the prohibited grounds of discrimination are race, national or ethnic origin, "
+              "colour, sex, gender identity or expression, disability and conviction for an offence for which a pardon has been granted. Idem (2) ...")
+        self.assertEqual(Site.grounds_list(en, "en"), ["race", "national or ethnic origin", "colour", "sex", "gender identity or expression",
+                                                       "disability", "conviction for an offence for which a pardon has been granted"])
+        fr = ("(1) Pour l’application de la présente loi, les motifs de distinction illicite sont ceux qui sont fondés sur la race, "
+              "l’identité ou l’expression de genre, l’état de personne graciée ou la déficience. Idem (2) ...")
+        self.assertEqual(Site.grounds_list(fr, "fr"), ["la race", "l’identité ou l’expression de genre", "l’état de personne graciée", "la déficience"])
+        self.assertIsNone(Site.grounds_list("No list here.", "en"))
+
     def test_all_records_split_into_pages(self):
         from ssfa_site.build import Site
         old = Site.RECORDS_PER_PAGE
